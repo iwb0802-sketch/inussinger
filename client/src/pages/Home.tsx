@@ -49,7 +49,7 @@ const LINKS = {
   ctaReserve: "https://blog.naver.com/inusmusics/223023961320",
   ctaReview: "https://blog.naver.com/inusmusics/223023835728",
   ctaHistory: "https://blog.naver.com/inusmusics/221231802647",
-  ctaBooking: "http://inusmusics.dothome.co.kr/xe/board_nOmW18/",
+  ctaBooking: "https://www.inusmc.co.kr/weekend-performance",
 };
 
 /* ─── Song Links ─── */
