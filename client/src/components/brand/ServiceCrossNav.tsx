@@ -10,7 +10,7 @@ type Key = "classic" | "jazz" | "musical" | "mc" | "singer";
 const EXTRAS: { en: string; ko: string; desc: string; href: string; isNew?: boolean; badge?: string }[] = [
   { en: "Mobile Invitation", ko: "모바일 청첩장", desc: "이너스뮤직이 만드는 감성 모바일 청첩장. 예약을 완료하신 고객님께만 무료로 제공해 드리는 특별 혜택입니다.", href: "https://inuscard.com", badge: "예약 고객 무료" },
   { en: "Audio Editing", ko: "음원 편집", desc: "축가·행사에 사용할 음원을 원하는 구간과 톤으로 편집해 드리는 서비스입니다.", href: "https://www.inusmusic.com/audio", isNew: true },
-  { en: "Pre-wedding Video", ko: "식전영상 제작", desc: "예식 전 상영할 영상을 온라인 에디터로 손쉽게 제작할 수 있는 서비스입니다.", href: "https://prewedding-video-renderer-production.up.railway.app/editor", isNew: true },
+  { en: "Pre-wedding Video", ko: "식전영상 제작", desc: "예식 전 상영할 영상을 온라인 에디터로 손쉽게 제작할 수 있는 서비스입니다.", href: "https://www.inusmusic.com/prewedding-video", isNew: true },
 ];
 
 const ITEMS: { key: Key; en: string; ko: string; desc: string; href: string; img: string }[] = [
