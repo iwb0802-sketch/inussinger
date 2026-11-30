@@ -623,7 +623,7 @@ function SingerFinderButton() {
                                 {rankLabels[i]}
                               </div>
                               <div className="relative aspect-[3/4] overflow-hidden">
-                                <img src={singer.image} alt={singer.name} className="w-full h-full object-cover" />
+                                <img loading="lazy" decoding="async" src={singer.image} alt={singer.name} className="w-full h-full object-cover" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                                 <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: gs.bg, color: gs.color }}>
                                   {gs.label}
@@ -769,7 +769,7 @@ function SingerFinderButton() {
                 /* 사진 모달: 이미지 + 정보 가로 레이아웃 */
                 <div className="flex flex-col md:flex-row">
                   <div className="relative w-full md:w-5/12 aspect-[3/4] md:aspect-auto md:min-h-[420px] overflow-hidden flex-shrink-0">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={profileModal.image}
                       alt={profileModal.name}
                       className="absolute inset-0 w-full h-full object-cover"
@@ -985,7 +985,7 @@ function SingerStyleFilter() {
               >
                 {/* 사진 */}
                 <div className="relative aspect-[3/4] overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={singer.image}
                     alt={singer.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -1162,7 +1162,7 @@ function SingerStyleFilter() {
                 /* 사진 모달: 기존 가로 레이아웃 */
                 <div className="flex flex-col md:flex-row">
                   <div className="relative w-full md:w-5/12 aspect-[3/4] md:aspect-auto md:min-h-[420px] overflow-hidden flex-shrink-0">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={selectedSinger.image}
                       alt={selectedSinger.name}
                       className="absolute inset-0 w-full h-full object-cover"
@@ -1281,7 +1281,7 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
       <button onClick={() => goTo(current - 1)} className="absolute top-1/2 -translate-y-1/2 left-2 md:-left-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-white transition-all z-10 backdrop-blur-sm"><ChevronLeft className="w-5 h-5 md:w-6 md:h-6" /></button>
       <button onClick={() => goTo(current + 1)} className="absolute top-1/2 -translate-y-1/2 right-2 md:-right-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-white transition-all z-10 backdrop-blur-sm"><ChevronRight className="w-5 h-5 md:w-6 md:h-6" /></button>
       <div className="flex justify-center gap-2 mt-6">{singers.map((_, i) => (<button key={i} onClick={() => setCurrent(i)} className={`h-2 rounded-full transition-all duration-300 ${i === current ? "w-8" : "w-2 bg-white/30"}`} style={i === current ? { backgroundColor: MINT } : {}} />))}</div>
-      <div className="flex justify-center gap-3 mt-5">{singers.map((s, i) => (<button key={i} onClick={() => setCurrent(i)} className={`w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 transition-all duration-300 ${i === current ? "scale-110 shadow-lg" : "opacity-50 hover:opacity-80"}`} style={{ borderColor: i === current ? MINT : "transparent" }}><img src={s.image} alt={s.name} className="w-full h-full object-cover" /></button>))}</div>
+      <div className="flex justify-center gap-3 mt-5">{singers.map((s, i) => (<button key={i} onClick={() => setCurrent(i)} className={`w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 transition-all duration-300 ${i === current ? "scale-110 shadow-lg" : "opacity-50 hover:opacity-80"}`} style={{ borderColor: i === current ? MINT : "transparent" }}><img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-full h-full object-cover" /></button>))}</div>
     </div>
   );
 }
@@ -1489,7 +1489,10 @@ export default function Home() {
       {/* ═══ HERO SECTION ═══ */}
       <section id="hero" className="relative h-screen min-h-[700px] overflow-hidden">
         <div className="absolute inset-0">
-          <img src={IMAGES.hero} alt="웨딩 축가 현장" className="w-full h-full object-cover" />
+          <picture className="block w-full h-full">
+            <source media="(max-width: 480px) and (orientation: portrait)" srcSet="/images/hero-banner-m.webp" />
+            <img src={IMAGES.hero} alt="웨딩 축가 현장" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
           <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,0.28), transparent 75%)" }} />
         </div>
@@ -1723,7 +1726,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="block relative rounded-xl overflow-hidden group aspect-video bg-gray-100 shadow-sm hover:shadow-lg transition-all duration-500"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
                     alt={video.label}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -2286,7 +2289,7 @@ export default function Home() {
                 <div className="space-y-2 mb-6">
                   {[...SINGER_PROFILES.filter((s) => s.grade === gradeModal), ...ROSTER_ONLY_SINGERS.filter((s) => s.grade === gradeModal)].map((s) => (
                     <div key={s.name} className="flex items-center gap-3 p-2.5 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
-                      <img src={s.image} alt={s.name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+                      <img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
                       <div>
                         <p className="text-sm font-semibold text-white">{s.name}</p>
                         <p className="text-[11px] text-white/40">{s.career}</p>
