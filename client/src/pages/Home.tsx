@@ -45,7 +45,7 @@ const LINKS = {
   singerPremium: "https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=60",
   singerBest: "https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=70",
   singerStandard: "https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=61",
-  ctaVideo: "https://blog.naver.com/PostThumbnailList.nhn?blogId=inusmusics&from=postList&categoryNo=32",
+  ctaVideo: "https://www.youtube.com/playlist?list=PL1QdKg932DWJUTbAhctW6hoyJ6RtG3M4m",
   ctaReserve: "https://blog.naver.com/inusmusics/223023961320",
   ctaReview: "https://blog.naver.com/inusmusics/223023835728",
   ctaHistory: "https://blog.naver.com/inusmusics/221231802647",
