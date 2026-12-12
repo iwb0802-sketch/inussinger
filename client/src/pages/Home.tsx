@@ -68,9 +68,10 @@ const SONGS = [
 
 /* ─── Video Links (수정: 첫번째 영상 링크 교체) ─── */
 const VIDEOS = [
-  { url: "https://youtu.be/_myxQGKKK2U", id: "_myxQGKKK2U", label: "축가 영상 1" },
-  { url: "https://youtu.be/XCfVOudIBlQ?si=V00v6zWX5YPJlbbd", id: "XCfVOudIBlQ", label: "축가 영상 2" },
-  { url: "https://youtu.be/Oq3INO5PIsU?si=e6yWxdrYW_Y3CtOS", id: "Oq3INO5PIsU", label: "축가 영상 3" },
+  { url: "https://youtu.be/WdMo7RjWoiw?si=l5KiTXE8QzmOoMfw", id: "WdMo7RjWoiw", label: "\"멜로망스 사랑인가봐\" 국방컨벤션 진행" },
+  { url: "https://youtu.be/Oq3INO5PIsU?si=jQhjpik7p45RvGAa", id: "Oq3INO5PIsU", label: "결혼식축가 \"알렉스-그대라면\"" },
+  { url: "https://youtu.be/ncOaEidJbos?si=VoOTE-sDzr26U0b4", id: "ncOaEidJbos", label: "웨딩싱어 축가 \"케이시 너의 발걸음에 빛을 비춰줄게\"" },
+  { url: "https://youtu.be/XCfVOudIBlQ?si=ftqqC_ildNw5MZO0", id: "XCfVOudIBlQ", label: "웨딩싱어 축가 \"정인-오르막길\"" },
 ];
 
 /* ─── Review Images ─── */
@@ -1715,13 +1716,14 @@ export default function Home() {
             </p>
           </AnimatedSection>
 
-          {/* 3 Video Cards */}
+          {/* 4 Video Cards */}
           <AnimatedSection delay={0.1}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-10 md:mb-12 md:max-w-3xl md:mx-auto">
               {VIDEOS.map((video, i) => (
                 <a
                   key={i}
                   href={video.url}
+                  aria-label={video.label}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block relative rounded-xl overflow-hidden group aspect-video bg-gray-100 shadow-sm hover:shadow-lg transition-all duration-500"
