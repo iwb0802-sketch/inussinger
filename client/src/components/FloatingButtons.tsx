@@ -1,6 +1,6 @@
 /**
  * 하단 플로팅 버튼
- * 한 줄: [ ▶ 실황영상보기 ] [ SNS 아이콘 pill ] [ 💬 카톡상담하기 ]
+ * 한 줄: [ ▶ 실황영상보기 ] [ SNS 아이콘 pill ] [ 💬 카카오톡 상담 ]
  * 히어로 섹션(100vh) 지나면 하단에 나타남
  */
 import { useState, useEffect } from "react";
@@ -142,7 +142,7 @@ export default function FloatingButtons() {
           ))}
         </div>
 
-        {/* 오른쪽: 카톡상담하기 */}
+        {/* 오른쪽: 카카오톡 상담 */}
         <a
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
@@ -152,7 +152,7 @@ export default function FloatingButtons() {
         >
           <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
           <span className="text-xs tracking-wide font-medium" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
-            카톡상담하기
+            카카오톡 상담
           </span>
         </a>
 

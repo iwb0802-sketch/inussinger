@@ -899,7 +899,7 @@ function SingerStyleFilter() {
     "감동형": "감동",
     "감성형": "감성",
     "가창력형": "가창",
-    "뮤지컬형": "뮤지",
+    "뮤지컬형": "뮤지컬",
   };
 
   // 등급 스타일
@@ -1584,7 +1584,7 @@ export default function Home() {
                 <span style={{ color: MINT }}>이너스뮤직</span>입니다.
               </h2>
               <p className="text-white/60 text-xs md:text-sm mt-3 leading-relaxed">
-                실용음악 전공 &amp; 현역 보컬리스트로 구성된<br className="md:hidden" /> 검증된 축가자와 함께합니다.
+                실용음악 전공 &amp; 현역 보컬리스트로 구성된<br className="md:hidden" /> 검증된 싱어와 함께합니다.
               </p>
             </div>
           </AnimatedSection>
@@ -1593,8 +1593,8 @@ export default function Home() {
             <div className="grid grid-cols-3 gap-2 md:gap-4">
               {[
                 { icon: Calendar, value: 0, displayText: "SINCE 2015", desc: "10년+ 웨딩 경험" },
-                { icon: FileText, value: 5000, suffix: "건+", desc: "실제 누적 후기" },
-                { icon: Users, value: 40000, suffix: "쌍+", desc: "누적 운영 노하우" },
+                { icon: FileText, value: 5000, suffix: "+", desc: "누적 후기" },
+                { icon: Users, value: 40000, suffix: "쌍+", desc: "누적 진행" },
               ].map((item, i) => (
                 <div key={i} className="text-center px-2 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-4 h-4 md:w-5 md:h-5 mx-auto mb-2.5" style={{ color: MINT }} />
@@ -1613,7 +1613,7 @@ export default function Home() {
 
           <AnimatedSection delay={0.3}>
             <div className="flex flex-wrap justify-center gap-2 mt-6 md:mt-8">
-              {["No-show 걱정 없는 인력 관리", "전속 계약 100% 책임 진행", "돌발 상황 완벽 대응"].map((t) => (
+              {["No-show 걱정 없는 인력 관리", "전속 계약 100% 책임 진행", "예비 싱어 상시 대기"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] md:text-xs" style={{ backgroundColor: `${MINT}14`, color: MINT, border: `1px solid ${MINT}33` }}>
                   <CheckCircle className="w-3 h-3" /> {t}
                 </span>
@@ -1629,7 +1629,7 @@ export default function Home() {
           <AnimatedSection>
             <SectionLabel en="REAL REVIEWS, REAL STORIES" />
             <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              고객님들의 생생한 후기
+              실제 고객 후기
             </h2>
             <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
               실제 예식을 진행하신 신랑, 신부님의 카카오톡 후기입니다
@@ -1664,12 +1664,12 @@ export default function Home() {
       <section id="singer-profiles" className="py-16 md:py-28" style={{ backgroundColor: DARK_BG }}>
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="INUSMUSIC SINGERS" />
+            <SectionLabel en="INUS MUSIC SINGERS" />
             <h2 className="text-2xl md:text-4xl font-bold text-white text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              전문 축가자를 직접 선택하세요
+              전문 싱어를 직접 선택하세요
             </h2>
             <p className="text-white/50 text-center text-xs md:text-sm mb-8 md:mb-10">
-              고객님들이 가장 많이 선택한 TOP 축가자들입니다
+              이너스뮤직의 싱어를 소개합니다.
             </p>
             {/* 싱어 찾기 버튼 */}
             <SingerFinderButton />
@@ -1712,7 +1712,7 @@ export default function Home() {
               리얼 웨딩 축가 영상
             </h2>
             <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
-              실제 본식에서 촬영된 영상으로 축가 스타일과 분위기를 직접 확인해보세요
+              실제 본식에서 촬영된 영상으로 축가 스타일과 분위기를 직접 확인해 보세요
             </p>
           </AnimatedSection>
 
@@ -1768,7 +1768,7 @@ export default function Home() {
                     </div>
                     <div>
                       <span className="text-sm font-medium text-gray-900">{item.artist}</span>
-                      <span className="text-gray-400 text-sm ml-2">— {item.song}</span>
+                      <span className="text-gray-400 text-sm ml-2">· {item.song}</span>
                     </div>
                   </a>
                 ))}
@@ -1794,7 +1794,7 @@ export default function Home() {
               <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100 hover:shadow-lg transition-all duration-500">
                 <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-1">싱어 지정 배정</h3>
                 <p className="text-xl md:text-2xl font-bold mb-4" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
-                  180,000원~120,000원
+                  120,000원~180,000원
                 </p>
                 {/* 등급별 가격 */}
                 <div className="space-y-2 mb-5 p-4 rounded-lg bg-gray-50">
@@ -1807,7 +1807,7 @@ export default function Home() {
                     <span className="font-semibold text-gray-900">150,000원</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-gray-600">일반 등급</span>
+                    <span className="text-gray-600">스탠다드 등급</span>
                     <span className="font-semibold text-gray-900">120,000원</span>
                   </div>
                 </div>
@@ -1857,8 +1857,34 @@ export default function Home() {
 
           <AnimatedSection delay={0.2}>
             <p className="text-center text-gray-400 text-xs mt-6">
-              ※ 모든 가격은 부가세 포함 금액이며, 서울 외 지역은 출장비가 별도입니다. 자세한 내용은 카카오톡 상담에서 확인해 주세요.
+              ※ 모든 가격은 부가세 포함 금액입니다.
             </p>
+            <div className="mt-10 sm:mt-12 mx-auto max-w-md">
+              <div className="flex items-center justify-center gap-2 text-[#1a1a1a] text-sm sm:text-[15px] font-bold">
+                <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
+                출장비 안내
+              </div>
+              <p className="mt-1.5 text-center text-[#999] text-[11.5px] sm:text-xs">싱어 1인 기준 · 부가세 포함</p>
+              <ul className="mt-4 rounded-lg bg-white border border-[#ece7e0] divide-y divide-[#f0ece7]">
+                {[
+                  { id: "seoul", label: "서울", fee: 0 },
+                  { id: "gwangmyeong", label: "광명", fee: 10000 },
+                  { id: "anyang", label: "안양·성남·야탑", fee: 20000 },
+                  { id: "bundang", label: "분당·부천", fee: 30000 },
+                  { id: "suwon", label: "의정부·수원·인천·용인", fee: 40000 },
+                ].map((a) => (
+                  <li key={a.id} className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 text-[13px] sm:text-sm">
+                    <span className="text-[#555] break-keep">{a.label}</span>
+                    <span className="text-[#1a1a1a] font-semibold whitespace-nowrap">
+                      {a.fee === 0 ? "추가 비용 없음" : `${a.fee.toLocaleString("ko-KR")}원`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-center text-[#888] text-[11.5px] sm:text-xs break-keep leading-relaxed">
+                서울·경기·인천 외 지역은 진행하지 않습니다.
+              </p>
+            </div>
           </AnimatedSection>
         </div>
       </section>
@@ -1872,7 +1898,7 @@ export default function Home() {
               축가 곡 리스트
             </h2>
             <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
-              아래의 축가 리스트 곡 이외에 원하시는 곡으로도 진행 가능합니다.
+              아래 곡 외에도 원하시는 곡으로 진행할 수 있습니다.
             </p>
           </AnimatedSection>
 
@@ -1979,18 +2005,16 @@ export default function Home() {
       <section className="py-14 md:py-24" style={{ backgroundColor: DARK_BG }}>
         <div className="container max-w-4xl mx-auto text-center">
           <AnimatedSection>
-            <p className="text-white/50 text-xs md:text-sm mb-3">예식 당일, 가장 걱정되는 부분</p>
-            <h2 className="text-xl md:text-3xl font-bold text-white mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              혹시 모를 변수나<br />
-              당일 진행에 대한 불안감
+            <h2 className="text-xl md:text-3xl font-bold text-white mb-8 md:mb-10 leading-snug" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              예식 당일의 변수까지<br />
+              <span style={{ color: MINT }}>시스템으로 대비합니다.</span>
             </h2>
-            <p className="text-xs md:text-sm mb-8 md:mb-10" style={{ color: MINT }}>이너스뮤직은 시스템으로 대비합니다.</p>
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
             <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8 md:mb-10">
               {[
-                { icon: Shield, title: "전속 계약 진행", sub: "No-show 없음" },
+                { icon: Shield, title: "전속 계약 진행", sub: "펑크율 0%" },
                 { icon: CheckCircle, title: "2시간·1시간 전", sub: "이중 체크" },
                 { icon: Users, title: "예비 인력", sub: "상시 대기" },
               ].map((item, i) => (
@@ -2008,7 +2032,7 @@ export default function Home() {
             <div className="grid grid-cols-3 gap-2 md:gap-4">
               {[
                 { label: "실제 영상 확인", icon: Play, href: LINKS.ctaVideo },
-                { label: "카톡 상담하기", icon: MessageSquare, href: LINKS.kakao },
+                { label: "카카오톡 상담", icon: MessageSquare, href: LINKS.kakao },
                 { label: "실제 후기 보기", icon: Star, href: LINKS.ctaReview },
               ].map((item, i) => (
                 <a
@@ -2040,12 +2064,9 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="SPECIAL EVENT" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              이너스뮤직 특별 이벤트
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-10 md:mb-12" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              후기 참여 혜택
             </h2>
-            <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
-              예식을 준비하시는 고객님들께 실질적으로 도움이 되는 혜택을 함께 제공합니다
-            </p>
           </AnimatedSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
@@ -2110,16 +2131,16 @@ export default function Home() {
                 <AccordionTrigger className="text-base md:text-lg font-semibold text-white hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-bold px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
-                    당일날 펑크날까봐 걱정돼요...
+                    예식 당일 펑크가 걱정돼요.
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
                   <div className="pl-10 text-white/80 text-sm md:text-base leading-relaxed space-y-4">
-                    <p className="font-medium text-white">걱정하지 않으셔도 됩니다 😊</p>
+                    <p className="font-medium text-white">예식 당일까지 세 단계로 확인합니다.</p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
-                        <span>예식 당일 <strong style={{ color: MINT }}>2시간 전</strong>, 축가자 준비 상태 1차 체크</span>
+                        <span>예식 당일 <strong style={{ color: MINT }}>2시간 전</strong>, 싱어 준비 상태 1차 체크</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2127,11 +2148,11 @@ export default function Home() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
-                        <span>만일의 상황대비, <strong style={{ color: MINT }}>예비 축가자 대기</strong></span>
+                        <span>만일의 상황대비, <strong style={{ color: MINT }}>예비 싱어 대기</strong></span>
                       </li>
                     </ul>
                     <div className="border-t border-white/10 pt-4 mt-4">
-                      <p className="text-white/60 text-sm mb-2">또한 모든 축가자는</p>
+                      <p className="text-white/60 text-sm mb-2">또한 모든 싱어는</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2200,9 +2221,9 @@ export default function Home() {
       <footer className="py-10 md:py-12" style={{ backgroundColor: "#111111" }}>
         <div className="container max-w-5xl mx-auto text-center">
           <p className="text-base md:text-lg font-semibold mb-2 tracking-[0.2em]" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
-            INUSMUSIC
+            INUS MUSIC
           </p>
-          <p className="text-xs md:text-sm text-white/40 mb-4">웨딩연주 &amp; 행사연주 이너스뮤직</p>
+          <p className="text-xs md:text-sm text-white/40 mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
           <div className="flex items-center justify-center gap-4 md:gap-6 text-xs md:text-sm mb-6">
             <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/70 transition-colors">
               카카오톡: @inusmusics
@@ -2217,7 +2238,7 @@ export default function Home() {
             <p className="text-[11px] md:text-xs text-white/30">사무실 주소: 서울 광진구 자양로 165 4층</p>
             <p className="text-[11px] md:text-xs text-white/30">TEL: 02-423-2772</p>
           </div>
-          <p className="text-xs text-white/20 mt-4">&copy; 2015-{new Date().getFullYear()} INUSMUSIC. All rights reserved.</p>
+          <p className="text-xs text-white/20 mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 

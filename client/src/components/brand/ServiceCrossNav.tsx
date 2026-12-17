@@ -8,7 +8,7 @@ import { ChevronRight } from "lucide-react";
 type Key = "classic" | "jazz" | "musical" | "mc" | "singer";
 
 const EXTRAS: { en: string; ko: string; desc: string; href: string; isNew?: boolean; badge?: string }[] = [
-  { en: "Mobile Invitation", ko: "모바일 청첩장", desc: "이너스뮤직이 만드는 감성 모바일 청첩장. 예약을 완료하신 고객님께만 무료로 제공해 드리는 특별 혜택입니다.", href: "https://inuscard.com", badge: "예약 고객 무료" },
+  { en: "Mobile Invitation", ko: "모바일 청첩장", desc: "예약 고객께 무료로 제공하는 이너스뮤직 모바일 청첩장입니다.", href: "https://inuscard.com", badge: "예약 고객 무료" },
   { en: "Audio Editing", ko: "음원 편집", desc: "축가·행사에 사용할 음원을 원하는 구간과 톤으로 편집해 드리는 서비스입니다.", href: "https://www.inusmusic.com/audio", isNew: true },
   { en: "Pre-wedding Video", ko: "식전영상 제작", desc: "예식 전 상영할 영상을 온라인 에디터로 손쉽게 제작할 수 있는 서비스입니다.", href: "https://www.inusmusic.com/prewedding-video", isNew: true },
 ];
@@ -17,7 +17,7 @@ const ITEMS: { key: Key; en: string; ko: string; desc: string; href: string; img
   { key: "mc", en: "Wedding MC", ko: "결혼식 사회", desc: "사회자 18인 중, 예식에 맞는 한 사람", href: "https://inusmc.co.kr", img: "/images/service-wedding-mc.webp" },
   { key: "classic", en: "Classic", ko: "클래식 연주", desc: "공간의 격을 높이는 현악 · 피아노", href: "https://www.inusclassic.kr", img: "/images/service-classic.webp" },
   { key: "jazz", en: "Jazz", ko: "재즈 연주", desc: "식전부터 행진까지 흐르는 라이브", href: "https://inusjazz.kr", img: "/images/service-jazz.webp" },
-  { key: "musical", en: "Musical Wedding", ko: "뮤지컬웨딩", desc: "예식이 한 편의 공연이 되는 순간", href: "https://www.inusmw.kr", img: "/images/service-musical.webp" },
+  { key: "musical", en: "Musical Wedding", ko: "뮤지컬웨딩", desc: "배우와 함께 만드는 공연형 예식", href: "https://www.inusmw.kr", img: "/images/service-musical.webp" },
   { key: "singer", en: "Wedding Vocal", ko: "축가", desc: "검증된 현역 보컬리스트의 라이브", href: "https://inusmusic.kr", img: "/images/service-vocal.webp" },
 ];
 
@@ -32,16 +32,16 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12 md:mb-14">
-          <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: "#C9A96E" }}>More from INUSMUSIC</p>
+          <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: "#C9A96E" }}>More from INUS MUSIC</p>
           <h2
             id="cross-nav-title"
             className="break-keep leading-snug"
             style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700, fontSize: "clamp(1.4rem, 3.4vw, 2.1rem)", color: "#F0EFE9", wordBreak: "keep-all" }}
           >
-            더 특별한 웨딩을 위한 제안
+            이너스뮤직의 다른 웨딩 서비스
           </h2>
           <p className="mt-4 text-sm leading-[1.9] break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>
-            두 분의 예식에 어울리는 서비스를 더해<br />한층 깊은 감동을 선사합니다.
+            예식의 다른 순간에도<br className="sm:hidden" /> 이너스뮤직의 전문성을 더해 보세요.
           </p>
           <div className="w-10 h-px mx-auto mt-6" style={{ background: "linear-gradient(90deg, transparent, #C9A96E, transparent)" }} />
         </div>
