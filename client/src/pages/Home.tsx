@@ -15,7 +15,7 @@ import {
   MessageSquare, ChevronDown, ChevronLeft, ChevronRight,
   Play, Award, Shield, Heart, Phone, ExternalLink,
   Sparkles, FileText, Headphones, Clock, MapPin, User, X,
-  Pause, Volume2
+  Pause, Volume2, PartyPopper
 } from "lucide-react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import InusCardPopup from "@/components/InusCardPopup";
@@ -1774,6 +1774,72 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* ═══ PROCESS (Light Section) — 축가 진행 안내 ═══ */}
+      <section id="process" className="py-16 md:py-28 bg-white">
+        <div className="container max-w-5xl mx-auto">
+          <AnimatedSection>
+            <SectionLabel en="PROCESS" />
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-10 md:mb-14" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              축가 진행 안내
+            </h2>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.1}>
+            {(() => {
+              const steps = [
+                { icon: Mic, num: "01", title: "싱어 선택", desc: "실제 목소리와 영상을 확인하고 원하는 싱어를 선택합니다." },
+                { icon: Music, num: "02", title: "곡 상담", desc: "예식에 어울리는 축가 선곡과 MR 준비를 함께 진행합니다." },
+                { icon: CheckCircle, num: "03", title: "최종 확인", desc: "예식 주간에 축가곡과 진행 순서를 다시 한번 확인합니다." },
+                { icon: PartyPopper, num: "04", title: "예식 당일", desc: "사전 리허설을 거쳐 본식 축가를 진행합니다." },
+              ];
+              return (
+                <>
+                  {/* Desktop: 4-column */}
+                  <div className="hidden md:grid grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    {steps.map((step, i) => (
+                      <div key={step.num} className="relative text-center group">
+                        {i < steps.length - 1 && (
+                          <div className="absolute top-8 h-px" style={{ left: "calc(50% + 2.5rem)", right: "calc(-50% + 1rem)", backgroundColor: `${MINT}40` }} />
+                        )}
+                        <div className="relative w-16 h-16 mx-auto mb-5 rounded-full border flex items-center justify-center bg-white transition-colors duration-300" style={{ borderColor: `${MINT}55` }}>
+                          <step.icon className="w-6 h-6" style={{ color: MINT }} strokeWidth={1.5} />
+                        </div>
+                        <p className="text-[11px] tracking-[0.2em] mb-1.5" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>{step.num}</p>
+                        <p className="text-base font-semibold text-gray-900 mb-2">{step.title}</p>
+                        <p className="text-sm text-gray-500 leading-relaxed break-keep px-1">{step.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Mobile: vertical timeline */}
+                  <div className="md:hidden max-w-sm mx-auto">
+                    <div className="relative">
+                      <div className="absolute left-[23px] top-6 bottom-6 w-px" style={{ background: `linear-gradient(to bottom, ${MINT}66, ${MINT}22)` }} />
+                      <div>
+                        {steps.map((step) => (
+                          <div key={step.num} className="relative flex items-start gap-5 py-4">
+                            <div className="relative z-10 shrink-0 w-12 h-12 rounded-full border flex items-center justify-center bg-white" style={{ borderColor: `${MINT}55` }}>
+                              <step.icon className="w-5 h-5" style={{ color: MINT }} strokeWidth={1.5} />
+                            </div>
+                            <div className="flex-1 pt-0.5">
+                              <div className="flex items-baseline gap-2 mb-1">
+                                <span className="text-[11px] tracking-[0.15em]" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>{step.num}</span>
+                                <p className="text-base font-semibold text-gray-900">{step.title}</p>
+                              </div>
+                              <p className="text-[13px] text-gray-500 leading-relaxed break-keep">{step.desc}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
           </AnimatedSection>
         </div>
       </section>
