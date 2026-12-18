@@ -98,28 +98,28 @@ export default function FloatingButtons() {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       }`}
     >
-      <div className="flex justify-center items-stretch px-4 pb-6 gap-2">
+      <div className="flex justify-center items-stretch px-2 min-[480px]:px-4 pb-6 gap-1.5 min-[480px]:gap-2">
 
         {/* 왼쪽: 실황영상보기 */}
         <a
           href="https://www.youtube.com/playlist?list=PL1QdKg932DWJUTbAhctW6hoyJ6RtG3M4m"
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-4 py-3 backdrop-blur-sm border transition-all duration-300 shadow-lg group shrink-0`}
+          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 backdrop-blur-sm border transition-all duration-300 shadow-lg group shrink-0`}
           style={{ backgroundColor: 'rgba(26,26,26,0.92)', borderColor: 'rgba(91,188,180,0.35)', color: '#e8f8f7' }}
           onPointerEnter={live.dismiss}
           onClick={live.dismiss}
         >
           {live.on && <LiveGlowLayer rgb="91,188,180" />}
-          <Play className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} style={{ color: '#5BBCB4' }} />
-          <span className="text-xs tracking-wide" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+          <Play className="max-[479px]:hidden w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} style={{ color: '#5BBCB4' }} />
+          <span className="b4 whitespace-nowrap">
             실황영상보기
           </span>
         </a>
 
         {/* 가운데: SNS 아이콘 */}
         <div
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 backdrop-blur-sm border shadow-lg shrink-0`}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 max-[359px]:hidden backdrop-blur-sm border shadow-lg shrink-0`}
           style={{ backgroundColor: 'rgba(26,26,26,0.92)', borderColor: 'rgba(91,188,180,0.35)' }}
         >
           {snsLinks.map((sns, i) => (
@@ -129,7 +129,7 @@ export default function FloatingButtons() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={sns.label}
-              className={`flex items-center justify-center w-11 h-full transition-all duration-200 active:scale-95 ${
+              className={`flex items-center justify-center w-8 min-[480px]:w-11 h-full transition-all duration-200 active:scale-95 ${
                 i < snsLinks.length - 1 ? "border-r" : ""
               }`}
               style={{ color: 'rgba(91,188,180,0.7)', borderColor: 'rgba(91,188,180,0.15)' }}
@@ -147,11 +147,11 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-4 py-3 transition-all duration-300 shadow-lg group shrink-0`}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 transition-all duration-300 shadow-lg group shrink-0`}
           style={{ backgroundColor: '#5BBCB4', color: '#fff' }}
         >
-          <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
-          <span className="text-xs tracking-wide font-medium" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>
+          <MessageCircle className="max-[479px]:hidden w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+          <span className="b4 whitespace-nowrap">
             카카오톡 상담
           </span>
         </a>

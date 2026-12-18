@@ -4,7 +4,7 @@
  * - 브랜드 컬러: 민트 (#5BBCB4)
  * - 다크/라이트 섹션 교차
  * - 영문 대문자 섹션 라벨 + 한글 제목
- * - Playfair Display + Noto Sans KR
+ * - Noto Serif KR + Pretendard + Cormorant Garamond
  * - 네비게이션 바 (sticky, 민트 CTA)
  * - 플로팅 버튼 (카카오톡 + 싱어 프로필) - 3초 라벨 표시
  */
@@ -170,10 +170,10 @@ function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; s
 function SectionLabel({ en, sub }: { en: string; sub?: string }) {
   return (
     <div className="text-center mb-4">
-      <p className="text-xs tracking-[0.25em] uppercase" style={{ color: MINT }}>
+      <p className="lbl uppercase" style={{ color: MINT }}>
         {en}
       </p>
-      {sub && <p className="text-xs text-gray-400 tracking-wider mt-1">{sub}</p>}
+      {sub && <p className="t7 text-gray-400 mt-1">{sub}</p>}
     </div>
   );
 }
@@ -193,7 +193,7 @@ function ReviewSlider({ images }: { images: string[] }) {
   if (images.length === 0) {
     return (
       <div className="text-center p-12 rounded-xl border border-gray-200 bg-white">
-        <p className="text-gray-400 text-sm">후기 이미지가 준비 중입니다</p>
+        <p className="t7 text-gray-400">후기 이미지가 준비 중입니다</p>
       </div>
     );
   }
@@ -226,7 +226,7 @@ function ReviewSlider({ images }: { images: string[] }) {
         ))}
       </div>
       {/* Counter */}
-      <p className="text-center text-xs text-gray-400 pb-3">
+      <p className="t7 text-center text-gray-400 pb-3">
         {current + 1} / {images.length}
       </p>
     </div>
@@ -457,8 +457,8 @@ function SingerFinderButton() {
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
           <span
-            className="text-base font-medium tracking-wide group-hover:opacity-100 transition-opacity"
-            style={{ color: MINT, fontFamily: "'Noto Sans KR', sans-serif" }}
+            className="t6 group-hover:opacity-100 transition-opacity"
+            style={{ color: MINT }}
           >
             내 결혼식에 어울리는 축가 싱어 찾기
           </span>
@@ -493,7 +493,7 @@ function SingerFinderButton() {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={MINT} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
                     </svg>
-                    <span className="text-sm font-semibold" style={{ color: MINT }}>축가 싱어 찾기</span>
+                    <span className="t7" style={{ color: MINT }}>축가 싱어 찾기</span>
                   </div>
                   <button
                     onClick={handleClose}
@@ -524,13 +524,13 @@ function SingerFinderButton() {
                             style={{ width: `${((currentQ + 1) / FINDER_QUESTIONS.length) * 100}%`, backgroundColor: MINT }}
                           />
                         </div>
-                        <span className="text-[11px] whitespace-nowrap" style={{ color: "rgba(255,255,255,0.35)" }}>
+                        <span className="t7 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.35)" }}>
                           {currentQ + 1} / {FINDER_QUESTIONS.length}
                         </span>
                       </div>
 
-                      <p className="text-[10px] tracking-[0.2em] uppercase mb-3" style={{ color: MINT }}>Q{currentQ + 1}</p>
-                      <h3 className="text-lg md:text-xl font-bold text-white mb-6" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                      <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>Q{currentQ + 1}</p>
+                      <h3 className="t3 en text-white mb-6">
                         {FINDER_QUESTIONS[currentQ].question}
                       </h3>
 
@@ -542,12 +542,12 @@ function SingerFinderButton() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.06 }}
                             onClick={() => handleAnswer(opt.value)}
-                            className="text-left px-4 py-3.5 rounded-xl border text-sm transition-all duration-200"
+                            className="t7 text-left px-4 py-3.5 rounded-xl border transition-all duration-200"
                             style={{ backgroundColor: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }}
                             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = `${MINT}18`; e.currentTarget.style.borderColor = MINT; e.currentTarget.style.color = "#fff"; }}
                             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.04)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "rgba(255,255,255,0.75)"; }}
                           >
-                            <span className="text-xs mr-2 font-semibold" style={{ color: MINT }}>{String.fromCharCode(65 + i)}.</span>
+                            <span className="t8 mr-2" style={{ color: MINT }}>{String.fromCharCode(65 + i)}.</span>
                             {opt.label}
                           </motion.button>
                         ))}
@@ -556,7 +556,7 @@ function SingerFinderButton() {
                       {currentQ > 0 && (
                         <button
                           onClick={() => { setCurrentQ(currentQ - 1); setAnswers(answers.slice(0, -1)); }}
-                          className="mt-4 text-xs transition-colors"
+                          className="t8 mt-4 transition-colors"
                           style={{ color: "rgba(255,255,255,0.25)" }}
                           onMouseEnter={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.6)"; }}
                           onMouseLeave={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.25)"; }}
@@ -578,13 +578,13 @@ function SingerFinderButton() {
                     >
                       <div className="text-center mb-5">
                         <div
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs mb-3"
+                          className="t8 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full mb-3"
                           style={{ backgroundColor: `${MINT}22`, color: MINT }}
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                           추천 결과
                         </div>
-                        <h3 className="text-lg font-bold text-white" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                        <h3 className="t3 text-white">
                           고객님 예식에 어울리는 싱어입니다
                         </h3>
                       </div>
@@ -592,7 +592,7 @@ function SingerFinderButton() {
                       {/* 추천 이유 박스 */}
                       {resultReason && (
                         <div
-                          className="rounded-xl px-4 py-3 mb-5 text-xs leading-relaxed text-center"
+                          className="t8 rounded-xl px-4 py-3 mb-5 text-center"
                           style={{ backgroundColor: `${MINT}12`, border: `1px solid ${MINT}33`, color: "rgba(255,255,255,0.7)" }}
                         >
                           <span style={{ color: MINT, fontWeight: 600 }}>✦ 추천 이유  </span>
@@ -617,7 +617,7 @@ function SingerFinderButton() {
                             >
                               {/* 순위 배지 */}
                               <div
-                                className="flex items-center justify-center gap-1 py-1.5 text-[10px] font-bold tracking-wider"
+                                className="t8 flex items-center justify-center gap-1 py-1.5"
                                 style={{ backgroundColor: i === 0 ? `${MINT}22` : "rgba(255,255,255,0.03)", color: rankColors[i] }}
                               >
                                 {i === 0 && <Star className="w-2.5 h-2.5" fill={MINT} />}
@@ -626,23 +626,23 @@ function SingerFinderButton() {
                               <div className="relative aspect-[3/4] overflow-hidden">
                                 <img loading="lazy" decoding="async" src={singer.image} alt={singer.name} className="w-full h-full object-cover" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: gs.bg, color: gs.color }}>
+                                <span className="t8 absolute top-2 right-2 px-1.5 py-0.5 rounded" style={{ background: gs.bg, color: gs.color }}>
                                   {gs.label}
                                 </span>
                                 <div className="absolute bottom-0 left-0 right-0 p-2">
-                                  <p className="text-white font-bold text-sm" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{singer.name}</p>
-                                  <p className="text-white/50 text-[10px]">{singer.career}</p>
+                                  <p className="t7 text-white">{singer.name}</p>
+                                  <p className="t7 text-white/65">{singer.career}</p>
                                 </div>
                               </div>
                               <div className="p-2 flex flex-col flex-1">
                                 <div className="flex flex-wrap gap-1 mb-2">
                                   {singer.styles.map((st) => (
-                                    <span key={st} className="text-[8px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: `${MINT}18`, color: MINT }}>{FILTER_ABBR[st] ?? st}</span>
+                                    <span key={st} className="t8 px-1.5 py-0.5 rounded-full" style={{ backgroundColor: `${MINT}18`, color: MINT }}>{FILTER_ABBR[st] ?? st}</span>
                                   ))}
                                 </div>
                                 <button
                                   onClick={() => setProfileModal(singer)}
-                                  className="flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[11px] text-white font-medium transition-all hover:opacity-90 mt-auto"
+                                  className="t8 flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-white transition-all hover:opacity-90 mt-auto"
                                   style={{ backgroundColor: i === 0 ? MINT : "rgba(91,188,180,0.5)" }}
                                 >
                                   프로필 보기
@@ -656,14 +656,14 @@ function SingerFinderButton() {
                       <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
                         <button
                           onClick={reset}
-                          className="px-5 py-2.5 rounded-xl text-sm border transition-all"
+                          className="b1 px-5 py-2.5 rounded-xl border transition-all"
                           style={{ borderColor: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)" }}
                         >
                           다시 테스트하기
                         </button>
                         <button
                           onClick={handleKakaoShare}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[#3A1D1D] text-sm rounded-xl font-semibold transition-all hover:opacity-90"
+                          className="b1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[#3A1D1D] rounded-xl transition-all hover:opacity-90"
                           style={{ backgroundColor: "#FEE500" }}
                         >
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="#3A1D1D">
@@ -675,7 +675,7 @@ function SingerFinderButton() {
                           href={LINKS.kakao}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-white text-sm rounded-xl transition-all hover:opacity-90"
+                          className="b1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-white rounded-xl transition-all hover:opacity-90"
                           style={{ backgroundColor: MINT }}
                         >
                           <MessageSquare className="w-4 h-4" />
@@ -730,14 +730,14 @@ function SingerFinderButton() {
                   <div className="p-5 flex flex-col gap-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-[10px] tracking-[0.2em] uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="text-2xl font-bold text-white" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                        <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
+                        <h3 className="t3 en text-white">
                           {profileModal.name}
                         </h3>
-                        <p className="text-sm font-medium mt-0.5" style={{ color: MINT }}>{profileModal.career}</p>
+                        <p className="t7 mt-0.5" style={{ color: MINT }}>{profileModal.career}</p>
                       </div>
                       <span
-                        className="flex-shrink-0 px-2.5 py-1 text-[10px] font-bold rounded-lg mt-1"
+                        className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
                         style={{
                           backgroundColor: profileModal.grade === 'premium' ? '#D4A853' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
                           color: profileModal.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#fff',
@@ -748,17 +748,17 @@ function SingerFinderButton() {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {profileModal.styles.map((st) => (
-                        <span key={st} className="text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
+                        <span key={st} className="t8 px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
                           {FILTER_ABBR[st] ?? st}
                         </span>
                       ))}
                     </div>
-                    <p className="text-white/60 text-sm leading-relaxed">{profileModal.desc}</p>
+                    <p className="t7 text-white/65">{profileModal.desc}</p>
                     <a
                       href={profileModal.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -778,7 +778,7 @@ function SingerFinderButton() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     {profileModal.grade && (
                       <span
-                        className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold rounded-lg shadow-lg"
+                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg"
                         style={{
                           backgroundColor: profileModal.grade === 'premium' ? '#D4A853' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
                           color: profileModal.grade === 'standard' ? '#333' : '#fff',
@@ -789,24 +789,24 @@ function SingerFinderButton() {
                     )}
                   </div>
                   <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col justify-center overflow-y-auto">
-                    <p className="text-xs tracking-[0.2em] uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                    <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
+                    <h3 className="t3 en text-white mb-2">
                       {profileModal.name}
                     </h3>
-                    <p className="text-sm md:text-base font-medium mb-4" style={{ color: MINT }}>{profileModal.career}</p>
+                    <p className="t6 mb-4" style={{ color: MINT }}>{profileModal.career}</p>
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {profileModal.styles.map((st) => (
-                        <span key={st} className="text-[10px] px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
+                        <span key={st} className="t8 px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
                           {FILTER_ABBR[st] ?? st}
                         </span>
                       ))}
                     </div>
-                    <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6">{profileModal.desc}</p>
+                    <p className="t6 text-white/85 mb-6">{profileModal.desc}</p>
                     <a
                       href={profileModal.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 text-sm text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -913,21 +913,14 @@ function SingerStyleFilter() {
     <div>
       {/* 필터 배지 — 오른쪽 정렬 */}
       <div className="flex justify-end items-center gap-1.5 mb-8">
-        <span className="text-white/30 text-xs mr-1 tracking-wider">FILTER</span>
+        <span className="t7 text-white/65 mr-1">FILTER</span>
         {SINGER_STYLE_FILTERS.map((f) => (
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
-            className="transition-all duration-200 font-semibold tracking-wider"
+            className="t8 transition-all duration-200"
             style={{
-              fontSize: '10px',
-              padding: '4px 10px',
-              borderRadius: '20px',
-              backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)',
-              color: activeStyle === f.key ? '#fff' : 'rgba(255,255,255,0.45)',
-              border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)',
-              letterSpacing: '0.08em',
-              boxShadow: activeStyle === f.key ? `0 0 12px ${MINT}55` : 'none',
+              padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#fff' : 'rgba(255,255,255,0.45)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', boxShadow: activeStyle === f.key ? `0 0 12px ${MINT}55` : 'none',
             }}
           >
             {FILTER_ABBR[f.key] ?? f.key}
@@ -941,7 +934,7 @@ function SingerStyleFilter() {
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
-            className="flex items-center gap-1.5 text-xs transition-all duration-200"
+            className="t8 flex items-center gap-1.5 transition-all duration-200"
             style={{ color: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.3)' }}
           >
             <span
@@ -994,7 +987,7 @@ function SingerStyleFilter() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   {/* 등급 배지 — 오른쪽 상단 */}
                   <span
-                    className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full text-[10px] font-bold shadow-lg"
+                    className="t8 absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full shadow-lg"
                     style={{
                       background: gs.bg,
                       color: gs.color,
@@ -1005,36 +998,36 @@ function SingerStyleFilter() {
                   </span>
                   {/* 이름 */}
                   <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <p className="text-white font-bold text-sm leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                    <p className="t7 text-white">
                       {singer.name}
                     </p>
-                    <p className="text-white/50 text-[10px] mt-0.5">{singer.career}</p>
+                    <p className="t7 text-white/65 mt-0.5">{singer.career}</p>
                   </div>
                 </div>
                 {/* 스타일 태그 */}
                 <div className="px-2.5 pt-2 flex flex-wrap gap-1">
                   {singer.styles.map((st) => (
-                    <span key={st} className="text-[9px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.12)', color: MINT }}>
+                    <span key={st} className="t8 px-1.5 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.12)', color: MINT }}>
                       {FILTER_ABBR[st] ?? st}
                     </span>
                   ))}
                 </div>
                 {/* 목소리 듣기 + 영상 보기 (2개 나란히) */}
                 <div className="px-2.5 pb-2.5 pt-2">
-                  <div className="flex items-stretch gap-1.5">
+                  <div className="flex items-stretch gap-1.5 max-[359px]:gap-1">
                     {singer.audioFile && (
                       <span
                         role="button"
                         tabIndex={0}
                         onClick={(e) => { e.stopPropagation(); togglePlay(singer.name, singer.audioFile!); }}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); togglePlay(singer.name, singer.audioFile!); } }}
-                        className="flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] text-[10.5px] font-semibold transition-all duration-300 cursor-pointer select-none"
+                        className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
                         style={playing === singer.name
                           ? { background: MINT, color: '#0d0d0d', border: `1px solid ${MINT}` }
                           : { background: 'rgba(91,188,180,0.10)', color: MINT, border: '1px solid rgba(91,188,180,0.4)' }}
                       >
-                        {playing === singer.name ? <Pause size={11} /> : <Play size={11} />}
-                        <span className="truncate">{playing === singer.name ? '재생 중' : '목소리 듣기'}</span>
+                        {playing === singer.name ? <Pause size={11} className="max-[359px]:hidden" /> : <Play size={11} className="max-[359px]:hidden" />}
+                        <span className="truncate max-[359px]:tracking-[-0.04em]">{playing === singer.name ? '재생 중' : '목소리 듣기'}</span>
                         {playing === singer.name && <Volume2 size={11} className="animate-pulse flex-shrink-0" />}
                       </span>
                     )}
@@ -1043,11 +1036,11 @@ function SingerStyleFilter() {
                       tabIndex={0}
                       onClick={(e) => { e.stopPropagation(); openModal(singer); }}
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); openModal(singer); } }}
-                      className="flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] text-[10.5px] font-semibold transition-all duration-300 cursor-pointer select-none"
+                      className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
                       style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.18)' }}
                     >
-                      <Play size={11} className="flex-shrink-0" />
-                      <span className="truncate">영상 보기</span>
+                      <Play size={11} className="flex-shrink-0 max-[359px]:hidden" />
+                      <span className="truncate max-[359px]:tracking-[-0.04em]">영상 보기</span>
                     </span>
                   </div>
 
@@ -1069,8 +1062,8 @@ function SingerStyleFilter() {
                           className="flex flex-col items-center gap-0.5 w-full rounded-md px-2 py-2 cursor-pointer select-none transition-all"
                           style={{ background: `${MINT}1f`, border: `1px solid ${MINT}66` }}
                         >
-                          <span className="text-[10px] leading-tight text-white/75">이 목소리 마음에 드세요?</span>
-                          <span className="flex items-center gap-1 text-[11px] font-bold leading-tight" style={{ color: MINT }}>
+                          <span className="t7 text-white/75">이 목소리 마음에 드세요?</span>
+                          <span className="t8 flex items-center gap-1" style={{ color: MINT }}>
                             축가 영상 보기 <ChevronRight size={11} />
                           </span>
                         </span>
@@ -1123,14 +1116,14 @@ function SingerStyleFilter() {
                   <div className="p-5 flex flex-col gap-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-[10px] tracking-[0.2em] uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="text-2xl font-bold text-white" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                        <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
+                        <h3 className="t3 en text-white">
                           {selectedSinger.name}
                         </h3>
-                        <p className="text-sm font-medium mt-0.5" style={{ color: MINT }}>{selectedSinger.career}</p>
+                        <p className="t7 mt-0.5" style={{ color: MINT }}>{selectedSinger.career}</p>
                       </div>
                       <span
-                        className="flex-shrink-0 px-2.5 py-1 text-[10px] font-bold rounded-lg mt-1"
+                        className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
                         style={{
                           backgroundColor: selectedSinger.grade === 'premium' ? '#D4A853' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
                           color: selectedSinger.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#fff',
@@ -1141,17 +1134,17 @@ function SingerStyleFilter() {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {selectedSinger.styles.map((st) => (
-                        <span key={st} className="text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
+                        <span key={st} className="t8 px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
                           {FILTER_ABBR[st] ?? st}
                         </span>
                       ))}
                     </div>
-                    <p className="text-white/60 text-sm leading-relaxed">{selectedSinger.desc}</p>
+                    <p className="t7 text-white/65">{selectedSinger.desc}</p>
                     <a
                       href={selectedSinger.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -1171,7 +1164,7 @@ function SingerStyleFilter() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     {selectedSinger.grade && (
                       <span
-                        className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold rounded-lg shadow-lg"
+                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg"
                         style={{
                           backgroundColor: selectedSinger.grade === 'premium' ? '#D4A853' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
                           color: selectedSinger.grade === 'standard' ? '#333' : '#fff',
@@ -1182,24 +1175,24 @@ function SingerStyleFilter() {
                     )}
                   </div>
                   <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col justify-center overflow-y-auto">
-                    <p className="text-xs tracking-[0.2em] uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                    <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
+                    <h3 className="t3 en text-white mb-2">
                       {selectedSinger.name}
                     </h3>
-                    <p className="text-sm md:text-base font-medium mb-4" style={{ color: MINT }}>{selectedSinger.career}</p>
+                    <p className="t6 mb-4" style={{ color: MINT }}>{selectedSinger.career}</p>
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {selectedSinger.styles.map((st) => (
-                        <span key={st} className="text-[10px] px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
+                        <span key={st} className="t8 px-2 py-1 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
                           {FILTER_ABBR[st] ?? st}
                         </span>
                       ))}
                     </div>
-                    <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6">{selectedSinger.desc}</p>
+                    <p className="t6 text-white/85 mb-6">{selectedSinger.desc}</p>
                     <a
                       href={selectedSinger.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 text-sm text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -1256,12 +1249,12 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
                 <motion.img key={singer.image} src={singer.image} alt={singer.name} className="absolute inset-0 w-full h-full object-cover" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} />
               ) : (
                 <motion.div key="placeholder" className="absolute inset-0 w-full h-full flex items-center justify-center" style={{ backgroundColor: DARK_BG }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
-                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="text-white/60 text-sm">{singer.name}</p></div>
+                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="t7 text-white/65">{singer.name}</p></div>
                 </motion.div>
               )}
             </AnimatePresence>
             {singer.grade && (
-              <span className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold rounded-lg shadow-lg" style={{ backgroundColor: singer.grade === 'premium' ? '#D4A853' : singer.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)', color: singer.grade === 'standard' ? '#333' : '#fff' }}>
+              <span className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg" style={{ backgroundColor: singer.grade === 'premium' ? '#D4A853' : singer.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)', color: singer.grade === 'standard' ? '#333' : '#fff' }}>
                 {singer.grade === 'premium' ? 'PREMIUM' : singer.grade === 'best' ? 'BEST' : 'STANDARD'}
               </span>
             )}
@@ -1269,11 +1262,11 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
           <div className="w-full md:w-1/2 p-6 md:p-10 flex flex-col justify-center">
             <AnimatePresence mode="wait">
               <motion.div key={singer.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
-                <p className="text-xs tracking-[0.2em] uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{singer.name}</h3>
-                <p className="text-sm md:text-base font-medium mb-4" style={{ color: MINT }}>{singer.career}</p>
-                <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6">{singer.desc}</p>
-                <a href={singer.profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-2.5 text-sm text-white rounded-lg transition-all hover:opacity-90" style={{ backgroundColor: MINT }}>프로필 보기<ExternalLink className="w-4 h-4" /></a>
+                <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
+                <h3 className="t3 en text-white mb-2">{singer.name}</h3>
+                <p className="t6 mb-4" style={{ color: MINT }}>{singer.career}</p>
+                <p className="t6 text-white/85 mb-6">{singer.desc}</p>
+                <a href={singer.profileUrl} target="_blank" rel="noopener noreferrer" className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90" style={{ backgroundColor: MINT }}>프로필 보기<ExternalLink className="w-4 h-4" /></a>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -1341,7 +1334,7 @@ function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
       <div className="container max-w-6xl mx-auto flex items-center justify-between h-16">
-        <a href="#hero" className={`text-lg tracking-[0.3em] font-light ${scrolled ? "text-gray-900" : "text-white"}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+        <a href="#hero" className={`text-lg tracking-[0.3em] font-light ${scrolled ? "text-gray-900" : "text-white"}`} style={{ fontFamily: "var(--font-display-en)" }}>
           INUSMUSIC
         </a>
         <div className="hidden md:flex items-center gap-6">
@@ -1349,7 +1342,7 @@ function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              className={`text-sm transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/80 hover:text-white"}`}
+              className={`b3 transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/85 hover:text-white"}`}
             >
               {item.label}
             </a>
@@ -1358,7 +1351,7 @@ function Navbar() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setServiceOpen((v) => !v)}
-              className={`flex items-center gap-1 text-sm transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/80 hover:text-white"}`}
+              className={`b3 flex items-center gap-1 transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/85 hover:text-white"}`}
             >
               서비스
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${serviceOpen ? "rotate-180" : ""}`} />
@@ -1379,11 +1372,11 @@ function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setServiceOpen(false)}
-                      className="flex items-center gap-1.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors"
                     >
                       {item.label}
                       {item.isNew && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full text-white leading-none" style={{ backgroundColor: MINT }}>
+                        <span className="t8 px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: MINT }}>
                           NEW
                         </span>
                       )}
@@ -1397,7 +1390,7 @@ function Navbar() {
             href={LINKS.kakao}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2 text-sm text-white rounded-lg transition-all duration-300 hover:opacity-90"
+            className="b1 px-5 py-2 text-white rounded-lg transition-all duration-300 hover:opacity-90"
             style={{ backgroundColor: MINT }}
           >
             상담하기
@@ -1423,7 +1416,7 @@ function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-6 py-3 text-sm text-gray-700 hover:bg-gray-50"
+                className="b3 px-6 py-3 text-gray-700 hover:bg-gray-50"
               >
                 {item.label}
               </a>
@@ -1432,7 +1425,7 @@ function Navbar() {
             <div>
               <button
                 onClick={() => setMobileServiceOpen((v) => !v)}
-                className="w-full flex items-center justify-between px-6 py-3 text-sm text-gray-700 hover:bg-gray-50"
+                className="b3 w-full flex items-center justify-between px-6 py-3 text-gray-700 hover:bg-gray-50"
               >
                 서비스
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${mobileServiceOpen ? "rotate-180" : ""}`} />
@@ -1446,11 +1439,11 @@ function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => { setMobileOpen(false); setMobileServiceOpen(false); }}
-                      className="flex items-center gap-1.5 px-10 py-2.5 text-sm text-gray-600 hover:text-gray-900"
+                      className="b3 flex items-center gap-1.5 px-10 py-2.5 text-gray-600 hover:text-gray-900"
                     >
                       {item.label}
                       {item.isNew && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full text-white leading-none" style={{ backgroundColor: MINT }}>
+                        <span className="t8 px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: MINT }}>
                           NEW
                         </span>
                       )}
@@ -1463,7 +1456,7 @@ function Navbar() {
               href={LINKS.kakao}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-6 mt-3 px-5 py-2.5 text-sm text-white rounded-lg text-center"
+              className="b1 mx-6 mt-3 px-5 py-2.5 text-white rounded-lg text-center"
               style={{ backgroundColor: MINT }}
             >
               상담하기
@@ -1502,8 +1495,8 @@ export default function Home() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-sm tracking-[0.3em] text-white/60 mb-6 uppercase"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", textShadow: '0 1px 8px rgba(0,0,0,0.4)' }}
+            className="lbl lbl-mb text-white/65 mb-6 uppercase"
+            style={{ textShadow: '0 1px 8px rgba(0,0,0,0.4)' }}
           >
             PREMIUM WEDDING VOCAL
           </motion.p>
@@ -1511,8 +1504,8 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-[2.1rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight whitespace-nowrap"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", textShadow: '0 2px 20px rgba(0,0,0,0.5), 0 4px 40px rgba(0,0,0,0.3)' }}
+            className="t1 text-white mb-6 whitespace-nowrap"
+            style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5), 0 4px 40px rgba(0,0,0,0.3)' }}
           >
             <span>한 곡의 <span style={{ color: MINT }}>축가</span>가,</span><br />
             예식의 온도를<br className="sm:hidden" /> 바꿉니다.
@@ -1521,7 +1514,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-white/80 mb-10 max-w-xl leading-relaxed tracking-wide font-light"
+            className="t5 text-white/85 mb-10 max-w-xl"
             style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3)' }}
           >
             검증된 현역 보컬리스트가 전하는<br />
@@ -1535,7 +1528,7 @@ export default function Home() {
           >
             <a
               href="#singer-profiles"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white rounded-lg text-base font-medium transition-all duration-300 hover:opacity-90"
+              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white rounded-lg transition-all duration-300 hover:opacity-90"
               style={{ backgroundColor: MINT }}
               onClick={(e) => {
                 e.preventDefault();
@@ -1547,7 +1540,7 @@ export default function Home() {
             </a>
             <a
               href="#trust"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-white/40 text-white rounded-lg text-base font-medium hover:bg-white/10 transition-all duration-300"
+              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-white/40 text-white rounded-lg hover:bg-white/10 transition-all duration-300"
             >
               자세히 알아보기
             </a>
@@ -1567,7 +1560,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 1.2 }}
             className="absolute bottom-10 hidden flex-col items-center gap-2 text-white/50 hover:text-white/70 transition-colors"
           >
-            <span className="text-xs tracking-[0.2em] uppercase">SCROLL</span>
+            <span className="lbl uppercase">SCROLL</span>
             <ChevronDown className="w-5 h-5 animate-bounce" />
           </motion.a>
         </div>
@@ -1579,11 +1572,11 @@ export default function Home() {
           <AnimatedSection>
             <SectionLabel en="SINCE 2015 · TRUSTED EXPERIENCE" />
             <div className="text-center mb-8 md:mb-12">
-              <h2 className="text-2xl md:text-4xl font-bold text-white leading-snug md:leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              <h2 className="t2 text-white">
                 검증된 웨딩 전문 브랜드,<br />
                 <span style={{ color: MINT }}>이너스뮤직</span>입니다.
               </h2>
-              <p className="text-white/60 text-xs md:text-sm mt-3 leading-relaxed">
+              <p className="t7 text-white/65 mt-3">
                 실용음악 전공 &amp; 현역 보컬리스트로 구성된<br className="md:hidden" /> 검증된 싱어와 함께합니다.
               </p>
             </div>
@@ -1598,14 +1591,14 @@ export default function Home() {
               ].map((item, i) => (
                 <div key={i} className="text-center px-2 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-4 h-4 md:w-5 md:h-5 mx-auto mb-2.5" style={{ color: MINT }} />
-                  <p className="text-[15px] md:text-3xl font-bold mb-1.5" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
+                  <p className="n1 mb-1.5" style={{ color: MINT }}>
                     {item.value > 0 ? (
                       <AnimatedCounter end={item.value} suffix={item.suffix} />
                     ) : (
                       item.displayText
                     )}
                   </p>
-                  <p className="text-white/60 text-[10px] md:text-sm leading-tight">{item.desc}</p>
+                  <p className="t7 text-white/65">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1614,7 +1607,7 @@ export default function Home() {
           <AnimatedSection delay={0.3}>
             <div className="flex flex-wrap justify-center gap-2 mt-6 md:mt-8">
               {["No-show 걱정 없는 인력 관리", "전속 계약 100% 책임 진행", "예비 싱어 상시 대기"].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] md:text-xs" style={{ backgroundColor: `${MINT}14`, color: MINT, border: `1px solid ${MINT}33` }}>
+                <span key={t} className="t8 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full" style={{ backgroundColor: `${MINT}14`, color: MINT, border: `1px solid ${MINT}33` }}>
                   <CheckCircle className="w-3 h-3" /> {t}
                 </span>
               ))}
@@ -1628,10 +1621,10 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="REAL REVIEWS, REAL STORIES" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-3">
               실제 고객 후기
             </h2>
-            <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
+            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
               실제 예식을 진행하신 신랑, 신부님의 카카오톡 후기입니다
             </p>
           </AnimatedSection>
@@ -1646,7 +1639,7 @@ export default function Home() {
                 href={LINKS.reviewAll}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 border-2 text-sm rounded-lg font-medium transition-all duration-300 hover:text-white visited:text-[#5BBCB4]"
+                className="b1 inline-flex items-center gap-2 px-6 py-2.5 border-2 rounded-lg transition-all duration-300 hover:text-white visited:text-[#5BBCB4]"
                 style={{ borderColor: MINT, color: MINT }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = MINT; e.currentTarget.style.color = 'white'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = MINT; }}
@@ -1665,10 +1658,10 @@ export default function Home() {
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="INUS MUSIC SINGERS" />
-            <h2 className="text-2xl md:text-4xl font-bold text-white text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-white text-center mb-3">
               전문 싱어를 직접 선택하세요
             </h2>
-            <p className="text-white/50 text-center text-xs md:text-sm mb-8 md:mb-10">
+            <p className="t7 text-white/65 text-center mb-8 md:mb-10">
               이너스뮤직의 싱어를 소개합니다.
             </p>
             {/* 싱어 찾기 버튼 */}
@@ -1691,7 +1684,7 @@ export default function Home() {
                 <button
                   key={i}
                   onClick={() => setGradeModal(item.grade)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/12 hover:border-white/30 transition-all duration-300 text-[11px] md:text-sm text-white/85"
+                  className="b2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/12 hover:border-white/30 transition-all duration-300 text-white/85"
                   style={{ backgroundColor: DARK_CARD }}
                 >
                   <item.icon className="w-3.5 h-3.5" style={{ color: MINT }} />
@@ -1708,10 +1701,10 @@ export default function Home() {
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="REAL WEDDING VOCAL" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-3">
               리얼 웨딩 축가 영상
             </h2>
-            <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
+            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
               실제 본식에서 촬영된 영상으로 축가 스타일과 분위기를 직접 확인해 보세요
             </p>
           </AnimatedSection>
@@ -1753,7 +1746,7 @@ export default function Home() {
           {/* Song List with Links */}
           <AnimatedSection delay={0.2}>
             <div>
-              <p className="text-center text-gray-700 text-base md:text-lg font-semibold tracking-wide mb-6">실황 축가 영상 더보기</p>
+              <p className="t4 text-center text-gray-700 mb-6">실황 축가 영상 더보기</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SONGS.map((item, i) => (
                   <a
@@ -1767,8 +1760,8 @@ export default function Home() {
                       <Play className="w-3.5 h-3.5" style={{ color: MINT }} />
                     </div>
                     <div>
-                      <span className="text-sm font-medium text-gray-900">{item.artist}</span>
-                      <span className="text-gray-400 text-sm ml-2">· {item.song}</span>
+                      <span className="t7 text-gray-900">{item.artist}</span>
+                      <span className="t7 text-gray-400 ml-2">· {item.song}</span>
                     </div>
                   </a>
                 ))}
@@ -1783,7 +1776,7 @@ export default function Home() {
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="PROCESS" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-10 md:mb-14" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-14">
               축가 진행 안내
             </h2>
           </AnimatedSection>
@@ -1808,9 +1801,9 @@ export default function Home() {
                         <div className="relative w-16 h-16 mx-auto mb-5 rounded-full border flex items-center justify-center bg-white transition-colors duration-300" style={{ borderColor: `${MINT}55` }}>
                           <step.icon className="w-6 h-6" style={{ color: MINT }} strokeWidth={1.5} />
                         </div>
-                        <p className="text-[11px] tracking-[0.2em] mb-1.5" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>{step.num}</p>
-                        <p className="text-base font-semibold text-gray-900 mb-2">{step.title}</p>
-                        <p className="text-sm text-gray-500 leading-relaxed break-keep px-1">{step.desc}</p>
+                        <p className="t7 mb-1.5" style={{ color: MINT }}>{step.num}</p>
+                        <p className="t4 text-gray-900 mb-2">{step.title}</p>
+                        <p className="t7 text-gray-500 break-keep px-1">{step.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -1827,10 +1820,10 @@ export default function Home() {
                             </div>
                             <div className="flex-1 pt-0.5">
                               <div className="flex items-baseline gap-2 mb-1">
-                                <span className="text-[11px] tracking-[0.15em]" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>{step.num}</span>
-                                <p className="text-base font-semibold text-gray-900">{step.title}</p>
+                                <span className="t7" style={{ color: MINT }}>{step.num}</span>
+                                <p className="t4 text-gray-900">{step.title}</p>
                               </div>
-                              <p className="text-[13px] text-gray-500 leading-relaxed break-keep">{step.desc}</p>
+                              <p className="t7 text-gray-500 break-keep">{step.desc}</p>
                             </div>
                           </div>
                         ))}
@@ -1849,7 +1842,7 @@ export default function Home() {
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="WEDDING VOCAL PRICING" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-10 md:mb-12" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-12">
               축가 가격 안내
             </h2>
           </AnimatedSection>
@@ -1858,26 +1851,26 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* 지정 배정 */}
               <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100 hover:shadow-lg transition-all duration-500">
-                <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-1">싱어 지정 배정</h3>
-                <p className="text-xl md:text-2xl font-bold mb-4" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
-                  120,000원~180,000원
+                <h3 className="t4 text-gray-900 mb-1">싱어 지정 배정</h3>
+                <p className="n2 mb-4" style={{ color: MINT }}>
+                  120,000<span className="won">원</span>~180,000<span className="won">원</span>
                 </p>
                 {/* 등급별 가격 */}
                 <div className="space-y-2 mb-5 p-4 rounded-lg bg-gray-50">
-                  <div className="flex justify-between items-center text-sm">
+                  <div className="n3 flex justify-between items-center">
                     <span className="text-gray-600">프리미엄 등급</span>
                     <span className="font-semibold text-gray-900">180,000원</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm">
+                  <div className="n3 flex justify-between items-center">
                     <span className="text-gray-600">베스트 등급</span>
                     <span className="font-semibold text-gray-900">150,000원</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm">
+                  <div className="n3 flex justify-between items-center">
                     <span className="text-gray-600">스탠다드 등급</span>
                     <span className="font-semibold text-gray-900">120,000원</span>
                   </div>
                 </div>
-                <ul className="space-y-2 md:space-y-3 text-xs md:text-sm text-gray-600">
+                <ul className="t6 space-y-2 md:space-y-3 text-gray-600">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
                     <span>원하는 싱어 직접 선택</span>
@@ -1899,11 +1892,11 @@ export default function Home() {
 
               {/* 랜덤 배정 */}
               <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100 hover:shadow-lg transition-all duration-500">
-                <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-1">싱어 랜덤 배정</h3>
-                <p className="text-xl md:text-2xl font-bold mb-6" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
-                  100,000원
+                <h3 className="t4 text-gray-900 mb-1">싱어 랜덤 배정</h3>
+                <p className="n2 mb-6" style={{ color: MINT }}>
+                  100,000<span className="won">원</span>
                 </p>
-                <ul className="space-y-2 md:space-y-3 text-xs md:text-sm text-gray-600">
+                <ul className="t7 space-y-2 md:space-y-3 text-gray-600">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
                     <span>검증된 싱어 중 1인 자동 배정</span>
@@ -1922,15 +1915,15 @@ export default function Home() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <p className="text-center text-gray-400 text-xs mt-6">
+            <p className="t7 text-center text-gray-400 mt-6">
               ※ 모든 가격은 부가세 포함 금액입니다.
             </p>
             <div className="mt-10 sm:mt-12 mx-auto max-w-md">
-              <div className="flex items-center justify-center gap-2 text-[#1a1a1a] text-sm sm:text-[15px] font-bold">
+              <div className="t4 flex items-center justify-center gap-2 text-[#1a1a1a]">
                 <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
                 출장비 안내
               </div>
-              <p className="mt-1.5 text-center text-[#999] text-[11.5px] sm:text-xs">싱어 1인 기준 · 부가세 포함</p>
+              <p className="t7 mt-1.5 text-center text-[#999]">싱어 1인 기준 · 부가세 포함</p>
               <ul className="mt-4 rounded-lg bg-white border border-[#ece7e0] divide-y divide-[#f0ece7]">
                 {[
                   { id: "seoul", label: "서울", fee: 0 },
@@ -1939,7 +1932,7 @@ export default function Home() {
                   { id: "bundang", label: "분당·부천", fee: 30000 },
                   { id: "suwon", label: "의정부·수원·인천·용인", fee: 40000 },
                 ].map((a) => (
-                  <li key={a.id} className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 text-[13px] sm:text-sm">
+                  <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">
                     <span className="text-[#555] break-keep">{a.label}</span>
                     <span className="text-[#1a1a1a] font-semibold whitespace-nowrap">
                       {a.fee === 0 ? "추가 비용 없음" : `${a.fee.toLocaleString("ko-KR")}원`}
@@ -1947,7 +1940,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-center text-[#888] text-[11.5px] sm:text-xs break-keep leading-relaxed">
+              <p className="t7 mt-3 text-center text-[#888] break-keep">
                 서울·경기·인천 외 지역은 진행하지 않습니다.
               </p>
             </div>
@@ -1960,10 +1953,10 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="SONG LIST" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-3">
               축가 곡 리스트
             </h2>
-            <p className="text-gray-500 text-center text-xs md:text-sm mb-10 md:mb-12">
+            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
               아래 곡 외에도 원하시는 곡으로 진행할 수 있습니다.
             </p>
           </AnimatedSection>
@@ -1978,7 +1971,7 @@ export default function Home() {
               }
             }}>
               <AccordionItem value="male-solo" id="songlist-male-solo" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
-                <AccordionTrigger className="text-base md:text-lg font-semibold text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
                       <Mic className="w-4 h-4" style={{ color: MINT }} />
@@ -1987,7 +1980,7 @@ export default function Home() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-sm text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
                     {[
                       "결혼해줘_임창정", "그대와 영원히_유재하", "사랑합니다_이재훈", "사랑의 서약_한동준",
                       "사랑하나요_이승환", "라라라_SG워너비", "언제나_허각", "결혼해줄래_이승기",
@@ -2006,7 +1999,7 @@ export default function Home() {
               </AccordionItem>
 
               <AccordionItem value="female-solo" id="songlist-female-solo" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
-                <AccordionTrigger className="text-base md:text-lg font-semibold text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
                       <Music className="w-4 h-4" style={{ color: MINT }} />
@@ -2015,7 +2008,7 @@ export default function Home() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-sm text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
                     {[
                       "그중에 그대를 만나_이선희", "자기야 여보야사랑해_린", "언제나 사랑해_제이세라",
                       "청혼_이소라", "I'm in love_나르샤", "Marry me_양파", "물들어_BMK",
@@ -2035,7 +2028,7 @@ export default function Home() {
               </AccordionItem>
 
               <AccordionItem value="duet" id="songlist-duet" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
-                <AccordionTrigger className="text-base md:text-lg font-semibold text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
                       <Users className="w-4 h-4" style={{ color: MINT }} />
@@ -2044,7 +2037,7 @@ export default function Home() {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-sm text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
                     {[
                       "남과여_김범수, 박선주", "다시태어나도_김도규에스더",
                       "기적_김동률, 이소은", "사랑사랑_김범수, 박정현",
@@ -2071,7 +2064,7 @@ export default function Home() {
       <section className="py-14 md:py-24" style={{ backgroundColor: DARK_BG }}>
         <div className="container max-w-4xl mx-auto text-center">
           <AnimatedSection>
-            <h2 className="text-xl md:text-3xl font-bold text-white mb-8 md:mb-10 leading-snug" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-white mb-8 md:mb-10">
               예식 당일의 변수까지<br />
               <span style={{ color: MINT }}>시스템으로 대비합니다.</span>
             </h2>
@@ -2086,8 +2079,8 @@ export default function Home() {
               ].map((item, i) => (
                 <div key={i} className="px-2 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-5 h-5 md:w-7 md:h-7 mx-auto mb-2.5 md:mb-3" style={{ color: MINT }} />
-                  <p className="text-white/70 text-[10px] md:text-sm leading-tight">{item.title}</p>
-                  <p className="font-semibold text-white text-xs md:text-base mt-1">{item.sub}</p>
+                  <p className="t7 text-white/70">{item.title}</p>
+                  <p className="t4 text-white mt-1">{item.sub}</p>
                 </div>
               ))}
             </div>
@@ -2115,7 +2108,7 @@ export default function Home() {
                   >
                     <item.icon className="w-4 h-4 md:w-5 md:h-5" style={{ color: MINT }} />
                   </div>
-                  <span className="text-white text-[11px] md:text-base font-medium text-center leading-tight">
+                  <span className="t6 text-white text-center">
                     {item.label}
                   </span>
                 </a>
@@ -2130,7 +2123,7 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="SPECIAL EVENT" />
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-10 md:mb-12" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-12">
               후기 참여 혜택
             </h2>
           </AnimatedSection>
@@ -2138,8 +2131,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <AnimatedSection delay={0.1}>
               <div className="p-6 md:p-7 rounded-xl bg-white border border-gray-100">
-                <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">숨고 리뷰 이벤트 참여 혜택</h3>
-                <ul className="space-y-3 text-xs md:text-sm text-gray-600">
+                <h3 className="t4 text-gray-900 mb-4">숨고 리뷰 이벤트 참여 혜택</h3>
+                <ul className="t6 space-y-3 text-gray-600">
                   <li className="flex items-start gap-2">
                     <span style={{ color: MINT }}>•</span>
                     <span><strong style={{ color: MINT }}>2만원 할인</strong> 혜택</span>
@@ -2148,15 +2141,15 @@ export default function Home() {
                     <span style={{ color: MINT }}>•</span>
                     <span>결혼 준비에 꼭 필요한 <strong>웨딩 체크리스트 자료</strong> 제공</span>
                   </li>
-                  <li className="text-xs text-gray-400 ml-4">(실제 예식 준비에 활용 가능한 자료입니다)</li>
+                  <li className="t7 text-gray-400 ml-4">(실제 예식 준비에 활용 가능한 자료입니다)</li>
                 </ul>
               </div>
             </AnimatedSection>
 
             <AnimatedSection delay={0.2}>
               <div className="p-6 md:p-7 rounded-xl bg-white border border-gray-100">
-                <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">블로그 후기 참여 혜택</h3>
-                <ul className="space-y-3 text-xs md:text-sm text-gray-600">
+                <h3 className="t4 text-gray-900 mb-4">블로그 후기 참여 혜택</h3>
+                <ul className="t7 space-y-3 text-gray-600">
                   <li className="flex items-start gap-2">
                     <span style={{ color: MINT }}>•</span>
                     <span><strong style={{ color: MINT }}>추가 혜택</strong> 제공</span>
@@ -2170,7 +2163,7 @@ export default function Home() {
                   href="https://blog.naver.com/inusmusics/220652958346"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-4 text-sm font-medium transition-colors hover:underline"
+                  className="b2 inline-block mt-4 transition-colors hover:underline"
                   style={{ color: MINT }}
                 >
                   자세히 알아보기 →
@@ -2186,7 +2179,7 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="FAQ" />
-            <h2 className="text-2xl md:text-4xl font-bold text-white text-center mb-10 md:mb-12" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h2 className="t2 text-white text-center mb-10 md:mb-12">
               자주 묻는 질문
             </h2>
           </AnimatedSection>
@@ -2194,14 +2187,14 @@ export default function Home() {
           <AnimatedSection delay={0.1}>
             <Accordion type="single" collapsible className="space-y-3">
               <AccordionItem value="faq-1" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
-                <AccordionTrigger className="text-base md:text-lg font-semibold text-white hover:no-underline py-5">
+                <AccordionTrigger className="t5 text-white hover:no-underline py-5">
                   <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
+                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
                     예식 당일 펑크가 걱정돼요.
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="pl-10 text-white/80 text-sm md:text-base leading-relaxed space-y-4">
+                  <div className="t6 pl-10 text-white/85 space-y-4">
                     <p className="font-medium text-white">예식 당일까지 세 단계로 확인합니다.</p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
@@ -2218,7 +2211,7 @@ export default function Home() {
                       </li>
                     </ul>
                     <div className="border-t border-white/10 pt-4 mt-4">
-                      <p className="text-white/60 text-sm mb-2">또한 모든 싱어는</p>
+                      <p className="t7 text-white/65 mb-2">또한 모든 싱어는</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2231,21 +2224,21 @@ export default function Home() {
                       </ul>
                     </div>
                     <div className="mt-4 p-4 rounded-lg" style={{ backgroundColor: `${MINT}15` }}>
-                      <p className="text-sm font-semibold" style={{ color: MINT }}>👉 그 결과, 지금까지 펑크율 0%를 유지하고 있습니다</p>
+                      <p className="t7" style={{ color: MINT }}>👉 그 결과, 지금까지 펑크율 0%를 유지하고 있습니다</p>
                     </div>
                   </div>
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="faq-2" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
-                <AccordionTrigger className="text-base md:text-lg font-semibold text-white hover:no-underline py-5">
+                <AccordionTrigger className="t5 text-white hover:no-underline py-5">
                   <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
+                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
                     등급의 기준은 무엇인가요?
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="pl-10 text-white/80 text-sm md:text-base leading-relaxed space-y-4">
+                  <div className="t6 pl-10 text-white/85 space-y-4">
                     <p className="font-medium text-white">등급은 '실력'이 아닌 '<span style={{ color: MINT }}>경험</span>'을 기준으로 구분됩니다 😊</p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
@@ -2258,7 +2251,7 @@ export default function Home() {
                       </li>
                     </ul>
                     <div className="border-t border-white/10 pt-4 mt-4">
-                      <p className="text-white/60 text-sm mb-2">예를 들어</p>
+                      <p className="t7 text-white/65 mb-2">예를 들어</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2271,7 +2264,7 @@ export default function Home() {
                       </ul>
                     </div>
                     <div className="mt-4 p-4 rounded-lg" style={{ backgroundColor: `${MINT}15` }}>
-                      <p className="text-sm font-semibold" style={{ color: MINT }}>👉 즉, 모든 싱어는 일정 수준 이상의 실력을 기반으로 경험에 따라 등급이 나뉘는 구조입니다</p>
+                      <p className="t6" style={{ color: MINT }}>👉 즉, 모든 싱어는 일정 수준 이상의 실력을 기반으로 경험에 따라 등급이 나뉘는 구조입니다</p>
                     </div>
                   </div>
                 </AccordionContent>
@@ -2286,11 +2279,11 @@ export default function Home() {
       {/* ═══ FOOTER ═══ */}
       <footer className="py-10 md:py-12" style={{ backgroundColor: "#111111" }}>
         <div className="container max-w-5xl mx-auto text-center">
-          <p className="text-base md:text-lg font-semibold mb-2 tracking-[0.2em]" style={{ color: MINT, fontFamily: "'Playfair Display', Georgia, serif" }}>
+          <p className="text-base md:text-lg font-semibold mb-2 tracking-[0.2em]" style={{ color: MINT, fontFamily: "var(--font-display-en)" }}>
             INUS MUSIC
           </p>
-          <p className="text-xs md:text-sm text-white/40 mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
-          <div className="flex items-center justify-center gap-4 md:gap-6 text-xs md:text-sm mb-6">
+          <p className="t7 text-white/65 mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
+          <div className="t7 flex items-center justify-center gap-4 md:gap-6 mb-6">
             <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/70 transition-colors">
               카카오톡: @inusmusics
             </a>
@@ -2300,11 +2293,11 @@ export default function Home() {
             </a>
           </div>
           <div className="border-t border-white/10 pt-5 mt-5 space-y-1">
-            <p className="text-[11px] md:text-xs text-white/30">대표자: 신유진 | 사업자번호: 299-90-00178</p>
-            <p className="text-[11px] md:text-xs text-white/30">사무실 주소: 서울 광진구 자양로 165 4층</p>
-            <p className="text-[11px] md:text-xs text-white/30">TEL: 02-423-2772</p>
+            <p className="t7 text-white/65">대표자: 신유진 | 사업자번호: 299-90-00178</p>
+            <p className="t7 text-white/65">사무실 주소: 서울 광진구 자양로 165 4층</p>
+            <p className="t7 text-white/65">TEL: 02-423-2772</p>
           </div>
-          <p className="text-xs text-white/20 mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
+          <p className="t7 text-white/65 mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 
@@ -2341,24 +2334,24 @@ export default function Home() {
               <div className="p-6 md:p-8">
                 <div className="flex items-center gap-3 mb-2">
                   <span
-                    className="px-3 py-1.5 text-xs font-bold rounded-lg"
+                    className="t8 px-3 py-1.5 rounded-lg"
                     style={{ backgroundColor: GRADE_INFO[gradeModal].color, color: GRADE_INFO[gradeModal].textColor }}
                   >
                     {GRADE_INFO[gradeModal].label}
                   </span>
-                  <p className="text-white/50 text-xs md:text-sm">{GRADE_INFO[gradeModal].criteria}</p>
+                  <p className="t7 text-white/65">{GRADE_INFO[gradeModal].criteria}</p>
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-white mt-3 mb-5" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                <h3 className="t3 text-white mt-3 mb-5">
                   {GRADE_INFO[gradeModal].label} 싱어 명단
                 </h3>
 
                 {/* 선정 기준 안내 */}
                 <div className="rounded-xl p-4 mb-6 space-y-2.5" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p className="text-[11px] md:text-xs text-white/40 mb-1">이너스뮤직 싱어 등급 선정 기준</p>
+                  <p className="t7 text-white/65 mb-1">이너스뮤직 싱어 등급 선정 기준</p>
                   {(["premium", "best", "standard"] as const).map((g) => (
                     <div key={g} className="flex items-center gap-2.5">
                       <span
-                        className="w-[74px] flex-shrink-0 text-center px-2 py-1 text-[10px] font-bold rounded-md"
+                        className="t8 w-[74px] flex-shrink-0 text-center px-2 py-1 rounded-md"
                         style={{
                           backgroundColor: GRADE_INFO[g].color,
                           color: GRADE_INFO[g].textColor,
@@ -2367,7 +2360,7 @@ export default function Home() {
                       >
                         {GRADE_INFO[g].label}
                       </span>
-                      <span className={`text-xs md:text-sm ${g === gradeModal ? "text-white font-medium" : "text-white/35"}`}>
+                      <span className={`t7 ${g === gradeModal ? "text-white" : "text-white/65"}`}>
                         {GRADE_INFO[g].criteria}
                       </span>
                     </div>
@@ -2380,8 +2373,8 @@ export default function Home() {
                     <div key={s.name} className="flex items-center gap-3 p-2.5 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
                       <img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-semibold text-white">{s.name}</p>
-                        <p className="text-[11px] text-white/40">{s.career}</p>
+                        <p className="t7 text-white">{s.name}</p>
+                        <p className="t7 text-white/65">{s.career}</p>
                       </div>
                     </div>
                   ))}
@@ -2391,7 +2384,7 @@ export default function Home() {
                   href={gradeModal === "premium" ? LINKS.singerPremium : gradeModal === "best" ? LINKS.singerBest : LINKS.singerStandard}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 text-sm text-white rounded-xl font-medium transition-all hover:opacity-90"
+                  className="b1 inline-flex items-center justify-center gap-2 w-full px-5 py-3 text-white rounded-xl transition-all hover:opacity-90"
                   style={{ backgroundColor: MINT }}
                 >
                   등급별 프로필 보기

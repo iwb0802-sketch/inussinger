@@ -40,8 +40,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Noto Sans KR', system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --color-mint: oklch(0.72 0.12 175);
   --color-mint-light: oklch(0.82 0.1 175);
   --color-mint-dark: oklch(0.62 0.12 175);
@@ -92,7 +92,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -106,7 +106,7 @@
     @apply cursor-pointer;
   }
   h1, h2, h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-serif-kr);
   }
 }
 
@@ -159,3 +159,6 @@ html {
 .svc-page { word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .svc-page p, .svc-page li, .svc-page dd, .svc-page blockquote { text-wrap: pretty; }
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
+
+/* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./typography.css";

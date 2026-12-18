@@ -60,9 +60,7 @@ export default function QuickNav() {
       <div
         className="flex flex-col overflow-hidden transition-all duration-500 ease-in-out"
         style={{
-          width: open ? "88px" : "0px",
-          opacity: open ? 1 : 0,
-          fontFamily: '"Noto Sans KR", sans-serif',
+          width: open ? "88px" : "0px", opacity: open ? 1 : 0, fontFamily: "var(--font-sans)",
         }}
       >
         <div
@@ -77,7 +75,7 @@ export default function QuickNav() {
             <button
               key={id}
               onClick={() => scrollTo(id)}
-              className="w-full text-left px-4 py-2.5 text-xs tracking-wide transition-all duration-200 whitespace-nowrap"
+              className="t8 w-full text-left px-4 py-2.5 transition-all duration-200 whitespace-nowrap"
               style={{
                 color: active === id ? MINT : "rgba(232,248,247,0.55)",
                 backgroundColor: active === id ? `${MINT}18` : "transparent",
@@ -107,14 +105,9 @@ export default function QuickNav() {
         ) : (
           <ChevronLeft className="w-3 h-3 transition-colors" style={{ color: `${MINT}b0` }} />
         )}
-        <span
+        <span className="t7"
           style={{
-            fontSize: "9px",
-            letterSpacing: "0.15em",
-            writingMode: "vertical-rl",
-            textOrientation: "mixed",
-            color: `${MINT}99`,
-            fontFamily: '"Noto Sans KR", sans-serif',
+            writingMode: "vertical-rl", textOrientation: "mixed", color: `${MINT}99`,
           }}
         >
           메뉴

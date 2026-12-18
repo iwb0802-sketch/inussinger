@@ -32,15 +32,15 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12 md:mb-14">
-          <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: "#C9A96E" }}>More from INUS MUSIC</p>
+          <p className="lbl lbl-mb uppercase mb-4" style={{ color: "#C9A96E" }}>More from INUS MUSIC</p>
           <h2
             id="cross-nav-title"
-            className="break-keep leading-snug"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 700, fontSize: "clamp(1.4rem, 3.4vw, 2.1rem)", color: "#F0EFE9", wordBreak: "keep-all" }}
+            className="t2 break-keep"
+            style={{ color: "#F0EFE9", wordBreak: "keep-all" }}
           >
             이너스뮤직의 다른 웨딩 서비스
           </h2>
-          <p className="mt-4 text-sm leading-[1.9] break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>
+          <p className="t7 mt-4 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>
             예식의 다른 순간에도<br className="sm:hidden" /> 이너스뮤직의 전문성을 더해 보세요.
           </p>
           <div className="w-10 h-px mx-auto mt-6" style={{ background: "linear-gradient(90deg, transparent, #C9A96E, transparent)" }} />
@@ -59,10 +59,10 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
               <img src={s.img} alt={s.ko} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(13,14,18,0.05) 30%, rgba(13,14,18,0.92) 100%)" }} />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                <p className="text-[10px] sm:text-xs tracking-[0.2em] uppercase mb-1.5" style={{ color: "#C9A96E", fontFamily: "'Cormorant Garamond', serif", fontWeight: 700 }}>{s.en}</p>
-                <h3 className="text-base sm:text-lg font-semibold" style={{ fontFamily: "'Noto Serif KR', serif", color: "#F0EFE9" }}>{s.ko}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed break-keep hidden sm:block" style={{ color: "rgba(240,239,233,0.7)", wordBreak: "keep-all" }}>{s.desc}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium" style={{ color: "#5BB5A2" }}>
+                <p className="lbl lbl-mb uppercase mb-1.5" style={{ color: "#C9A96E" }}>{s.en}</p>
+                <h3 className="t3 en" style={{ color: "#F0EFE9" }}>{s.ko}</h3>
+                <p className="t7 mt-1.5 break-keep hidden sm:block" style={{ color: "rgba(240,239,233,0.7)", wordBreak: "keep-all" }}>{s.desc}</p>
+                <span className="t8 mt-3 inline-flex items-center gap-1" style={{ color: "#5BB5A2" }}>
                   자세히 보기 <ChevronRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
@@ -78,17 +78,17 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
           style={{ border: "1px solid rgba(201,169,110,0.4)", background: "linear-gradient(135deg, rgba(201,169,110,0.08), rgba(91,181,162,0.04))" }}
         >
           <div>
-            <p className="text-xs tracking-[0.25em] uppercase mb-2" style={{ color: "#C9A96E" }}>Premium Package</p>
-            <p className="text-lg font-semibold break-keep" style={{ fontFamily: "'Noto Serif KR', serif", color: "#F0EFE9", wordBreak: "keep-all" }}>완성형 패키지</p>
-            <p className="mt-1.5 text-sm break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>사회 · 연주 · 축가를 하나로 묶은 구성을 확인해 보세요</p>
+            <p className="lbl uppercase mb-2" style={{ color: "#C9A96E" }}>Premium Package</p>
+            <p className="t3 break-keep" style={{ color: "#F0EFE9", wordBreak: "keep-all" }}>완성형 패키지</p>
+            <p className="t7 mt-1.5 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>사회 · 연주 · 축가를 하나로 묶은 구성을 확인해 보세요</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap" style={{ color: "#C9A96E" }}>
+          <span className="t7 inline-flex items-center gap-1.5 whitespace-nowrap" style={{ color: "#C9A96E" }}>
             패키지 자세히 보기 <ChevronRight size={15} className="transition-transform group-hover:translate-x-1" />
           </span>
         </a>
 
         <div className="mt-10 md:mt-14">
-          <p className="text-center text-xs tracking-[0.3em] uppercase mb-4 md:mb-5" style={{ color: "#8A8B93" }}>함께 준비하면 좋은 서비스</p>
+          <p className="t8 caps text-center uppercase mb-4 md:mb-5" style={{ color: "#8A8B93" }}>함께 준비하면 좋은 서비스</p>
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4 max-md:overflow-hidden max-md:rounded-xl max-md:border max-md:border-[#2A2B32] max-md:divide-y max-md:divide-[#2A2B32]">
             {EXTRAS.map((x) => (
               <a
@@ -98,13 +98,13 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
                 className="group flex items-start justify-between gap-4 bg-[#141519] px-4 py-3.5 md:rounded-xl md:border md:border-[#2A2B32] md:px-5 md:py-5 transition-colors md:hover:border-[#C9A96E]/40"
               >
                 <div className="min-w-0">
-                  <p className="hidden md:block text-xs tracking-[0.2em] uppercase mb-1.5" style={{ color: "#C9A96E", fontFamily: "'Cormorant Garamond', serif", fontWeight: 700 }}>{x.en}</p>
-                  <p className="flex items-center gap-2 text-base font-semibold" style={{ fontFamily: "'Noto Serif KR', serif", color: "#F0EFE9" }}>
+                  <p className="lbl hidden md:block uppercase mb-1.5" style={{ color: "#C9A96E" }}>{x.en}</p>
+                  <p className="t3 en flex items-center gap-2" style={{ color: "#F0EFE9" }}>
                     {x.ko}
-                    {x.isNew && <span className="rounded-full px-1.5 py-0.5 text-[9px] font-bold tracking-wide leading-none" style={{ backgroundColor: "rgba(201,169,110,0.2)", color: "#C9A96E" }}>NEW</span>}
-                    {x.badge && <span className="rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide leading-none whitespace-nowrap" style={{ backgroundColor: "rgba(91,181,162,0.16)", color: "#5BB5A2" }}>{x.badge}</span>}
+                    {x.isNew && <span className="t8 rounded-full px-1.5 py-0.5" style={{ backgroundColor: "rgba(201,169,110,0.2)", color: "#C9A96E" }}>NEW</span>}
+                    {x.badge && <span className="t8 rounded-full px-2 py-0.5 whitespace-nowrap" style={{ backgroundColor: "rgba(91,181,162,0.16)", color: "#5BB5A2" }}>{x.badge}</span>}
                   </p>
-                  <p className="mt-1 md:mt-2 text-xs leading-relaxed break-keep text-pretty" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>{x.desc}</p>
+                  <p className="t7 mt-1 md:mt-2 break-keep text-pretty" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>{x.desc}</p>
                 </div>
                 <ChevronRight size={15} className="mt-1 shrink-0 transition-transform group-hover:translate-x-1" style={{ color: "#5BB5A2" }} />
               </a>
