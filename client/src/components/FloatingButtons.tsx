@@ -94,6 +94,7 @@ export default function FloatingButtons() {
 
   return (
     <div
+      data-bottom-bar
       className={`fixed bottom-0 left-0 right-0 z-50 transition-all duration-500 pointer-events-none ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
       }`}
@@ -148,7 +149,7 @@ export default function FloatingButtons() {
           target="_blank"
           rel="noopener noreferrer"
           className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 transition-all duration-300 shadow-lg group shrink-0`}
-          style={{ backgroundColor: '#5BBCB4', color: '#fff' }}
+          style={{ backgroundColor: '#5BBCB4', color: '#0d0e12' }}
         >
           <MessageCircle className="max-[479px]:hidden w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
           <span className="b4 whitespace-nowrap">

@@ -684,7 +684,7 @@ function SingerFinderButton() {
                           href={LINKS.kakao}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="b1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-white rounded-xl transition-all hover:opacity-90"
+                          className="b1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[#0d0e12] rounded-xl transition-all hover:opacity-90"
                           style={{ backgroundColor: MINT }}
                         >
                           <MessageSquare className="w-4 h-4" />
@@ -767,7 +767,7 @@ function SingerFinderButton() {
                       href={profileModal.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -815,7 +815,7 @@ function SingerFinderButton() {
                       href={profileModal.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -1036,7 +1036,7 @@ function SingerStyleFilter() {
                           : { background: 'rgba(91,188,180,0.10)', color: MINT, border: '1px solid rgba(91,188,180,0.4)' }}
                       >
                         {playing === singer.name ? <Pause size={11} className="max-[359px]:hidden" /> : <Play size={11} className="max-[359px]:hidden" />}
-                        <span className="truncate max-[359px]:tracking-[-0.04em]">{playing === singer.name ? '재생 중' : '목소리 듣기'}</span>
+                        <span className="whitespace-nowrap max-[359px]:tracking-[-0.04em]">{playing === singer.name ? '재생 중' : (<><span className="md:hidden">듣기</span><span className="hidden md:inline">목소리 듣기</span></>)}</span>
                         {playing === singer.name && <Volume2 size={11} className="animate-pulse flex-shrink-0" />}
                       </span>
                     )}
@@ -1049,7 +1049,7 @@ function SingerStyleFilter() {
                       style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.18)' }}
                     >
                       <Play size={11} className="flex-shrink-0 max-[359px]:hidden" />
-                      <span className="truncate max-[359px]:tracking-[-0.04em]">영상 보기</span>
+                      <span className="whitespace-nowrap max-[359px]:tracking-[-0.04em]"><span className="md:hidden">영상</span><span className="hidden md:inline">영상 보기</span></span>
                     </span>
                   </div>
 
@@ -1153,7 +1153,7 @@ function SingerStyleFilter() {
                       href={selectedSinger.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -1201,7 +1201,7 @@ function SingerStyleFilter() {
                       href={selectedSinger.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90 w-fit"
+                      className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
                       style={{ backgroundColor: MINT }}
                     >
                       프로필 보기
@@ -1275,7 +1275,7 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
                 <h3 className="t3 en text-white mb-2">{singer.name}</h3>
                 <p className="t6 mb-4" style={{ color: MINT }}>{singer.career}</p>
                 <p className="t6 text-white/85 mb-6">{singer.desc}</p>
-                <a href={singer.profileUrl} target="_blank" rel="noopener noreferrer" className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-white rounded-lg transition-all hover:opacity-90" style={{ backgroundColor: MINT }}>프로필 보기<ExternalLink className="w-4 h-4" /></a>
+                <a href={singer.profileUrl} target="_blank" rel="noopener noreferrer" className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90" style={{ backgroundColor: MINT }}>프로필 보기<ExternalLink className="w-4 h-4" /></a>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -1385,7 +1385,7 @@ function Navbar() {
                     >
                       {item.label}
                       {item.isNew && (
-                        <span className="t8 px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: MINT }}>
+                        <span className="t8 px-1.5 py-0.5 rounded-full text-[#0d0e12]" style={{ backgroundColor: MINT }}>
                           NEW
                         </span>
                       )}
@@ -1399,7 +1399,7 @@ function Navbar() {
             href={LINKS.kakao}
             target="_blank"
             rel="noopener noreferrer"
-            className="b1 px-5 py-2 text-white rounded-lg transition-all duration-300 hover:opacity-90"
+            className="b1 px-5 py-2 text-[#0d0e12] rounded-lg transition-all duration-300 hover:opacity-90"
             style={{ backgroundColor: MINT }}
           >
             상담하기
@@ -1452,7 +1452,7 @@ function Navbar() {
                     >
                       {item.label}
                       {item.isNew && (
-                        <span className="t8 px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: MINT }}>
+                        <span className="t8 px-1.5 py-0.5 rounded-full text-[#0d0e12]" style={{ backgroundColor: MINT }}>
                           NEW
                         </span>
                       )}
@@ -1465,7 +1465,7 @@ function Navbar() {
               href={LINKS.kakao}
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 mx-6 mt-3 px-5 py-2.5 text-white rounded-lg text-center"
+              className="b1 mx-6 mt-3 px-5 py-2.5 text-[#0d0e12] rounded-lg text-center"
               style={{ backgroundColor: MINT }}
             >
               상담하기
@@ -1537,7 +1537,7 @@ export default function Home() {
           >
             <a
               href="#singer-profiles"
-              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-white rounded-lg transition-all duration-300 hover:opacity-90"
+              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 text-[#0d0e12] rounded-lg transition-all duration-300 hover:opacity-90"
               style={{ backgroundColor: MINT }}
               onClick={(e) => {
                 e.preventDefault();
@@ -2199,7 +2199,7 @@ export default function Home() {
               <AccordionItem value="faq-1" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
                 <AccordionTrigger className="t5 text-white hover:no-underline py-5">
                   <div className="flex items-center gap-3">
-                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
+                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: '#0d0e12' }}>Q</span>
                     예식 당일 펑크가 걱정돼요.
                   </div>
                 </AccordionTrigger>
@@ -2243,7 +2243,7 @@ export default function Home() {
               <AccordionItem value="faq-2" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
                 <AccordionTrigger className="t5 text-white hover:no-underline py-5">
                   <div className="flex items-center gap-3">
-                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: 'white' }}>Q</span>
+                    <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: '#0d0e12' }}>Q</span>
                     등급의 기준은 무엇인가요?
                   </div>
                 </AccordionTrigger>
@@ -2394,7 +2394,7 @@ export default function Home() {
                   href={gradeModal === "premium" ? LINKS.singerPremium : gradeModal === "best" ? LINKS.singerBest : LINKS.singerStandard}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="b1 inline-flex items-center justify-center gap-2 w-full px-5 py-3 text-white rounded-xl transition-all hover:opacity-90"
+                  className="b1 inline-flex items-center justify-center gap-2 w-full px-5 py-3 text-[#0d0e12] rounded-xl transition-all hover:opacity-90"
                   style={{ backgroundColor: MINT }}
                 >
                   등급별 프로필 보기

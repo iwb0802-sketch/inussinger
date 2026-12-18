@@ -38,7 +38,7 @@ export default function InusCardPopup() {
 
   return (
     <div
-      className="fixed top-20 left-4 sm:left-6 z-[100]"
+      className="inus-card-pop fixed top-20 left-4 sm:left-6 z-[100]"
       style={{ animation: "fadeInUp 0.4s cubic-bezier(0.23,1,0.32,1)" }}
     >
       {/* 미니 토글 버튼 */}

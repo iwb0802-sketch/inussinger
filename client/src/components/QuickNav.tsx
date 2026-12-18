@@ -53,7 +53,7 @@ export default function QuickNav() {
 
   return (
     <div
-      className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex items-center transition-all duration-500"
+      className="inus-quicknav fixed right-0 top-1/2 -translate-y-1/2 z-50 flex items-center transition-all duration-500"
       style={{ opacity: visible ? 1 : 0, pointerEvents: visible ? "auto" : "none" }}
     >
       {/* 펼쳐지는 메뉴 패널 */}
