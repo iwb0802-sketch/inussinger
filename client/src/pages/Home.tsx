@@ -160,8 +160,17 @@ function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; s
   }, [isInView, end, duration]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {count.toLocaleString()}{suffix}
+    <span ref={ref}>
+      {count.toLocaleString()}
+      {(() => {
+        const m = suffix.match(/^([가-힣]*)(.*)$/);
+        const unit = m ? m[1] : "";
+        const sym = m ? m[2] : suffix;
+        return (<>
+          {unit && <span className="stat-unit">{unit}</span>}
+          {sym && <span className="stat-sym">{sym}</span>}
+        </>);
+      })()}
     </span>
   );
 }
@@ -1585,20 +1594,21 @@ export default function Home() {
           <AnimatedSection delay={0.15}>
             <div className="grid grid-cols-3 gap-2 md:gap-4">
               {[
-                { icon: Calendar, value: 0, displayText: "SINCE 2015", desc: "10년+ 웨딩 경험" },
+                { icon: Calendar, value: 0, displayText: "2015", desc: "10년+ 웨딩 경험" },
                 { icon: FileText, value: 5000, suffix: "+", desc: "누적 후기" },
                 { icon: Users, value: 40000, suffix: "쌍+", desc: "누적 진행" },
               ].map((item, i) => (
-                <div key={i} className="text-center px-2 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
+                <div key={i} className="text-center px-1 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-4 h-4 md:w-5 md:h-5 mx-auto mb-2.5" style={{ color: MINT }} />
-                  <p className="n1 mb-1.5" style={{ color: MINT }}>
+                  <p className="stat-since" style={{ color: MINT }} aria-hidden={i !== 0}>{i === 0 ? "Since" : "\u00A0"}</p>
+                  <p className="stat stat--sg mb-1.5" style={{ color: MINT }}>
                     {item.value > 0 ? (
                       <AnimatedCounter end={item.value} suffix={item.suffix} />
                     ) : (
                       item.displayText
                     )}
                   </p>
-                  <p className="t7 text-white/65">{item.desc}</p>
+                  <p className="stat-lbl text-white/65">{item.desc}</p>
                 </div>
               ))}
             </div>
