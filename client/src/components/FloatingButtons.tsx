@@ -106,7 +106,7 @@ export default function FloatingButtons() {
           href="https://www.youtube.com/playlist?list=PL1QdKg932DWJUTbAhctW6hoyJ6RtG3M4m"
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 backdrop-blur-sm border transition-all duration-300 shadow-lg group shrink-0`}
+          className={`relative ${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 backdrop-blur-sm border transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)] group shrink-0`}
           style={{ backgroundColor: 'rgba(26,26,26,0.92)', borderColor: 'rgba(91,188,180,0.35)', color: '#e8f8f7' }}
           onPointerEnter={live.dismiss}
           onClick={live.dismiss}
@@ -120,8 +120,8 @@ export default function FloatingButtons() {
 
         {/* 가운데: SNS 아이콘 */}
         <div
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 max-[359px]:hidden backdrop-blur-sm border shadow-lg shrink-0`}
-          style={{ backgroundColor: 'rgba(26,26,26,0.92)', borderColor: 'rgba(91,188,180,0.35)' }}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-0 max-[359px]:hidden backdrop-blur-sm border shadow-[0_8px_24px_rgba(0,0,0,0.25)] shrink-0`}
+          style={{ backgroundColor: 'rgba(26,26,26,0.92)', borderColor: 'rgba(240,239,233,0.10)' }}
         >
           {snsLinks.map((sns, i) => (
             <a
@@ -148,8 +148,8 @@ export default function FloatingButtons() {
           href="https://pf.kakao.com/_wxovaM/chat"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 transition-all duration-300 shadow-lg group shrink-0`}
-          style={{ backgroundColor: '#5BBCB4', color: '#0d0e12' }}
+          className={`${visible ? 'pointer-events-auto' : 'pointer-events-none'} flex items-center gap-2 px-2.5 min-[480px]:px-4 py-3 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)] group shrink-0`}
+          style={{ backgroundColor: '#5BBCB4', color: '#0D0E12' }}
         >
           <MessageCircle className="max-[479px]:hidden w-4 h-4 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
           <span className="b4 whitespace-nowrap">

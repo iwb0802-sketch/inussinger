@@ -28,7 +28,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
       id="more-services"
       aria-labelledby="cross-nav-title"
       className="relative py-20 md:py-28"
-      style={{ backgroundColor: background, borderTop: "1px solid rgba(201,169,110,0.14)" }}
+      style={{ backgroundColor: background, borderTop: "1px solid rgba(240,239,233,0.10)" }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12 md:mb-14">
@@ -43,7 +43,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
           <p className="t7 mt-4 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>
             예식의 다른 순간에도<br className="sm:hidden" /> 이너스뮤직의 전문성을 더해 보세요.
           </p>
-          <div className="w-10 h-px mx-auto mt-6" style={{ background: "linear-gradient(90deg, transparent, #C9A96E, transparent)" }} />
+          <div className="w-10 h-px mx-auto mt-6" style={{ background: "rgba(240,239,233,0.10)" }} />
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -54,15 +54,15 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block overflow-hidden rounded-xl aspect-[4/5] sm:aspect-[3/4]"
-              style={{ border: "1px solid #2A2B32", backgroundColor: "#141519" }}
+              style={{ border: "1px solid rgba(240,239,233,0.10)", backgroundColor: "#16171C" }}
             >
               <img src={s.img} alt={s.ko} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(13,14,18,0.05) 30%, rgba(13,14,18,0.92) 100%)" }} />
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                <p className="lbl lbl-mb uppercase mb-1.5" style={{ color: "#C9A96E" }}>{s.en}</p>
+                <p className="lbl lbl-mb uppercase mb-1.5" style={{ color: "#5BBCB4" }}>{s.en}</p>
                 <h3 className="t3 en" style={{ color: "#F0EFE9" }}>{s.ko}</h3>
                 <p className="t7 mt-1.5 break-keep hidden sm:block" style={{ color: "rgba(240,239,233,0.7)", wordBreak: "keep-all" }}>{s.desc}</p>
-                <span className="t8 mt-3 inline-flex items-center gap-1" style={{ color: "#5BB5A2" }}>
+                <span className="t8 mt-3 inline-flex items-center gap-1" style={{ color: "#5BBCB4" }}>
                   자세히 보기 <ChevronRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
@@ -74,39 +74,39 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
           href="https://www.inusmusic.com/package"
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl px-6 py-6 sm:px-8 transition-colors hover:bg-[#C9A96E]/[0.07]"
-          style={{ border: "1px solid rgba(201,169,110,0.4)", background: "linear-gradient(135deg, rgba(201,169,110,0.08), rgba(91,181,162,0.04))" }}
+          className="group mt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl px-6 py-6 sm:px-8 transition-colors hover:bg-[#5BBCB4]/10"
+          style={{ border: "1px solid rgba(240,239,233,0.10)", background: "none" }}
         >
           <div>
             <p className="lbl uppercase mb-2" style={{ color: "#C9A96E" }}>Premium Package</p>
             <p className="t3 break-keep" style={{ color: "#F0EFE9", wordBreak: "keep-all" }}>완성형 패키지</p>
             <p className="t7 mt-1.5 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>사회 · 연주 · 축가를 하나로 묶은 구성을 확인해 보세요</p>
           </div>
-          <span className="t7 inline-flex items-center gap-1.5 whitespace-nowrap" style={{ color: "#C9A96E" }}>
+          <span className="t7 inline-flex items-center gap-1.5 whitespace-nowrap" style={{ color: "#5BBCB4" }}>
             패키지 자세히 보기 <ChevronRight size={15} className="transition-transform group-hover:translate-x-1" />
           </span>
         </a>
 
         <div className="mt-10 md:mt-14">
           <p className="t8 caps text-center uppercase mb-4 md:mb-5" style={{ color: "#8A8B93" }}>함께 준비하면 좋은 서비스</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4 max-md:overflow-hidden max-md:rounded-xl max-md:border max-md:border-[#2A2B32] max-md:divide-y max-md:divide-[#2A2B32]">
+          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4 max-md:overflow-hidden max-md:rounded-xl max-md:border max-md:border-[rgba(240,239,233,0.10)] max-md:divide-y max-md:divide-[rgba(240,239,233,0.10)]">
             {EXTRAS.map((x) => (
               <a
                 key={x.en}
                 href={x.href}
                 {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex items-start justify-between gap-4 bg-[#141519] px-4 py-3.5 md:rounded-xl md:border md:border-[#2A2B32] md:px-5 md:py-5 transition-colors md:hover:border-[#C9A96E]/40"
+                className="group flex items-start justify-between gap-4 bg-[#16171C] px-4 py-3.5 md:rounded-xl md:border md:border-[rgba(240,239,233,0.10)] md:px-5 md:py-5 transition-colors md:hover:border-[#5BBCB4]/40"
               >
                 <div className="min-w-0">
-                  <p className="lbl hidden md:block uppercase mb-1.5" style={{ color: "#C9A96E" }}>{x.en}</p>
+                  <p className="lbl hidden md:block uppercase mb-1.5" style={{ color: "#5BBCB4" }}>{x.en}</p>
                   <p className="t3 en flex items-center gap-2" style={{ color: "#F0EFE9" }}>
                     {x.ko}
-                    {x.isNew && <span className="t8 rounded-full px-1.5 py-0.5" style={{ backgroundColor: "rgba(201,169,110,0.2)", color: "#C9A96E" }}>NEW</span>}
-                    {x.badge && <span className="t8 rounded-full px-2 py-0.5 whitespace-nowrap" style={{ backgroundColor: "rgba(91,181,162,0.16)", color: "#5BB5A2" }}>{x.badge}</span>}
+                    {x.isNew && <span className="t8 rounded-full px-1.5 py-0.5" style={{ backgroundColor: "rgba(91,188,180,0.16)", color: "#5BBCB4" }}>NEW</span>}
+                    {x.badge && <span className="t8 rounded-full px-2 py-0.5 whitespace-nowrap" style={{ backgroundColor: "rgba(91,188,180,0.16)", color: "#5BBCB4" }}>{x.badge}</span>}
                   </p>
                   <p className="t7 mt-1 md:mt-2 break-keep text-pretty" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>{x.desc}</p>
                 </div>
-                <ChevronRight size={15} className="mt-1 shrink-0 transition-transform group-hover:translate-x-1" style={{ color: "#5BB5A2" }} />
+                <ChevronRight size={15} className="mt-1 shrink-0 transition-transform group-hover:translate-x-1" style={{ color: "#5BBCB4" }} />
               </a>
             ))}
           </div>

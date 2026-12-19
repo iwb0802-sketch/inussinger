@@ -107,8 +107,8 @@ const ROSTER_ONLY_SINGERS: { name: string; career: string; image: string; grade:
 
 // 등급별 선정 기준 및 배지 스타일
 const GRADE_INFO: Record<"premium" | "best" | "standard", { label: string; criteria: string; color: string; textColor: string }> = {
-  premium: { label: "PREMIUM", criteria: "축가 경력 8년 이상", color: "#D4A853", textColor: "#fff" },
-  best: { label: "BEST", criteria: "축가 경력 5년 이상", color: MINT, textColor: "#fff" },
+  premium: { label: "PREMIUM", criteria: "축가 경력 8년 이상", color: "#C9A96E", textColor: "#0D0E12" },
+  best: { label: "BEST", criteria: "축가 경력 5년 이상", color: MINT, textColor: "#0D0E12" },
   standard: { label: "STANDARD", criteria: "축가 경력 3년 이상", color: "rgba(255,255,255,0.15)", textColor: "rgba(255,255,255,0.85)" },
 };
 
@@ -208,7 +208,7 @@ function ReviewSlider({ images }: { images: string[] }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-white shadow-sm">
+    <div className="relative overflow-hidden rounded-xl bg-white ">
       <div className="relative aspect-[4/3] md:aspect-[16/9]">
         <AnimatePresence mode="wait">
           <motion.img
@@ -441,8 +441,8 @@ function SingerFinderButton() {
   };
 
   const gradeStyle = (grade: string) => {
-    if (grade === "premium") return { bg: "linear-gradient(135deg, #C9973A 0%, #E8C56A 50%, #C9973A 100%)", color: "#fff", label: "PREMIUM" };
-    if (grade === "best") return { bg: MINT, color: "#fff", label: "BEST" };
+    if (grade === "premium") return { bg: "#C9A96E", color: "#0D0E12", label: "PREMIUM" };
+    if (grade === "best") return { bg: MINT, color: "#0D0E12", label: "BEST" };
     return { bg: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.85)", label: "STANDARD" };
   };
 
@@ -452,11 +452,11 @@ function SingerFinderButton() {
       <div className="flex justify-center mb-10 md:mb-14">
         <button
           onClick={handleOpen}
-          className="flex items-center gap-3 px-7 py-4 rounded-2xl border-2 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl group"
+          className="flex items-center gap-3 px-7 py-4 rounded-2xl border-2 transition-all duration-300 hover:scale-[1.02]  group"
           style={{
             backgroundColor: "rgba(91,188,180,0.07)",
             borderColor: MINT,
-            boxShadow: `0 0 24px ${MINT}33`,
+            
             minWidth: "300px",
             maxWidth: "480px",
             width: "100%",
@@ -539,7 +539,7 @@ function SingerFinderButton() {
                       </div>
 
                       <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>Q{currentQ + 1}</p>
-                      <h3 className="t3 en text-white mb-6">
+                      <h3 className="t3 en text-[#F0EFE9] mb-6">
                         {FINDER_QUESTIONS[currentQ].question}
                       </h3>
 
@@ -593,7 +593,7 @@ function SingerFinderButton() {
                           <Sparkles className="w-3.5 h-3.5" />
                           추천 결과
                         </div>
-                        <h3 className="t3 text-white">
+                        <h3 className="t3 text-[#F0EFE9]">
                           고객님 예식에 어울리는 싱어입니다
                         </h3>
                       </div>
@@ -613,7 +613,7 @@ function SingerFinderButton() {
                         {result.map((singer, i) => {
                           const gs = gradeStyle(singer.grade);
                           const rankLabels = ["1순위", "2순위", "3순위"];
-                          const rankColors = [MINT, "#A8D8D4", "rgba(255,255,255,0.35)"];
+                          const rankColors = [MINT, "#5BBCB4", "rgba(255,255,255,0.35)"];
                           const rankBorders = [`1.5px solid ${MINT}`, `1.5px solid rgba(91,188,180,0.4)`, "1.5px solid rgba(255,255,255,0.08)"];
                           return (
                             <motion.div
@@ -639,8 +639,8 @@ function SingerFinderButton() {
                                   {gs.label}
                                 </span>
                                 <div className="absolute bottom-0 left-0 right-0 p-2">
-                                  <p className="t7 text-white">{singer.name}</p>
-                                  <p className="t7 text-white/65">{singer.career}</p>
+                                  <p className="t7 text-[#F0EFE9]">{singer.name}</p>
+                                  <p className="t7 text-[rgba(240,239,233,0.70)]">{singer.career}</p>
                                 </div>
                               </div>
                               <div className="p-2 flex flex-col flex-1">
@@ -651,7 +651,7 @@ function SingerFinderButton() {
                                 </div>
                                 <button
                                   onClick={() => setProfileModal(singer)}
-                                  className="t8 flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-white transition-all hover:opacity-90 mt-auto"
+                                  className="t8 flex items-center justify-center gap-1 w-full py-1.5 rounded-lg text-[#F0EFE9] transition-all hover:opacity-90 mt-auto"
                                   style={{ backgroundColor: i === 0 ? MINT : "rgba(91,188,180,0.5)" }}
                                 >
                                   프로필 보기
@@ -740,7 +740,7 @@ function SingerFinderButton() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="t3 en text-white">
+                        <h3 className="t3 en text-[#F0EFE9]">
                           {profileModal.name}
                         </h3>
                         <p className="t7 mt-0.5" style={{ color: MINT }}>{profileModal.career}</p>
@@ -748,7 +748,7 @@ function SingerFinderButton() {
                       <span
                         className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
                         style={{
-                          backgroundColor: profileModal.grade === 'premium' ? '#D4A853' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
+                          backgroundColor: profileModal.grade === 'premium' ? '#C9A96E' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
                           color: profileModal.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#fff',
                         }}
                       >
@@ -762,7 +762,7 @@ function SingerFinderButton() {
                         </span>
                       ))}
                     </div>
-                    <p className="t7 text-white/65">{profileModal.desc}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.70)]">{profileModal.desc}</p>
                     <a
                       href={profileModal.profileUrl}
                       target="_blank"
@@ -787,9 +787,9 @@ function SingerFinderButton() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     {profileModal.grade && (
                       <span
-                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg"
+                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg "
                         style={{
-                          backgroundColor: profileModal.grade === 'premium' ? '#D4A853' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
+                          backgroundColor: profileModal.grade === 'premium' ? '#C9A96E' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
                           color: profileModal.grade === 'standard' ? '#333' : '#fff',
                         }}
                       >
@@ -799,7 +799,7 @@ function SingerFinderButton() {
                   </div>
                   <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col justify-center overflow-y-auto">
                     <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                    <h3 className="t3 en text-white mb-2">
+                    <h3 className="t3 en text-[#F0EFE9] mb-2">
                       {profileModal.name}
                     </h3>
                     <p className="t6 mb-4" style={{ color: MINT }}>{profileModal.career}</p>
@@ -810,7 +810,7 @@ function SingerFinderButton() {
                         </span>
                       ))}
                     </div>
-                    <p className="t6 text-white/85 mb-6">{profileModal.desc}</p>
+                    <p className="t6 text-[#F0EFE9] mb-6">{profileModal.desc}</p>
                     <a
                       href={profileModal.profileUrl}
                       target="_blank"
@@ -913,8 +913,8 @@ function SingerStyleFilter() {
 
   // 등급 스타일
   const gradeStyle = (grade: string) => {
-    if (grade === 'premium') return { bg: 'linear-gradient(135deg, #C9973A 0%, #E8C56A 50%, #C9973A 100%)', color: '#fff', label: 'P' };
-    if (grade === 'best') return { bg: MINT, color: '#fff', label: 'B' };
+    if (grade === 'premium') return { bg: '#C9A96E', color: '#0D0E12', label: 'P' };
+    if (grade === 'best') return { bg: MINT, color: '#0D0E12', label: 'B' };
     return { bg: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.85)', label: 'S' };
   };
 
@@ -922,14 +922,14 @@ function SingerStyleFilter() {
     <div>
       {/* 필터 배지 — 오른쪽 정렬 */}
       <div className="flex justify-end items-center gap-1.5 mb-8">
-        <span className="t7 text-white/65 mr-1">FILTER</span>
+        <span className="t7 text-[rgba(240,239,233,0.70)] mr-1">FILTER</span>
         {SINGER_STYLE_FILTERS.map((f) => (
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
             className="t8 transition-all duration-200"
             style={{
-              padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#fff' : 'rgba(255,255,255,0.45)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', boxShadow: activeStyle === f.key ? `0 0 12px ${MINT}55` : 'none',
+              padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#0D0E12' : 'rgba(255,255,255,0.45)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', 
             }}
           >
             {FILTER_ABBR[f.key] ?? f.key}
@@ -983,7 +983,7 @@ function SingerStyleFilter() {
                 style={{
                   backgroundColor: DARK_CARD,
                   border: selectedSinger?.name === singer.name ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.07)',
-                  boxShadow: selectedSinger?.name === singer.name ? `0 0 20px ${MINT}33` : 'none',
+                  
                 }}
               >
                 {/* 사진 */}
@@ -996,21 +996,21 @@ function SingerStyleFilter() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   {/* 등급 배지 — 오른쪽 상단 */}
                   <span
-                    className="t8 absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full shadow-lg"
+                    className="t8 absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full "
                     style={{
                       background: gs.bg,
                       color: gs.color,
-                      boxShadow: singer.grade === 'premium' ? '0 2px 8px rgba(201,151,58,0.5)' : singer.grade === 'best' ? `0 2px 8px ${MINT}66` : 'none',
+                      
                     }}
                   >
                     {gs.label}
                   </span>
                   {/* 이름 */}
                   <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <p className="t7 text-white">
+                    <p className="t7 text-[#F0EFE9]">
                       {singer.name}
                     </p>
-                    <p className="t7 text-white/65 mt-0.5">{singer.career}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5">{singer.career}</p>
                   </div>
                 </div>
                 {/* 스타일 태그 */}
@@ -1032,7 +1032,7 @@ function SingerStyleFilter() {
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); togglePlay(singer.name, singer.audioFile!); } }}
                         className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
                         style={playing === singer.name
-                          ? { background: MINT, color: '#0d0d0d', border: `1px solid ${MINT}` }
+                          ? { background: MINT, color: '#0D0E12', border: `1px solid ${MINT}` }
                           : { background: 'rgba(91,188,180,0.10)', color: MINT, border: '1px solid rgba(91,188,180,0.4)' }}
                       >
                         {playing === singer.name ? <Pause size={11} className="max-[359px]:hidden" /> : <Play size={11} className="max-[359px]:hidden" />}
@@ -1071,7 +1071,7 @@ function SingerStyleFilter() {
                           className="flex flex-col items-center gap-0.5 w-full rounded-md px-2 py-2 cursor-pointer select-none transition-all"
                           style={{ background: `${MINT}1f`, border: `1px solid ${MINT}66` }}
                         >
-                          <span className="t7 text-white/75">이 목소리 마음에 드세요?</span>
+                          <span className="t7 text-[rgba(240,239,233,0.70)]">이 목소리 마음에 드세요?</span>
                           <span className="t8 flex items-center gap-1" style={{ color: MINT }}>
                             축가 영상 보기 <ChevronRight size={11} />
                           </span>
@@ -1126,7 +1126,7 @@ function SingerStyleFilter() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="t3 en text-white">
+                        <h3 className="t3 en text-[#F0EFE9]">
                           {selectedSinger.name}
                         </h3>
                         <p className="t7 mt-0.5" style={{ color: MINT }}>{selectedSinger.career}</p>
@@ -1134,8 +1134,8 @@ function SingerStyleFilter() {
                       <span
                         className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
                         style={{
-                          backgroundColor: selectedSinger.grade === 'premium' ? '#D4A853' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
-                          color: selectedSinger.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#fff',
+                          backgroundColor: selectedSinger.grade === 'premium' ? '#C9A96E' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
+                          color: selectedSinger.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#0D0E12',
                         }}
                       >
                         {selectedSinger.grade === 'premium' ? 'PREMIUM' : selectedSinger.grade === 'best' ? 'BEST' : 'STANDARD'}
@@ -1148,7 +1148,7 @@ function SingerStyleFilter() {
                         </span>
                       ))}
                     </div>
-                    <p className="t7 text-white/65">{selectedSinger.desc}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.70)]">{selectedSinger.desc}</p>
                     <a
                       href={selectedSinger.profileUrl}
                       target="_blank"
@@ -1173,10 +1173,10 @@ function SingerStyleFilter() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     {selectedSinger.grade && (
                       <span
-                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg"
+                        className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg "
                         style={{
-                          backgroundColor: selectedSinger.grade === 'premium' ? '#D4A853' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
-                          color: selectedSinger.grade === 'standard' ? '#333' : '#fff',
+                          backgroundColor: selectedSinger.grade === 'premium' ? '#C9A96E' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)',
+                          color: selectedSinger.grade === 'standard' ? '#333' : '#0D0E12',
                         }}
                       >
                         {selectedSinger.grade === 'premium' ? 'PREMIUM' : selectedSinger.grade === 'best' ? 'BEST' : 'STANDARD'}
@@ -1185,7 +1185,7 @@ function SingerStyleFilter() {
                   </div>
                   <div className="w-full md:w-7/12 p-6 md:p-8 flex flex-col justify-center overflow-y-auto">
                     <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                    <h3 className="t3 en text-white mb-2">
+                    <h3 className="t3 en text-[#F0EFE9] mb-2">
                       {selectedSinger.name}
                     </h3>
                     <p className="t6 mb-4" style={{ color: MINT }}>{selectedSinger.career}</p>
@@ -1196,7 +1196,7 @@ function SingerStyleFilter() {
                         </span>
                       ))}
                     </div>
-                    <p className="t6 text-white/85 mb-6">{selectedSinger.desc}</p>
+                    <p className="t6 text-[#F0EFE9] mb-6">{selectedSinger.desc}</p>
                     <a
                       href={selectedSinger.profileUrl}
                       target="_blank"
@@ -1258,12 +1258,12 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
                 <motion.img key={singer.image} src={singer.image} alt={singer.name} className="absolute inset-0 w-full h-full object-cover" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} />
               ) : (
                 <motion.div key="placeholder" className="absolute inset-0 w-full h-full flex items-center justify-center" style={{ backgroundColor: DARK_BG }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
-                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="t7 text-white/65">{singer.name}</p></div>
+                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="t7 text-[rgba(240,239,233,0.70)]">{singer.name}</p></div>
                 </motion.div>
               )}
             </AnimatePresence>
             {singer.grade && (
-              <span className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg shadow-lg" style={{ backgroundColor: singer.grade === 'premium' ? '#D4A853' : singer.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)', color: singer.grade === 'standard' ? '#333' : '#fff' }}>
+              <span className="t8 absolute top-4 left-4 px-3 py-1.5 rounded-lg " style={{ backgroundColor: singer.grade === 'premium' ? '#C9A96E' : singer.grade === 'best' ? MINT : 'rgba(255,255,255,0.9)', color: singer.grade === 'standard' ? '#333' : '#0D0E12' }}>
                 {singer.grade === 'premium' ? 'PREMIUM' : singer.grade === 'best' ? 'BEST' : 'STANDARD'}
               </span>
             )}
@@ -1272,19 +1272,19 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
             <AnimatePresence mode="wait">
               <motion.div key={singer.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
                 <p className="lbl lbl-mb uppercase mb-3" style={{ color: MINT }}>SINGER PROFILE</p>
-                <h3 className="t3 en text-white mb-2">{singer.name}</h3>
+                <h3 className="t3 en text-[#F0EFE9] mb-2">{singer.name}</h3>
                 <p className="t6 mb-4" style={{ color: MINT }}>{singer.career}</p>
-                <p className="t6 text-white/85 mb-6">{singer.desc}</p>
+                <p className="t6 text-[#F0EFE9] mb-6">{singer.desc}</p>
                 <a href={singer.profileUrl} target="_blank" rel="noopener noreferrer" className="b1 inline-flex items-center gap-2 px-6 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90" style={{ backgroundColor: MINT }}>프로필 보기<ExternalLink className="w-4 h-4" /></a>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
       </div>
-      <button onClick={() => goTo(current - 1)} className="absolute top-1/2 -translate-y-1/2 left-2 md:-left-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-white transition-all z-10 backdrop-blur-sm"><ChevronLeft className="w-5 h-5 md:w-6 md:h-6" /></button>
-      <button onClick={() => goTo(current + 1)} className="absolute top-1/2 -translate-y-1/2 right-2 md:-right-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-white transition-all z-10 backdrop-blur-sm"><ChevronRight className="w-5 h-5 md:w-6 md:h-6" /></button>
+      <button onClick={() => goTo(current - 1)} className="absolute top-1/2 -translate-y-1/2 left-2 md:-left-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-[#F0EFE9] transition-all z-10 "><ChevronLeft className="w-5 h-5 md:w-6 md:h-6" /></button>
+      <button onClick={() => goTo(current + 1)} className="absolute top-1/2 -translate-y-1/2 right-2 md:-right-5 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center bg-black/50 hover:bg-black/70 text-[#F0EFE9] transition-all z-10 "><ChevronRight className="w-5 h-5 md:w-6 md:h-6" /></button>
       <div className="flex justify-center gap-2 mt-6">{singers.map((_, i) => (<button key={i} onClick={() => setCurrent(i)} className={`h-2 rounded-full transition-all duration-300 ${i === current ? "w-8" : "w-2 bg-white/30"}`} style={i === current ? { backgroundColor: MINT } : {}} />))}</div>
-      <div className="flex justify-center gap-3 mt-5">{singers.map((s, i) => (<button key={i} onClick={() => setCurrent(i)} className={`w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 transition-all duration-300 ${i === current ? "scale-110 shadow-lg" : "opacity-50 hover:opacity-80"}`} style={{ borderColor: i === current ? MINT : "transparent" }}><img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-full h-full object-cover" /></button>))}</div>
+      <div className="flex justify-center gap-3 mt-5">{singers.map((s, i) => (<button key={i} onClick={() => setCurrent(i)} className={`w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 transition-all duration-300 ${i === current ? "scale-110 " : "opacity-50 hover:opacity-80"}`} style={{ borderColor: i === current ? MINT : "transparent" }}><img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-full h-full object-cover" /></button>))}</div>
     </div>
   );
 }
@@ -1341,7 +1341,7 @@ function Navbar() {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : "bg-transparent"}`}>
       <div className="container max-w-6xl mx-auto flex items-center justify-between h-16">
         <a href="#hero" className={`text-lg tracking-[0.3em] font-light ${scrolled ? "text-gray-900" : "text-white"}`} style={{ fontFamily: "var(--font-display-en)" }}>
           INUSMUSIC
@@ -1372,7 +1372,7 @@ function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
-                  className="absolute top-full right-0 mt-2 w-44 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden"
+                  className="absolute top-full right-0 mt-2 w-44 bg-white rounded-xl  border border-gray-100 overflow-hidden"
                 >
                   {SERVICE_DROPDOWN.map((item) => (
                     <a
@@ -1418,7 +1418,7 @@ function Navbar() {
       </div>
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white shadow-lg border-t">
+        <div className="md:hidden bg-white  border-t">
           <div className="flex flex-col py-4">
             {navItems.map((item) => (
               <a
@@ -1504,7 +1504,7 @@ export default function Home() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="lbl lbl-mb text-white/65 mb-6 uppercase"
+            className="lbl lbl-mb text-[rgba(240,239,233,0.70)] mb-6 uppercase"
             style={{ textShadow: '0 1px 8px rgba(0,0,0,0.4)' }}
           >
             PREMIUM WEDDING VOCAL
@@ -1513,7 +1513,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="t1 text-white mb-6 whitespace-nowrap"
+            className="t1 text-[#F0EFE9] mb-6 whitespace-nowrap"
             style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5), 0 4px 40px rgba(0,0,0,0.3)' }}
           >
             <span>한 곡의 <span style={{ color: MINT }}>축가</span>가,</span><br />
@@ -1523,11 +1523,11 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="t5 text-white/85 mb-10 max-w-xl"
+            className="t5 text-[#F0EFE9] mb-10 max-w-xl"
             style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3)' }}
           >
             검증된 현역 보컬리스트가 전하는<br />
-            <span className="font-medium text-white">완성도 높은 라이브 축가</span>
+            <span className="font-medium text-[#F0EFE9]">완성도 높은 라이브 축가</span>
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1549,7 +1549,7 @@ export default function Home() {
             </a>
             <a
               href="#trust"
-              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-white/40 text-white rounded-lg hover:bg-white/10 transition-all duration-300"
+              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] rounded-lg hover:bg-white/10 transition-all duration-300"
             >
               자세히 알아보기
             </a>
@@ -1567,7 +1567,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.2 }}
-            className="absolute bottom-10 hidden flex-col items-center gap-2 text-white/50 hover:text-white/70 transition-colors"
+            className="absolute bottom-10 hidden flex-col items-center gap-2 text-[rgba(240,239,233,0.70)] hover:text-[rgba(240,239,233,0.70)] transition-colors"
           >
             <span className="lbl uppercase">SCROLL</span>
             <ChevronDown className="w-5 h-5 animate-bounce" />
@@ -1581,11 +1581,11 @@ export default function Home() {
           <AnimatedSection>
             <SectionLabel en="SINCE 2015 · TRUSTED EXPERIENCE" />
             <div className="text-center mb-8 md:mb-12">
-              <h2 className="t2 text-white">
+              <h2 className="t2 text-[#F0EFE9]">
                 검증된 웨딩 전문 브랜드,<br />
                 <span style={{ color: MINT }}>이너스뮤직</span>입니다.
               </h2>
-              <p className="t7 text-white/65 mt-3">
+              <p className="t7 text-[rgba(240,239,233,0.70)] mt-3">
                 실용음악 전공 &amp; 현역 보컬리스트로 구성된<br className="md:hidden" /> 검증된 싱어와 함께합니다.
               </p>
             </div>
@@ -1598,7 +1598,7 @@ export default function Home() {
                 { icon: FileText, value: 5000, suffix: "+", desc: "누적 후기" },
                 { icon: Users, value: 40000, suffix: "쌍+", desc: "누적 진행" },
               ].map((item, i) => (
-                <div key={i} className="text-center px-1 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
+                <div key={i} className="text-center px-1 py-5 md:p-6 rounded-xl border border-[rgba(240,239,233,0.10)]" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-4 h-4 md:w-5 md:h-5 mx-auto mb-2.5" style={{ color: MINT }} />
                   <p className="stat-since" style={{ color: MINT }} aria-hidden={i !== 0}>{i === 0 ? "Since" : "\u00A0"}</p>
                   <p className="stat stat--sg mb-1.5" style={{ color: MINT }}>
@@ -1608,7 +1608,7 @@ export default function Home() {
                       item.displayText
                     )}
                   </p>
-                  <p className="stat-lbl text-white/65">{item.desc}</p>
+                  <p className="stat-lbl text-[rgba(240,239,233,0.70)]">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1627,7 +1627,7 @@ export default function Home() {
       </section>
 
       {/* ═══ REAL REVIEWS (슬라이드 후기 - Light Section) ═══ */}
-      <section id="reviews" className="py-16 md:py-28 bg-[#f8f6f3]">
+      <section id="reviews" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="REAL REVIEWS, REAL STORIES" />
@@ -1649,9 +1649,9 @@ export default function Home() {
                 href={LINKS.reviewAll}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="b1 inline-flex items-center gap-2 px-6 py-2.5 border-2 rounded-lg transition-all duration-300 hover:text-white visited:text-[#5BBCB4]"
+                className="b1 inline-flex items-center gap-2 px-6 py-2.5 border-2 rounded-lg transition-all duration-300 hover:text-[#0D0E12] visited:text-[#5BBCB4]"
                 style={{ borderColor: MINT, color: MINT }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = MINT; e.currentTarget.style.color = 'white'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = MINT; e.currentTarget.style.color = '#0D0E12'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = MINT; }}
               >
                 실제 고객 후기 전체보기
@@ -1668,10 +1668,10 @@ export default function Home() {
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="INUS MUSIC SINGERS" />
-            <h2 className="t2 text-white text-center mb-3">
+            <h2 className="t2 text-[#F0EFE9] text-center mb-3">
               전문 싱어를 직접 선택하세요
             </h2>
-            <p className="t7 text-white/65 text-center mb-8 md:mb-10">
+            <p className="t7 text-[rgba(240,239,233,0.70)] text-center mb-8 md:mb-10">
               이너스뮤직의 싱어를 소개합니다.
             </p>
             {/* 싱어 찾기 버튼 */}
@@ -1694,7 +1694,7 @@ export default function Home() {
                 <button
                   key={i}
                   onClick={() => setGradeModal(item.grade)}
-                  className="b2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/12 hover:border-white/30 transition-all duration-300 text-white/85"
+                  className="b2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[rgba(240,239,233,0.10)] hover:border-white/30 transition-all duration-300 text-[#F0EFE9]"
                   style={{ backgroundColor: DARK_CARD }}
                 >
                   <item.icon className="w-3.5 h-3.5" style={{ color: MINT }} />
@@ -1707,7 +1707,7 @@ export default function Home() {
       </section>
 
       {/* ═══ VIDEO PORTFOLIO (Light Section) ═══ */}
-      <section id="video" className="py-16 md:py-28 bg-[#f8f6f3]">
+      <section id="video" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="REAL WEDDING VOCAL" />
@@ -1729,7 +1729,7 @@ export default function Home() {
                   aria-label={video.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block relative rounded-xl overflow-hidden group aspect-video bg-gray-100 shadow-sm hover:shadow-lg transition-all duration-500"
+                  className="block relative rounded-xl overflow-hidden group aspect-video bg-gray-100   transition-all duration-500"
                 >
                   <img loading="lazy" decoding="async"
                     src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
@@ -1744,7 +1744,7 @@ export default function Home() {
                     }}
                   />
                   <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl" style={{ backgroundColor: `${MINT}E6` }}>
+                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 " style={{ backgroundColor: `${MINT}E6` }}>
                       <Play className="w-5 h-5 md:w-6 md:h-6 text-white ml-0.5" />
                     </div>
                   </div>
@@ -1764,7 +1764,7 @@ export default function Home() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 md:p-4 rounded-lg bg-white border border-gray-100 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-3 md:p-4 rounded-lg bg-white border border-gray-100  transition-all duration-300 group"
                   >
                     <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${MINT}15` }}>
                       <Play className="w-3.5 h-3.5" style={{ color: MINT }} />
@@ -1848,7 +1848,7 @@ export default function Home() {
       </section>
 
       {/* ═══ PRICING (Light Section) ═══ */}
-      <section id="pricing" className="py-16 md:py-28 bg-[#f8f6f3]">
+      <section id="pricing" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="WEDDING VOCAL PRICING" />
@@ -1860,7 +1860,7 @@ export default function Home() {
           <AnimatedSection delay={0.1}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* 지정 배정 */}
-              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100 hover:shadow-lg transition-all duration-500">
+              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100  transition-all duration-500">
                 <h3 className="t4 text-gray-900 mb-1">싱어 지정 배정</h3>
                 <p className="n2 mb-4" style={{ color: MINT }}>
                   120,000<span className="won">원</span>~180,000<span className="won">원</span>
@@ -1901,7 +1901,7 @@ export default function Home() {
               </div>
 
               {/* 랜덤 배정 */}
-              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100 hover:shadow-lg transition-all duration-500">
+              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100  transition-all duration-500">
                 <h3 className="t4 text-gray-900 mb-1">싱어 랜덤 배정</h3>
                 <p className="n2 mb-6" style={{ color: MINT }}>
                   100,000<span className="won">원</span>
@@ -1929,12 +1929,12 @@ export default function Home() {
               ※ 모든 가격은 부가세 포함 금액입니다.
             </p>
             <div className="mt-10 sm:mt-12 mx-auto max-w-md">
-              <div className="t4 flex items-center justify-center gap-2 text-[#1a1a1a]">
+              <div className="t4 flex items-center justify-center gap-2 text-[#1C1B19]">
                 <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
                 출장비 안내
               </div>
               <p className="t7 mt-1.5 text-center text-[#999]">싱어 1인 기준 · 부가세 포함</p>
-              <ul className="mt-4 rounded-lg bg-white border border-[#ece7e0] divide-y divide-[#f0ece7]">
+              <ul className="mt-4 rounded-lg bg-white border border-[#DED9CE] divide-y divide-[#DED9CE]">
                 {[
                   { id: "seoul", label: "서울", fee: 0 },
                   { id: "gwangmyeong", label: "광명", fee: 10000 },
@@ -1944,7 +1944,7 @@ export default function Home() {
                 ].map((a) => (
                   <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">
                     <span className="text-[#555] break-keep">{a.label}</span>
-                    <span className="text-[#1a1a1a] font-semibold whitespace-nowrap">
+                    <span className="text-[#1C1B19] font-semibold whitespace-nowrap">
                       {a.fee === 0 ? "추가 비용 없음" : `${a.fee.toLocaleString("ko-KR")}원`}
                     </span>
                   </li>
@@ -1959,7 +1959,7 @@ export default function Home() {
       </section>
 
       {/* ═══ SONG LIST (Light Section - Accordion) ═══ */}
-      <section className="py-16 md:py-24 bg-[#f8f6f3]">
+      <section className="py-16 md:py-24 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="SONG LIST" />
@@ -1980,7 +1980,7 @@ export default function Home() {
                 }, 150);
               }
             }}>
-              <AccordionItem value="male-solo" id="songlist-male-solo" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
+              <AccordionItem value="male-solo" id="songlist-male-solo" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
                 <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
@@ -2008,7 +2008,7 @@ export default function Home() {
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="female-solo" id="songlist-female-solo" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
+              <AccordionItem value="female-solo" id="songlist-female-solo" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
                 <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
@@ -2037,7 +2037,7 @@ export default function Home() {
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="duet" id="songlist-duet" className="border rounded-xl bg-white px-5 md:px-6 shadow-sm scroll-mt-4">
+              <AccordionItem value="duet" id="songlist-duet" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
                 <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
@@ -2074,7 +2074,7 @@ export default function Home() {
       <section className="py-14 md:py-24" style={{ backgroundColor: DARK_BG }}>
         <div className="container max-w-4xl mx-auto text-center">
           <AnimatedSection>
-            <h2 className="t2 text-white mb-8 md:mb-10">
+            <h2 className="t2 text-[#F0EFE9] mb-8 md:mb-10">
               예식 당일의 변수까지<br />
               <span style={{ color: MINT }}>시스템으로 대비합니다.</span>
             </h2>
@@ -2087,10 +2087,10 @@ export default function Home() {
                 { icon: CheckCircle, title: "2시간·1시간 전", sub: "이중 체크" },
                 { icon: Users, title: "예비 인력", sub: "상시 대기" },
               ].map((item, i) => (
-                <div key={i} className="px-2 py-5 md:p-6 rounded-xl border border-white/10" style={{ backgroundColor: DARK_CARD }}>
+                <div key={i} className="px-2 py-5 md:p-6 rounded-xl border border-[rgba(240,239,233,0.10)]" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-5 h-5 md:w-7 md:h-7 mx-auto mb-2.5 md:mb-3" style={{ color: MINT }} />
-                  <p className="t7 text-white/70">{item.title}</p>
-                  <p className="t4 text-white mt-1">{item.sub}</p>
+                  <p className="t7 text-[rgba(240,239,233,0.70)]">{item.title}</p>
+                  <p className="t4 text-[#F0EFE9] mt-1">{item.sub}</p>
                 </div>
               ))}
             </div>
@@ -2109,7 +2109,7 @@ export default function Home() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 px-2 py-4 md:p-5 rounded-xl border border-white/10 hover:border-white/30 transition-all duration-300 group"
+                  className="flex flex-col items-center gap-2 px-2 py-4 md:p-5 rounded-xl border border-[rgba(240,239,233,0.10)] hover:border-white/30 transition-all duration-300 group"
                   style={{ backgroundColor: DARK_CARD }}
                 >
                   <div
@@ -2118,7 +2118,7 @@ export default function Home() {
                   >
                     <item.icon className="w-4 h-4 md:w-5 md:h-5" style={{ color: MINT }} />
                   </div>
-                  <span className="t6 text-white text-center">
+                  <span className="t6 text-[#F0EFE9] text-center">
                     {item.label}
                   </span>
                 </a>
@@ -2129,7 +2129,7 @@ export default function Home() {
       </section>
 
       {/* ═══ EVENTS (Light Section) ═══ */}
-      <section className="py-16 md:py-24 bg-[#f8f6f3]">
+      <section className="py-16 md:py-24 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="SPECIAL EVENT" />
@@ -2189,23 +2189,23 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
             <SectionLabel en="FAQ" />
-            <h2 className="t2 text-white text-center mb-10 md:mb-12">
+            <h2 className="t2 text-[#F0EFE9] text-center mb-10 md:mb-12">
               자주 묻는 질문
             </h2>
           </AnimatedSection>
 
           <AnimatedSection delay={0.1}>
             <Accordion type="single" collapsible className="space-y-3">
-              <AccordionItem value="faq-1" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
-                <AccordionTrigger className="t5 text-white hover:no-underline py-5">
+              <AccordionItem value="faq-1" className="border border-[rgba(240,239,233,0.10)] rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
+                <AccordionTrigger className="t5 text-[#F0EFE9] hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: '#0d0e12' }}>Q</span>
                     예식 당일 펑크가 걱정돼요.
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="t6 pl-10 text-white/85 space-y-4">
-                    <p className="font-medium text-white">예식 당일까지 세 단계로 확인합니다.</p>
+                  <div className="t6 pl-10 text-[#F0EFE9] space-y-4">
+                    <p className="font-medium text-[#F0EFE9]">예식 당일까지 세 단계로 확인합니다.</p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2220,8 +2220,8 @@ export default function Home() {
                         <span>만일의 상황대비, <strong style={{ color: MINT }}>예비 싱어 대기</strong></span>
                       </li>
                     </ul>
-                    <div className="border-t border-white/10 pt-4 mt-4">
-                      <p className="t7 text-white/65 mb-2">또한 모든 싱어는</p>
+                    <div className="border-t border-[rgba(240,239,233,0.10)] pt-4 mt-4">
+                      <p className="t7 text-[rgba(240,239,233,0.70)] mb-2">또한 모든 싱어는</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2240,16 +2240,16 @@ export default function Home() {
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="faq-2" className="border border-white/10 rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
-                <AccordionTrigger className="t5 text-white hover:no-underline py-5">
+              <AccordionItem value="faq-2" className="border border-[rgba(240,239,233,0.10)] rounded-xl px-5 md:px-6" style={{ backgroundColor: DARK_CARD }}>
+                <AccordionTrigger className="t5 text-[#F0EFE9] hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <span className="t7 px-2.5 py-1 rounded-md" style={{ backgroundColor: MINT, color: '#0d0e12' }}>Q</span>
                     등급의 기준은 무엇인가요?
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="t6 pl-10 text-white/85 space-y-4">
-                    <p className="font-medium text-white">등급은 '실력'이 아닌 '<span style={{ color: MINT }}>경험</span>'을 기준으로 구분됩니다 😊</p>
+                  <div className="t6 pl-10 text-[#F0EFE9] space-y-4">
+                    <p className="font-medium text-[#F0EFE9]">등급은 '실력'이 아닌 '<span style={{ color: MINT }}>경험</span>'을 기준으로 구분됩니다 😊</p>
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2260,8 +2260,8 @@ export default function Home() {
                         <span>등급은 <strong>예식 진행 경험과 무대 경험</strong>에 따라 차별화되어 분류됩니다</span>
                       </li>
                     </ul>
-                    <div className="border-t border-white/10 pt-4 mt-4">
-                      <p className="t7 text-white/65 mb-2">예를 들어</p>
+                    <div className="border-t border-[rgba(240,239,233,0.10)] pt-4 mt-4">
+                      <p className="t7 text-[rgba(240,239,233,0.70)] mb-2">예를 들어</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2284,30 +2284,30 @@ export default function Home() {
         </div>
       </section>
 
-      <ServiceCrossNav current="singer" background="#111111" />
+      <ServiceCrossNav current="singer" background="#0D0E12" />
 
       {/* ═══ FOOTER ═══ */}
-      <footer className="py-10 md:py-12" style={{ backgroundColor: "#111111" }}>
+      <footer className="py-10 md:py-12" style={{ backgroundColor: "#0D0E12" }}>
         <div className="container max-w-5xl mx-auto text-center">
           <p className="text-base md:text-lg font-semibold mb-2 tracking-[0.2em]" style={{ color: MINT, fontFamily: "var(--font-display-en)" }}>
             INUS MUSIC
           </p>
-          <p className="t7 text-white/65 mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
+          <p className="t7 text-[rgba(240,239,233,0.70)] mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
           <div className="t7 flex items-center justify-center gap-4 md:gap-6 mb-6">
-            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/70 transition-colors">
+            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-[#8A8B93] hover:text-[rgba(240,239,233,0.70)] transition-colors">
               카카오톡: @inusmusics
             </a>
-            <span className="text-white/10">|</span>
-            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/70 transition-colors">
+            <span className="text-[#8A8B93]">|</span>
+            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="text-[#8A8B93] hover:text-[rgba(240,239,233,0.70)] transition-colors">
               블로그
             </a>
           </div>
-          <div className="border-t border-white/10 pt-5 mt-5 space-y-1">
-            <p className="t7 text-white/65">대표자: 신유진 | 사업자번호: 299-90-00178</p>
-            <p className="t7 text-white/65">사무실 주소: 서울 광진구 자양로 165 4층</p>
-            <p className="t7 text-white/65">TEL: 02-423-2772</p>
+          <div className="border-t border-[rgba(240,239,233,0.10)] pt-5 mt-5 space-y-1">
+            <p className="t7 text-[rgba(240,239,233,0.70)]">대표자: 신유진 | 사업자번호: 299-90-00178</p>
+            <p className="t7 text-[rgba(240,239,233,0.70)]">사무실 주소: 서울 광진구 자양로 165 4층</p>
+            <p className="t7 text-[rgba(240,239,233,0.70)]">TEL: 02-423-2772</p>
           </div>
-          <p className="t7 text-white/65 mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
+          <p className="t7 text-[rgba(240,239,233,0.70)] mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 
@@ -2335,7 +2335,7 @@ export default function Home() {
             >
               <button
                 onClick={() => setGradeModal(null)}
-                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full text-white/60 hover:text-white transition-colors"
+                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
                 style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
               >
                 <X className="w-4 h-4" />
@@ -2349,15 +2349,15 @@ export default function Home() {
                   >
                     {GRADE_INFO[gradeModal].label}
                   </span>
-                  <p className="t7 text-white/65">{GRADE_INFO[gradeModal].criteria}</p>
+                  <p className="t7 text-[rgba(240,239,233,0.70)]">{GRADE_INFO[gradeModal].criteria}</p>
                 </div>
-                <h3 className="t3 text-white mt-3 mb-5">
+                <h3 className="t3 text-[#F0EFE9] mt-3 mb-5">
                   {GRADE_INFO[gradeModal].label} 싱어 명단
                 </h3>
 
                 {/* 선정 기준 안내 */}
                 <div className="rounded-xl p-4 mb-6 space-y-2.5" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p className="t7 text-white/65 mb-1">이너스뮤직 싱어 등급 선정 기준</p>
+                  <p className="t7 text-[rgba(240,239,233,0.70)] mb-1">이너스뮤직 싱어 등급 선정 기준</p>
                   {(["premium", "best", "standard"] as const).map((g) => (
                     <div key={g} className="flex items-center gap-2.5">
                       <span
@@ -2370,7 +2370,7 @@ export default function Home() {
                       >
                         {GRADE_INFO[g].label}
                       </span>
-                      <span className={`t7 ${g === gradeModal ? "text-white" : "text-white/65"}`}>
+                      <span className={`t7 ${g === gradeModal ? "text-[#F0EFE9]" : "text-[rgba(240,239,233,0.70)]"}`}>
                         {GRADE_INFO[g].criteria}
                       </span>
                     </div>
@@ -2383,8 +2383,8 @@ export default function Home() {
                     <div key={s.name} className="flex items-center gap-3 p-2.5 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
                       <img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
                       <div>
-                        <p className="t7 text-white">{s.name}</p>
-                        <p className="t7 text-white/65">{s.career}</p>
+                        <p className="t7 text-[#F0EFE9]">{s.name}</p>
+                        <p className="t7 text-[rgba(240,239,233,0.70)]">{s.career}</p>
                       </div>
                     </div>
                   ))}

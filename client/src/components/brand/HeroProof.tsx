@@ -25,12 +25,12 @@ export default function HeroProof({
       <a
         href={pricingHref}
         onClick={go}
-        className="b2 text-[#e8d5a3] underline underline-offset-[6px] decoration-[#c9a96e]/50 hover:decoration-[#c9a96e] transition-colors"
+        className="b2 text-[#5BBCB4] underline underline-offset-[6px] decoration-[#5BBCB4]/50 hover:decoration-[#5BBCB4] transition-colors"
       >
         견적 바로 보기
       </a>
       <p
-        className="t7 flex flex-wrap items-center justify-center gap-x-4 min-[460px]:gap-x-3 gap-y-1 text-white/65"
+        className="t7 flex flex-wrap items-center justify-center gap-x-4 min-[460px]:gap-x-3 gap-y-1 text-[rgba(240,239,233,0.70)]"
         style={{ textShadow: "0 1px 6px rgba(0,0,0,0.6)" }}
       >
         <span className="whitespace-nowrap">누적 후기 {total}</span>

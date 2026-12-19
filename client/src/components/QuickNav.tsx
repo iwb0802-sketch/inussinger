@@ -64,10 +64,10 @@ export default function QuickNav() {
         }}
       >
         <div
-          className="py-2 border border-r-0 shadow-2xl"
+          className="py-2 border border-r-0 shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
           style={{
             backgroundColor: "rgba(14,26,24,0.95)",
-            backdropFilter: "blur(12px)",
+            backdropFilter: "none",
             borderColor: `${MINT}30`,
           }}
         >
@@ -92,10 +92,10 @@ export default function QuickNav() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="퀵 메뉴"
-        className="flex flex-col items-center justify-center gap-1 px-1.5 py-5 transition-all duration-300 shadow-lg group"
+        className="flex flex-col items-center justify-center gap-1 px-1.5 py-5 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.25)] group"
         style={{
           backgroundColor: open ? "rgba(14,26,24,0.95)" : "rgba(14,26,24,0.70)",
-          backdropFilter: "blur(8px)",
+          backdropFilter: "none",
           border: `1px solid ${MINT}30`,
           borderRadius: "4px 0 0 4px",
         }}

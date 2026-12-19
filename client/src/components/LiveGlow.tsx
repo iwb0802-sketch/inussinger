@@ -101,20 +101,12 @@ export function LiveGlowLayer({ rgb }: { rgb: string }) {
       `}</style>
       <span
         aria-hidden="true"
-        className="inus-live-ring pointer-events-none absolute inset-0"
-        style={{
-          borderRadius: "inherit",
-          boxShadow: `0 0 0 1px rgba(${rgb},0.55), 0 0 12px 1px rgba(${rgb},0.32), 0 0 28px 4px rgba(${rgb},0.16)`,
-        }}
-      />
-      <span
-        aria-hidden="true"
         className="inus-live-sheen pointer-events-none absolute inset-0 overflow-hidden"
         style={{ borderRadius: "inherit" }}
       >
         <i
           className="absolute top-0 bottom-0 left-0 block w-1/3"
-          style={{ background: `linear-gradient(90deg, transparent, rgba(${rgb},0.22), transparent)` }}
+          style={{ background: `linear-gradient(90deg, transparent, rgba(240,239,233,0.12), transparent)` }}
         />
       </span>
     </>

@@ -161,4 +161,5 @@ html {
 .svc-page h1, .svc-page h2, .svc-page h3, .svc-page h4 { text-wrap: balance; }
 
 /* 타이포그래피 통일 — 반드시 맨 끝 */
+@import "./brand-tokens.css";
 @import "./typography.css";
