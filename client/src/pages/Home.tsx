@@ -35,8 +35,9 @@ const IMAGES = {
 };
 
 const MINT = "#5BBCB4";
-const DARK_BG = "#1a1a1a";
-const DARK_CARD = "#222222";
+const MINT_INK = "#2F6E68"; // mint text on light sections only
+const DARK_BG = "#16171C";
+const DARK_CARD = "#1E2026";
 
 /* ─── Links ─── */
 const LINKS = {
@@ -177,13 +178,13 @@ function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; s
 }
 
 /* ─── Section Label ─── */
-function SectionLabel({ en, sub }: { en: string; sub?: string }) {
+function SectionLabel({ en, sub, ink = false }: { en: string; sub?: string; ink?: boolean }) {
   return (
     <div className="text-center mb-4">
-      <p className="lbl uppercase" style={{ color: MINT }}>
+      <p className="lbl uppercase" style={{ color: ink ? MINT_INK : MINT }}>
         {en}
       </p>
-      {sub && <p className="t7 text-gray-400 mt-1">{sub}</p>}
+      {sub && <p className="t7 text-[#5E5D59] mt-1">{sub}</p>}
     </div>
   );
 }
@@ -202,8 +203,8 @@ function ReviewSlider({ images }: { images: string[] }) {
 
   if (images.length === 0) {
     return (
-      <div className="text-center p-12 rounded-xl border border-gray-200 bg-white">
-        <p className="t7 text-gray-400">후기 이미지가 준비 중입니다</p>
+      <div className="text-center p-12 rounded-xl border border-[#DED9CE] bg-white">
+        <p className="t7 text-[#5E5D59]">후기 이미지가 준비 중입니다</p>
       </div>
     );
   }
@@ -230,13 +231,13 @@ function ReviewSlider({ images }: { images: string[] }) {
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === current ? "w-6" : "bg-gray-300"}`}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === current ? "w-6" : "bg-[#DED9CE]"}`}
             style={i === current ? { backgroundColor: MINT } : {}}
           />
         ))}
       </div>
       {/* Counter */}
-      <p className="t7 text-center text-gray-400 pb-3">
+      <p className="t7 text-center text-[#5E5D59] pb-3">
         {current + 1} / {images.length}
       </p>
     </div>
@@ -1352,7 +1353,7 @@ function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              className={`b3 transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/85 hover:text-white"}`}
+              className={`b3 transition-colors ${scrolled ? "text-[#5E5D59] hover:text-[#1C1B19]" : "text-white/85 hover:text-white"}`}
             >
               {item.label}
             </a>
@@ -1361,7 +1362,7 @@ function Navbar() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setServiceOpen((v) => !v)}
-              className={`b3 flex items-center gap-1 transition-colors ${scrolled ? "text-gray-600 hover:text-gray-900" : "text-white/85 hover:text-white"}`}
+              className={`b3 flex items-center gap-1 transition-colors ${scrolled ? "text-[#5E5D59] hover:text-[#1C1B19]" : "text-white/85 hover:text-white"}`}
             >
               서비스
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${serviceOpen ? "rotate-180" : ""}`} />
@@ -1373,7 +1374,7 @@ function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
-                  className="absolute top-full right-0 mt-2 w-44 bg-white rounded-xl  border border-gray-100 overflow-hidden"
+                  className="absolute top-full right-0 mt-2 w-44 bg-white rounded-xl  border border-[#DED9CE] overflow-hidden"
                 >
                   {SERVICE_DROPDOWN.map((item) => (
                     <a
@@ -1382,7 +1383,7 @@ function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setServiceOpen(false)}
-                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+                      className="b3 flex items-center gap-1.5 px-4 py-2.5 text-[#5E5D59] hover:bg-[#F7F5F0] hover:text-[#1C1B19] transition-colors"
                     >
                       {item.label}
                       {item.isNew && (
@@ -1426,7 +1427,7 @@ function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="b3 px-6 py-3 text-gray-700 hover:bg-gray-50"
+                className="b3 px-6 py-3 text-[#5E5D59] hover:bg-[#F7F5F0]"
               >
                 {item.label}
               </a>
@@ -1435,13 +1436,13 @@ function Navbar() {
             <div>
               <button
                 onClick={() => setMobileServiceOpen((v) => !v)}
-                className="b3 w-full flex items-center justify-between px-6 py-3 text-gray-700 hover:bg-gray-50"
+                className="b3 w-full flex items-center justify-between px-6 py-3 text-[#5E5D59] hover:bg-[#F7F5F0]"
               >
                 서비스
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${mobileServiceOpen ? "rotate-180" : ""}`} />
               </button>
               {mobileServiceOpen && (
-                <div className="bg-gray-50 border-t border-gray-100">
+                <div className="bg-[#F7F5F0] border-t border-[#DED9CE]">
                   {SERVICE_DROPDOWN.map((item) => (
                     <a
                       key={item.label}
@@ -1449,7 +1450,7 @@ function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => { setMobileOpen(false); setMobileServiceOpen(false); }}
-                      className="b3 flex items-center gap-1.5 px-10 py-2.5 text-gray-600 hover:text-gray-900"
+                      className="b3 flex items-center gap-1.5 px-10 py-2.5 text-[#5E5D59] hover:text-[#1C1B19]"
                     >
                       {item.label}
                       {item.isNew && (
@@ -1631,11 +1632,11 @@ export default function Home() {
       <section id="reviews" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="REAL REVIEWS, REAL STORIES" />
-            <h2 className="t2 text-gray-900 text-center mb-3">
+            <SectionLabel ink en="REAL REVIEWS, REAL STORIES" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-3">
               실제 고객 후기
             </h2>
-            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
+            <p className="t7 text-[#5E5D59] text-center mb-10 md:mb-12">
               실제 예식을 진행하신 신랑, 신부님의 카카오톡 후기입니다
             </p>
           </AnimatedSection>
@@ -1650,10 +1651,10 @@ export default function Home() {
                 href={LINKS.reviewAll}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="b1 inline-flex items-center gap-2 px-6 py-2.5 border-2 rounded-lg transition-all duration-300 hover:text-[#0D0E12] visited:text-[#5BBCB4]"
-                style={{ borderColor: MINT, color: MINT }}
+                className="b1 inline-flex items-center gap-2 px-6 py-2.5 border-2 rounded-lg transition-all duration-300 hover:text-[#0D0E12] visited:text-[#2F6E68]"
+                style={{ borderColor: MINT, color: MINT_INK }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = MINT; e.currentTarget.style.color = '#0D0E12'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = MINT; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.color = MINT_INK; }}
               >
                 실제 고객 후기 전체보기
                 <ExternalLink className="w-4 h-4" />
@@ -1711,11 +1712,11 @@ export default function Home() {
       <section id="video" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="REAL WEDDING VOCAL" />
-            <h2 className="t2 text-gray-900 text-center mb-3">
+            <SectionLabel ink en="REAL WEDDING VOCAL" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-3">
               리얼 웨딩 축가 영상
             </h2>
-            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
+            <p className="t7 text-[#5E5D59] text-center mb-10 md:mb-12">
               실제 본식에서 촬영된 영상으로 축가 스타일과 분위기를 직접 확인해 보세요
             </p>
           </AnimatedSection>
@@ -1730,7 +1731,7 @@ export default function Home() {
                   aria-label={video.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block relative rounded-xl overflow-hidden group aspect-video bg-gray-100   transition-all duration-500"
+                  className="block relative rounded-xl overflow-hidden group aspect-video bg-[#F7F5F0]   transition-all duration-500"
                 >
                   <img loading="lazy" decoding="async"
                     src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
@@ -1746,7 +1747,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
                     <div className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 " style={{ backgroundColor: `${MINT}E6` }}>
-                      <Play className="w-5 h-5 md:w-6 md:h-6 text-white ml-0.5" />
+                      <Play className="w-5 h-5 md:w-6 md:h-6 text-[#0D0E12] ml-0.5" />
                     </div>
                   </div>
                 </a>
@@ -1757,7 +1758,7 @@ export default function Home() {
           {/* Song List with Links */}
           <AnimatedSection delay={0.2}>
             <div>
-              <p className="t4 text-center text-gray-700 mb-6">실황 축가 영상 더보기</p>
+              <p className="t4 text-center text-[#5E5D59] mb-6">실황 축가 영상 더보기</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SONGS.map((item, i) => (
                   <a
@@ -1765,14 +1766,14 @@ export default function Home() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 md:p-4 rounded-lg bg-white border border-gray-100  transition-all duration-300 group"
+                    className="flex items-center gap-3 p-3 md:p-4 rounded-lg bg-white border border-[#DED9CE]  transition-all duration-300 group"
                   >
                     <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${MINT}15` }}>
-                      <Play className="w-3.5 h-3.5" style={{ color: MINT }} />
+                      <Play className="w-3.5 h-3.5" style={{ color: MINT_INK }} />
                     </div>
                     <div>
-                      <span className="t7 text-gray-900">{item.artist}</span>
-                      <span className="t7 text-gray-400 ml-2">· {item.song}</span>
+                      <span className="t7 text-[#1C1B19]">{item.artist}</span>
+                      <span className="t7 text-[#5E5D59] ml-2">· {item.song}</span>
                     </div>
                   </a>
                 ))}
@@ -1786,8 +1787,8 @@ export default function Home() {
       <section id="process" className="py-16 md:py-28 bg-white">
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="PROCESS" />
-            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-14">
+            <SectionLabel ink en="PROCESS" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-10 md:mb-14">
               축가 진행 안내
             </h2>
           </AnimatedSection>
@@ -1810,11 +1811,11 @@ export default function Home() {
                           <div className="absolute top-8 h-px" style={{ left: "calc(50% + 2.5rem)", right: "calc(-50% + 1rem)", backgroundColor: `${MINT}40` }} />
                         )}
                         <div className="relative w-16 h-16 mx-auto mb-5 rounded-full border flex items-center justify-center bg-white transition-colors duration-300" style={{ borderColor: `${MINT}55` }}>
-                          <step.icon className="w-6 h-6" style={{ color: MINT }} strokeWidth={1.5} />
+                          <step.icon className="w-6 h-6" style={{ color: MINT_INK }} strokeWidth={1.5} />
                         </div>
-                        <p className="t7 mb-1.5" style={{ color: MINT }}>{step.num}</p>
-                        <p className="t4 text-gray-900 mb-2">{step.title}</p>
-                        <p className="t7 text-gray-500 break-keep px-1">{step.desc}</p>
+                        <p className="t7 mb-1.5" style={{ color: MINT_INK }}>{step.num}</p>
+                        <p className="t4 text-[#1C1B19] mb-2">{step.title}</p>
+                        <p className="t7 text-[#5E5D59] break-keep px-1">{step.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -1827,14 +1828,14 @@ export default function Home() {
                         {steps.map((step) => (
                           <div key={step.num} className="relative flex items-start gap-5 py-4">
                             <div className="relative z-10 shrink-0 w-12 h-12 rounded-full border flex items-center justify-center bg-white" style={{ borderColor: `${MINT}55` }}>
-                              <step.icon className="w-5 h-5" style={{ color: MINT }} strokeWidth={1.5} />
+                              <step.icon className="w-5 h-5" style={{ color: MINT_INK }} strokeWidth={1.5} />
                             </div>
                             <div className="flex-1 pt-0.5">
                               <div className="flex items-baseline gap-2 mb-1">
-                                <span className="t7" style={{ color: MINT }}>{step.num}</span>
-                                <p className="t4 text-gray-900">{step.title}</p>
+                                <span className="t7" style={{ color: MINT_INK }}>{step.num}</span>
+                                <p className="t4 text-[#1C1B19]">{step.title}</p>
                               </div>
-                              <p className="t7 text-gray-500 break-keep">{step.desc}</p>
+                              <p className="t7 text-[#5E5D59] break-keep">{step.desc}</p>
                             </div>
                           </div>
                         ))}
@@ -1852,8 +1853,8 @@ export default function Home() {
       <section id="pricing" className="py-16 md:py-28 bg-[#F7F5F0]">
         <div className="container max-w-5xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="WEDDING VOCAL PRICING" />
-            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-12">
+            <SectionLabel ink en="WEDDING VOCAL PRICING" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-10 md:mb-12">
               축가 가격 안내
             </h2>
           </AnimatedSection>
@@ -1861,63 +1862,63 @@ export default function Home() {
           <AnimatedSection delay={0.1}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* 지정 배정 */}
-              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100  transition-all duration-500">
-                <h3 className="t4 text-gray-900 mb-1">싱어 지정 배정</h3>
-                <p className="n2 mb-4" style={{ color: MINT }}>
+              <div className="p-6 md:p-8 rounded-xl bg-white border border-[#DED9CE]  transition-all duration-500">
+                <h3 className="t4 text-[#1C1B19] mb-1">싱어 지정 배정</h3>
+                <p className="n2 mb-4" style={{ color: MINT_INK }}>
                   120,000<span className="won">원</span>~180,000<span className="won">원</span>
                 </p>
                 {/* 등급별 가격 */}
-                <div className="space-y-2 mb-5 p-4 rounded-lg bg-gray-50">
+                <div className="space-y-2 mb-5 p-4 rounded-lg bg-[#F7F5F0]">
                   <div className="n3 flex justify-between items-center">
-                    <span className="text-gray-600">프리미엄 등급</span>
-                    <span className="font-semibold text-gray-900">180,000원</span>
+                    <span className="text-[#5E5D59]">프리미엄 등급</span>
+                    <span className="font-semibold text-[#1C1B19]">180,000원</span>
                   </div>
                   <div className="n3 flex justify-between items-center">
-                    <span className="text-gray-600">베스트 등급</span>
-                    <span className="font-semibold text-gray-900">150,000원</span>
+                    <span className="text-[#5E5D59]">베스트 등급</span>
+                    <span className="font-semibold text-[#1C1B19]">150,000원</span>
                   </div>
                   <div className="n3 flex justify-between items-center">
-                    <span className="text-gray-600">스탠다드 등급</span>
-                    <span className="font-semibold text-gray-900">120,000원</span>
+                    <span className="text-[#5E5D59]">스탠다드 등급</span>
+                    <span className="font-semibold text-[#1C1B19]">120,000원</span>
                   </div>
                 </div>
-                <ul className="t6 space-y-2 md:space-y-3 text-gray-600">
+                <ul className="t6 space-y-2 md:space-y-3 text-[#5E5D59]">
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>원하는 싱어 직접 선택</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>축가 스타일 &amp; 영상 사전 확인</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>예식에 최적화된 맞춤형 설계</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>MR 준비 및 사전 리허설</span>
                   </li>
                 </ul>
               </div>
 
               {/* 랜덤 배정 */}
-              <div className="p-6 md:p-8 rounded-xl bg-white border border-gray-100  transition-all duration-500">
-                <h3 className="t4 text-gray-900 mb-1">싱어 랜덤 배정</h3>
-                <p className="n2 mb-6" style={{ color: MINT }}>
+              <div className="p-6 md:p-8 rounded-xl bg-white border border-[#DED9CE]  transition-all duration-500">
+                <h3 className="t4 text-[#1C1B19] mb-1">싱어 랜덤 배정</h3>
+                <p className="n2 mb-6" style={{ color: MINT_INK }}>
                   100,000<span className="won">원</span>
                 </p>
-                <ul className="t7 space-y-2 md:space-y-3 text-gray-600">
+                <ul className="t7 space-y-2 md:space-y-3 text-[#5E5D59]">
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>검증된 싱어 중 1인 자동 배정</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>예식 전주 배정 안내</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
+                    <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />
                     <span>안정적인 라이브 진행</span>
                   </li>
                 </ul>
@@ -1926,15 +1927,15 @@ export default function Home() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <p className="t7 text-center text-gray-400 mt-6">
+            <p className="t7 text-center text-[#5E5D59] mt-6">
               ※ 모든 가격은 부가세 포함 금액입니다.
             </p>
             <div className="mt-10 sm:mt-12 mx-auto max-w-md">
               <div className="t4 flex items-center justify-center gap-2 text-[#1C1B19]">
-                <MapPin size={15} className="text-[#a8814f] flex-shrink-0" />
+                <MapPin size={15} className="text-[#8A6F3E] flex-shrink-0" />
                 출장비 안내
               </div>
-              <p className="t7 mt-1.5 text-center text-[#999]">싱어 1인 기준 · 부가세 포함</p>
+              <p className="t7 mt-1.5 text-center text-[#5E5D59]">싱어 1인 기준 · 부가세 포함</p>
               <ul className="mt-4 rounded-lg bg-white border border-[#DED9CE] divide-y divide-[#DED9CE]">
                 {[
                   { id: "seoul", label: "서울", fee: 0 },
@@ -1944,14 +1945,14 @@ export default function Home() {
                   { id: "suwon", label: "의정부·수원·인천·용인", fee: 40000 },
                 ].map((a) => (
                   <li key={a.id} className="n3 flex items-center justify-between gap-4 px-4 sm:px-5 py-3">
-                    <span className="text-[#555] break-keep">{a.label}</span>
+                    <span className="text-[#5E5D59] break-keep">{a.label}</span>
                     <span className="text-[#1C1B19] font-semibold whitespace-nowrap">
                       {a.fee === 0 ? "추가 비용 없음" : `${a.fee.toLocaleString("ko-KR")}원`}
                     </span>
                   </li>
                 ))}
               </ul>
-              <p className="t7 mt-3 text-center text-[#888] break-keep">
+              <p className="t7 mt-3 text-center text-[#5E5D59] break-keep">
                 서울·경기·인천 외 지역은 진행하지 않습니다.
               </p>
             </div>
@@ -1963,11 +1964,11 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="SONG LIST" />
-            <h2 className="t2 text-gray-900 text-center mb-3">
+            <SectionLabel ink en="SONG LIST" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-3">
               축가 곡 리스트
             </h2>
-            <p className="t7 text-gray-500 text-center mb-10 md:mb-12">
+            <p className="t7 text-[#5E5D59] text-center mb-10 md:mb-12">
               아래 곡 외에도 원하시는 곡으로 진행할 수 있습니다.
             </p>
           </AnimatedSection>
@@ -1982,16 +1983,16 @@ export default function Home() {
               }
             }}>
               <AccordionItem value="male-solo" id="songlist-male-solo" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
-                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-[#1C1B19] hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
-                      <Mic className="w-4 h-4" style={{ color: MINT }} />
+                      <Mic className="w-4 h-4" style={{ color: MINT_INK }} />
                     </div>
                     남자 솔로
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-[#5E5D59]">
                     {[
                       "결혼해줘_임창정", "그대와 영원히_유재하", "사랑합니다_이재훈", "사랑의 서약_한동준",
                       "사랑하나요_이승환", "라라라_SG워너비", "언제나_허각", "결혼해줄래_이승기",
@@ -2010,16 +2011,16 @@ export default function Home() {
               </AccordionItem>
 
               <AccordionItem value="female-solo" id="songlist-female-solo" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
-                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-[#1C1B19] hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
-                      <Music className="w-4 h-4" style={{ color: MINT }} />
+                      <Music className="w-4 h-4" style={{ color: MINT_INK }} />
                     </div>
                     여자 솔로
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-[#5E5D59]">
                     {[
                       "그중에 그대를 만나_이선희", "자기야 여보야사랑해_린", "언제나 사랑해_제이세라",
                       "청혼_이소라", "I'm in love_나르샤", "Marry me_양파", "물들어_BMK",
@@ -2039,16 +2040,16 @@ export default function Home() {
               </AccordionItem>
 
               <AccordionItem value="duet" id="songlist-duet" className="border rounded-xl bg-white px-5 md:px-6  scroll-mt-4">
-                <AccordionTrigger className="t4 text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="t4 text-[#1C1B19] hover:no-underline py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: `${MINT}15` }}>
-                      <Users className="w-4 h-4" style={{ color: MINT }} />
+                      <Users className="w-4 h-4" style={{ color: MINT_INK }} />
                     </div>
                     남녀 듀엣
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
-                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-gray-600">
+                  <div className="t7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1.5 text-[#5E5D59]">
                     {[
                       "남과여_김범수, 박선주", "다시태어나도_김도규에스더",
                       "기적_김동률, 이소은", "사랑사랑_김범수, 박정현",
@@ -2133,40 +2134,40 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-[#F7F5F0]">
         <div className="container max-w-4xl mx-auto">
           <AnimatedSection>
-            <SectionLabel en="SPECIAL EVENT" />
-            <h2 className="t2 text-gray-900 text-center mb-10 md:mb-12">
+            <SectionLabel ink en="SPECIAL EVENT" />
+            <h2 className="t2 text-[#1C1B19] text-center mb-10 md:mb-12">
               후기 참여 혜택
             </h2>
           </AnimatedSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <AnimatedSection delay={0.1}>
-              <div className="p-6 md:p-7 rounded-xl bg-white border border-gray-100">
-                <h3 className="t4 text-gray-900 mb-4">숨고 리뷰 이벤트 참여 혜택</h3>
-                <ul className="t6 space-y-3 text-gray-600">
+              <div className="p-6 md:p-7 rounded-xl bg-white border border-[#DED9CE]">
+                <h3 className="t4 text-[#1C1B19] mb-4">숨고 리뷰 이벤트 참여 혜택</h3>
+                <ul className="t6 space-y-3 text-[#5E5D59]">
                   <li className="flex items-start gap-2">
-                    <span style={{ color: MINT }}>•</span>
-                    <span><strong style={{ color: MINT }}>2만원 할인</strong> 혜택</span>
+                    <span style={{ color: MINT_INK }}>•</span>
+                    <span><strong style={{ color: MINT_INK }}>2만원 할인</strong> 혜택</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: MINT }}>•</span>
+                    <span style={{ color: MINT_INK }}>•</span>
                     <span>결혼 준비에 꼭 필요한 <strong>웨딩 체크리스트 자료</strong> 제공</span>
                   </li>
-                  <li className="t7 text-gray-400 ml-4">(실제 예식 준비에 활용 가능한 자료입니다)</li>
+                  <li className="t7 text-[#5E5D59] ml-4">(실제 예식 준비에 활용 가능한 자료입니다)</li>
                 </ul>
               </div>
             </AnimatedSection>
 
             <AnimatedSection delay={0.2}>
-              <div className="p-6 md:p-7 rounded-xl bg-white border border-gray-100">
-                <h3 className="t4 text-gray-900 mb-4">블로그 후기 참여 혜택</h3>
-                <ul className="t7 space-y-3 text-gray-600">
+              <div className="p-6 md:p-7 rounded-xl bg-white border border-[#DED9CE]">
+                <h3 className="t4 text-[#1C1B19] mb-4">블로그 후기 참여 혜택</h3>
+                <ul className="t7 space-y-3 text-[#5E5D59]">
                   <li className="flex items-start gap-2">
-                    <span style={{ color: MINT }}>•</span>
-                    <span><strong style={{ color: MINT }}>추가 혜택</strong> 제공</span>
+                    <span style={{ color: MINT_INK }}>•</span>
+                    <span><strong style={{ color: MINT_INK }}>추가 혜택</strong> 제공</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: MINT }}>•</span>
+                    <span style={{ color: MINT_INK }}>•</span>
                     <span>자세한 내용은 상담 시 안내드립니다</span>
                   </li>
                 </ul>
@@ -2175,7 +2176,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="b2 inline-block mt-4 transition-colors hover:underline"
-                  style={{ color: MINT }}
+                  style={{ color: MINT_INK }}
                 >
                   자세히 알아보기 →
                 </a>
