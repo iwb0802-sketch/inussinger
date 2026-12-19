@@ -23,6 +23,7 @@ import FloatingButtonsNew from "@/components/FloatingButtons";
 import QuickNav from "@/components/QuickNav";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
+import BrandLogo from "@/components/brand/BrandLogo";
 
 /* ─── Image URLs ─── */
 const IMAGES = {
@@ -1343,8 +1344,8 @@ function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : "bg-transparent"}`}>
       <div className="container max-w-6xl mx-auto flex items-center justify-between h-16">
-        <a href="#hero" className={`text-lg tracking-[0.3em] font-light ${scrolled ? "text-gray-900" : "text-white"}`} style={{ fontFamily: "var(--font-display-en)" }}>
-          INUSMUSIC
+        <a href="#hero" aria-label="INUSMUSIC">
+          <BrandLogo service="Wedding Singer" hideServiceOnMobile onPhoto={!scrolled} />
         </a>
         <div className="hidden md:flex items-center gap-6">
           {navItems.map((item) => (
