@@ -2085,7 +2085,7 @@ export default function Home() {
           <AnimatedSection delay={0.2}>
             <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8 md:mb-10">
               {[
-                { icon: Shield, title: "전속 계약 진행", sub: "펑크율 0%" },
+                { icon: Shield, title: "전속 계약 진행", sub: <>펑크율 <span className="whitespace-nowrap">0%</span></> },
                 { icon: CheckCircle, title: "2시간·1시간 전", sub: "이중 체크" },
                 { icon: Users, title: "예비 인력", sub: "상시 대기" },
               ].map((item, i) => (
