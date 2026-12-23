@@ -24,6 +24,10 @@ import QuickNav from "@/components/QuickNav";
 import HeroProof from "@/components/brand/HeroProof";
 import ServiceCrossNav from "@/components/brand/ServiceCrossNav";
 import BrandLogo from "@/components/brand/BrandLogo";
+import { SINGER, pick, won as wonNum } from "@/data/priceTable";
+import { SINGER_UPDATE } from "@/data/priceUpdate";
+import { PriceNotice, PriceDelta, PriceRangeDelta } from "@/components/brand/PriceUpdate";
+import { usePhase } from "@/lib/pricePhase";
 
 /* ─── Image URLs ─── */
 const IMAGES = {
@@ -1483,6 +1487,9 @@ function Navbar() {
 
 /* ─── Main Page ─── */
 export default function Home() {
+  const pricePhase = usePhase();
+  const SP = (k: keyof typeof SINGER) => wonNum(pick(SINGER[k], pricePhase));
+  const SPD = { accent: "#2F6E68", text: "#1C1B19", sub: "#5E5D59" } as const;
   const [gradeModal, setGradeModal] = useState<"premium" | "best" | "standard" | null>(null);
   return (
     <div className="svc-page min-h-screen">
@@ -1859,27 +1866,42 @@ export default function Home() {
             </h2>
           </AnimatedSection>
 
+          {/* 2027 가격 조정 사전 안내 (2027-01-01 00:00 KST 이후 자동 종료) */}
+          <div className="mb-10 md:mb-12">
+            <PriceNotice accent="#5BBCB4" noteColor="rgba(26,26,26,0.62)" />
+          </div>
+
           <AnimatedSection delay={0.1}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* 지정 배정 */}
               <div className="p-6 md:p-8 rounded-xl bg-white border border-[#DED9CE]  transition-all duration-500">
                 <h3 className="t4 text-[#1C1B19] mb-1">싱어 지정 배정</h3>
                 <p className="n2 mb-4" style={{ color: MINT_INK }}>
-                  120,000<span className="won">원</span>~180,000<span className="won">원</span>
+                  {SP("standard")}<span className="won">원</span>~{SP("premium")}<span className="won">원</span>
                 </p>
+                <PriceRangeDelta {...SPD} min={SINGER_UPDATE.standard.next} max={SINGER_UPDATE.premium.next} align="left" className="-mt-2 mb-4" />
                 {/* 등급별 가격 */}
                 <div className="space-y-2 mb-5 p-4 rounded-lg bg-[#F7F5F0]">
                   <div className="n3 flex justify-between items-center">
                     <span className="text-[#5E5D59]">프리미엄 등급</span>
-                    <span className="font-semibold text-[#1C1B19]">180,000원</span>
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="font-semibold text-[#1C1B19]">{SP("premium")}원</span>
+                      <PriceDelta {...SPD} variant="right" now={SINGER_UPDATE.premium.now} next={SINGER_UPDATE.premium.next} />
+                    </span>
                   </div>
                   <div className="n3 flex justify-between items-center">
                     <span className="text-[#5E5D59]">베스트 등급</span>
-                    <span className="font-semibold text-[#1C1B19]">150,000원</span>
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="font-semibold text-[#1C1B19]">{SP("best")}원</span>
+                      <PriceDelta {...SPD} variant="right" now={SINGER_UPDATE.best.now} next={SINGER_UPDATE.best.next} />
+                    </span>
                   </div>
                   <div className="n3 flex justify-between items-center">
                     <span className="text-[#5E5D59]">스탠다드 등급</span>
-                    <span className="font-semibold text-[#1C1B19]">120,000원</span>
+                    <span className="flex flex-col items-end gap-1">
+                      <span className="font-semibold text-[#1C1B19]">{SP("standard")}원</span>
+                      <PriceDelta {...SPD} variant="right" now={SINGER_UPDATE.standard.now} next={SINGER_UPDATE.standard.next} />
+                    </span>
                   </div>
                 </div>
                 <ul className="t6 space-y-2 md:space-y-3 text-[#5E5D59]">
@@ -1906,8 +1928,9 @@ export default function Home() {
               <div className="p-6 md:p-8 rounded-xl bg-white border border-[#DED9CE]  transition-all duration-500">
                 <h3 className="t4 text-[#1C1B19] mb-1">싱어 랜덤 배정</h3>
                 <p className="n2 mb-6" style={{ color: MINT_INK }}>
-                  100,000<span className="won">원</span>
+                  {SP("random")}<span className="won">원</span>
                 </p>
+                <PriceDelta {...SPD} variant="line" className="-mt-4 mb-6" now={SINGER_UPDATE.random.now} next={SINGER_UPDATE.random.next} />
                 <ul className="t7 space-y-2 md:space-y-3 text-[#5E5D59]">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT_INK }} />

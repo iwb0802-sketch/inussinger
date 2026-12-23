@@ -1,11 +1,23 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import OpenAI from "openai";
+import { SINGER, phaseAt, pick, won, type Pair, type Phase } from "./_priceTable.js";
 
 export const config = {
   runtime: "nodejs",
 };
 
-const SYSTEM_PROMPT = `당신은 "이너스뮤직" 축가 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 축가(웨딩 축가 싱어) 서비스를 전문으로 소개합니다.
+/* ───── 가격 표시 (요청 시점의 서버 시간으로 phase 결정: 2027-01-01 00:00 KST 이후 = 2027 가격이 현재가) ───── */
+const W = (p: Pair, ph: Phase) => `${won(pick(p, ph))}원`;
+const CUR = (items: [string, Pair][], ph: Phase) => items.map(([l, p]) => `${l} ${W(p, ph)}`).join(" / ");
+const UP = (items: [string, Pair][]) => items.map(([l, p]) => `${l} ${won(p[0])}→${won(p[1])}원`).join(" / ");
+const upLine = (ph: Phase, items: [string, Pair][], suffix = "") =>
+  ph === "pre" ? `- 2027.01 예정가(현재 예약가 → 예정가): ${UP(items)}${suffix}\n` : "";
+const NOTICE = (ph: Phase) =>
+  ph === "pre"
+    ? "- 2027년 1월부터 일부 서비스 가격이 조정됩니다. 가격 조정 전 예약하시면 현재 가격으로 진행하실 수 있습니다. 예약 확정 기준 등 세부 조건은 날짜를 단정하지 말고 상담에서 안내한다고 답하세요. 아래 2027.01 예정가는 현재가를 묻는 고객에게 함께 안내할 수 있습니다.\n"
+    : "";
+
+const buildSystemPrompt = (ph: Phase) => `당신은 "이너스뮤직" 축가 전문 사이트의 AI 상담원입니다. 이너스뮤직은 2015년부터 예식 4만쌍 이상 진행한 웨딩 브랜드로, 이 사이트는 그중 축가(웨딩 축가 싱어) 서비스를 전문으로 소개합니다.
 
 ## 서비스 소개
 - 검증된 축가 싱어(300~500회 이상 축가 경력)가 예식에서 라이브로 축가를 진행합니다.
@@ -13,11 +25,11 @@ const SYSTEM_PROMPT = `당신은 "이너스뮤직" 축가 전문 사이트의 AI
 - 사전 축가 스타일·영상 확인, MR 준비, 사전 리허설을 지원합니다.
 
 ## 가격 안내 (부가세 포함, 서울 기준 / 서울 외 지역 출장비 별도)
-- 싱어 지정 배정: 일반 등급 120,000원 / 베스트 등급 150,000원 / 프리미엄 등급 180,000원
+${NOTICE(ph)}- 싱어 지정 배정: ${CUR([["일반 등급", SINGER.standard], ["베스트 등급", SINGER.best], ["프리미엄 등급", SINGER.premium]], ph)}
   (원하는 싱어 직접 선택, 축가 스타일·영상 사전 확인, 맞춤형 설계, MR 준비 및 사전 리허설 포함)
-- 싱어 랜덤 배정: 100,000원
+- 싱어 랜덤 배정: ${W(SINGER.random, ph)}
   (검증된 싱어 중 1인 자동 배정, 예식 전주 배정 안내, 안정적인 라이브 진행)
-
+${upLine(ph, [["일반 등급", SINGER.standard], ["베스트 등급", SINGER.best], ["프리미엄 등급", SINGER.premium], ["랜덤 배정", SINGER.random]])}
 ## 원칙
 - 검증되지 않은 싱어와는 함께하지 않습니다. 모든 싱어는 실제 축가 경력과 영상으로 검증되었습니다.
 - 예약 고객에게는 다양한 축가 곡 리스트를 메일로 제공하며, 리스트 외 신청곡도 상담 가능합니다.
@@ -70,7 +82,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: buildSystemPrompt(phaseAt(Date.now())) },
         ...messages.slice(-12),
       ],
       temperature: 0.6,
