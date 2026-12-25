@@ -17,6 +17,7 @@ import {
   Sparkles, FileText, Headphones, Clock, MapPin, User, X,
   Pause, Volume2, PartyPopper
 } from "lucide-react";
+import SingerModalBody from "@/components/SingerModalBody";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import InusCardPopup from "@/components/InusCardPopup";
 import FloatingButtonsNew from "@/components/FloatingButtons";
@@ -93,7 +94,7 @@ const REVIEW_IMAGES: string[] = [
 
 /* ─── Singer Profiles ─── */
 const SINGER_PROFILES: { name: string; career: string; desc: string; image: string; profileUrl: string; grade: "premium" | "best" | "standard"; styles: string[]; videoId?: string; audioFile?: string }[] = [
-  { name: "김영일", career: "축가 400회 이상", desc: "부드럽고 섬세한 음색의 감성 보컬", image: "/images/singer_kimyoungil_787db8ce.jpg", profileUrl: "https://blog.naver.com/inusmusics/220681337963", grade: "best", styles: ["감성형", "가창력형"], videoId: "EIlHbCfHUfI", audioFile: "/audio/singer-kimyoungil.mp3" },
+  { name: "김영일", career: "축가 400회 이상", desc: "부드럽고 섬세한 음색의 감성 보컬", image: "/images/singer_kimyoungil_787db8ce.jpg", profileUrl: "https://blog.naver.com/inusmusics/220681337963", grade: "premium", styles: ["감성형", "가창력형"], videoId: "EIlHbCfHUfI", audioFile: "/audio/singer-kimyoungil.mp3" },
   { name: "제은빈", career: "축가 500회 이상", desc: "풍부한 경험과 안정적인 라이브로 사랑받는 싱어", image: "/images/singer_jeeunbin_9523ebe9.jpg", profileUrl: "https://blog.naver.com/inusmusics/223539681185", grade: "premium", styles: ["감동형", "뮤지컬형"], videoId: "FxqeCCIcRMM", audioFile: "/audio/singer-jeeunbin.mp3" },
   { name: "박달해", career: "축가 400회 이상", desc: "따뜻한 음색으로 하객의 마음을 사로잡는 싱어", image: "/images/singer_parkdalhae_2db130ed.jpg", profileUrl: "https://blog.naver.com/inusmusics/220678041150", grade: "premium", styles: ["감동형", "가창력형"], videoId: "10dA7Bc-BvA", audioFile: "/audio/singer-parkdalhae.mp3" },
   { name: "이윤주", career: "축가 400회 이상", desc: "다채로운 장르를 소화하는 실력파 싱어", image: "/images/singer_leeyunju_af81750f.jpg", profileUrl: "https://blog.naver.com/inusmusics/223660600728", grade: "best", styles: ["감성형", "뮤지컬형"], videoId: "t1q7eUkXVlk", audioFile: "/audio/singer-leeyunju.mp3" },
@@ -724,63 +725,12 @@ function SingerFinderButton() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-full overflow-hidden rounded-2xl"
-              style={{ backgroundColor: DARK_CARD, maxHeight: '90vh', overflowY: 'auto', maxWidth: profileModal.videoId ? '560px' : '672px' }}
+              className="relative w-full overflow-hidden rounded-2xl max-h-[90vh] supports-[height:100dvh]:max-h-[calc(100dvh-2rem)]"
+              style={{ backgroundColor: DARK_CARD, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', maxWidth: profileModal.videoId ? '560px' : '672px' }}
               onClick={(e) => e.stopPropagation()}
             >
               {profileModal.videoId ? (
-                /* 영상 모달: 영상 상단 + 정보 하단 */
-                <div className="flex flex-col">
-                  <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                    <iframe
-                      key={profileModal.videoId}
-                      src={`https://www.youtube.com/embed/${profileModal.videoId}?autoplay=1&mute=0&rel=0&modestbranding=1&enablejsapi=1`}
-                      title={`${profileModal.name} 축가 영상`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                      style={{ border: 'none' }}
-                    />
-                  </div>
-                  <div className="p-5 flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="t3 en text-[#F0EFE9]">
-                          {profileModal.name}
-                        </h3>
-                        <p className="t7 mt-0.5" style={{ color: MINT }}>{profileModal.career}</p>
-                      </div>
-                      <span
-                        className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
-                        style={{
-                          backgroundColor: profileModal.grade === 'premium' ? '#C9A96E' : profileModal.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
-                          color: profileModal.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#fff',
-                        }}
-                      >
-                        {profileModal.grade === 'premium' ? 'PREMIUM' : profileModal.grade === 'best' ? 'BEST' : 'STANDARD'}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {profileModal.styles.map((st) => (
-                        <span key={st} className="t8 px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
-                          {FILTER_ABBR[st] ?? st}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="t7 text-[rgba(240,239,233,0.70)]">{profileModal.desc}</p>
-                    <a
-                      href={profileModal.profileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
-                      style={{ backgroundColor: MINT }}
-                    >
-                      프로필 보기
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
+                <SingerModalBody singer={profileModal} abbr={FILTER_ABBR} jsApi />
               ) : (
                 /* 사진 모달: 이미지 + 정보 가로 레이아웃 */
                 <div className="flex flex-col md:flex-row">
@@ -1100,7 +1050,7 @@ function SingerStyleFilter() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4"
             style={{ backgroundColor: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)' }}
             onClick={() => setSelectedSinger(null)}
           >
@@ -1109,64 +1059,12 @@ function SingerStyleFilter() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-full overflow-hidden rounded-2xl"
-              style={{ backgroundColor: DARK_CARD, maxHeight: '90vh', overflowY: 'auto', maxWidth: selectedSinger.videoId ? '560px' : '672px' }}
+              className="relative w-full overflow-hidden rounded-2xl max-h-[90vh] supports-[height:100dvh]:max-h-[calc(100dvh-2rem)]"
+              style={{ backgroundColor: DARK_CARD, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', maxWidth: selectedSinger.videoId ? '560px' : '672px' }}
               onClick={(e) => e.stopPropagation()}
             >
               {selectedSinger.videoId ? (
-                /* 영상 모달: 세로 레이아웃 (영상 상단 + 정보 하단) */
-                <div className="flex flex-col">
-                  {/* 16:9 영상 영역 */}
-                  <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                    <iframe
-                      src={`https://www.youtube.com/embed/${selectedSinger.videoId}?autoplay=1&mute=0&rel=0&modestbranding=1`}
-                      title={`${selectedSinger.name} 축가 영상`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                      style={{ border: 'none' }}
-                    />
-                  </div>
-                  {/* 정보 영역 */}
-                  <div className="p-5 flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="lbl lbl-mb uppercase mb-1" style={{ color: MINT }}>SINGER PROFILE</p>
-                        <h3 className="t3 en text-[#F0EFE9]">
-                          {selectedSinger.name}
-                        </h3>
-                        <p className="t7 mt-0.5" style={{ color: MINT }}>{selectedSinger.career}</p>
-                      </div>
-                      <span
-                        className="t8 flex-shrink-0 px-2.5 py-1 rounded-lg mt-1"
-                        style={{
-                          backgroundColor: selectedSinger.grade === 'premium' ? '#C9A96E' : selectedSinger.grade === 'best' ? MINT : 'rgba(255,255,255,0.15)',
-                          color: selectedSinger.grade === 'standard' ? 'rgba(255,255,255,0.85)' : '#0D0E12',
-                        }}
-                      >
-                        {selectedSinger.grade === 'premium' ? 'PREMIUM' : selectedSinger.grade === 'best' ? 'BEST' : 'STANDARD'}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {selectedSinger.styles.map((st) => (
-                        <span key={st} className="t8 px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(91,188,180,0.15)', color: MINT, border: `1px solid ${MINT}44` }}>
-                          {FILTER_ABBR[st] ?? st}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="t7 text-[rgba(240,239,233,0.70)]">{selectedSinger.desc}</p>
-                    <a
-                      href={selectedSinger.profileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="b1 inline-flex items-center gap-2 px-5 py-2.5 text-[#0d0e12] rounded-lg transition-all hover:opacity-90 w-fit"
-                      style={{ backgroundColor: MINT }}
-                    >
-                      프로필 보기
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
+                <SingerModalBody singer={selectedSinger} abbr={FILTER_ABBR} />
               ) : (
                 /* 사진 모달: 기존 가로 레이아웃 */
                 <div className="flex flex-col md:flex-row">
