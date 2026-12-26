@@ -312,3 +312,30 @@ p.t6 + p.t6 { margin-top: 1em; }
 html[data-has-bar] body { padding-bottom: calc(var(--inus-bar-h, 0px) + 24px); }
 /* 허브 /mc: 마지막 CTA 섹션 자체 하단 여백(py-28)이 바보다 커서 body 여백이 필요 없다 (밝은 띠 방지) */
 html[data-has-bar] body:has(.mc-page) { padding-bottom: 0; }
+
+/* ==========================================================================
+   줄바꿈 전역 규칙 (6개 레포 동일 블록)
+   - 한글은 어절 단위로만 줄바꿈(keep-all), 한 어절이 줄보다 길 때만 예외로 끊는다(break-word)
+   - 제목·카드 제목은 balance(마지막 줄 단독 단어 방지), 본문은 pretty
+   - text-wrap 단축 속성이 본문의 white-space:nowrap 을 덮지 않도록 한 줄 고정 요소만 다시 고정한다 (제목·.svc-page 는 기존 동작 유지)
+   ========================================================================== */
+html,
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4,
+.t1, .t2, .t3, .t4,
+.pk-name, .pk-title,
+.svc-page :is(.t1, .t2, .t3, .t4, .pk-name, .pk-title),
+.mc-page :is(.t1, .t2, .t3, .t4, .pk-name, .pk-title) {
+  text-wrap: balance;
+}
+p, li, dd, blockquote,
+.t5, .t6, .t7 {
+  text-wrap: pretty;
+}
+:is(p, li, dd, blockquote, .t4, .t5, .t6, .t7):is(.whitespace-nowrap, .text-nowrap, .truncate):not(:is(.svc-page, .mc-page) *),
+.n2, .stat, .pk-price, .mc-tier {
+  text-wrap: nowrap;
+}
