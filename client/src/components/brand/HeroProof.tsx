@@ -30,13 +30,13 @@ export default function HeroProof({
         견적 바로 보기
       </a>
       <p
-        className="t7 flex flex-wrap items-center justify-center gap-x-4 min-[460px]:gap-x-3 gap-y-1 text-[rgba(240,239,233,0.70)]"
+        className="t7 flex flex-wrap items-center justify-center gap-x-4 min-[460px]:gap-x-3 gap-y-1 text-[rgba(240,239,233,0.80)]"
         style={{ textShadow: "0 1px 6px rgba(0,0,0,0.6)" }}
       >
         <span className="whitespace-nowrap">누적 후기 {total}</span>
-        <span aria-hidden className="hidden text-[#c9a96e]/60 min-[460px]:inline">·</span>
+        <span aria-hidden className="hidden text-[#c9a96e]/85 min-[460px]:inline">·</span>
         <span className="whitespace-nowrap">223곳 웨딩홀 진행</span>
-        <span aria-hidden className="hidden text-[#c9a96e]/60 min-[460px]:inline">·</span>
+        <span aria-hidden className="hidden text-[#c9a96e]/85 min-[460px]:inline">·</span>
         <span className="whitespace-nowrap">예식 전주까지 계약금 100% 환불</span>
       </p>
     </div>

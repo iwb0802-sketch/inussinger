@@ -514,7 +514,7 @@ function SingerFinderButton() {
                   <button
                     onClick={handleClose}
                     className="w-7 h-7 rounded-full flex items-center justify-center transition-all"
-                    style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)" }}
+                    style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255, 0.8)" }}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -540,7 +540,7 @@ function SingerFinderButton() {
                             style={{ width: `${((currentQ + 1) / FINDER_QUESTIONS.length) * 100}%`, backgroundColor: MINT }}
                           />
                         </div>
-                        <span className="t7 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.35)" }}>
+                        <span className="t7 whitespace-nowrap" style={{ color: "rgba(255,255,255,0.72)" }}>
                           {currentQ + 1} / {FINDER_QUESTIONS.length}
                         </span>
                       </div>
@@ -559,7 +559,7 @@ function SingerFinderButton() {
                             transition={{ delay: i * 0.06 }}
                             onClick={() => handleAnswer(opt.value)}
                             className="t7 text-left px-4 py-3.5 rounded-xl border transition-all duration-200"
-                            style={{ backgroundColor: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }}
+                            style={{ backgroundColor: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255, 0.8)" }}
                             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = `${MINT}18`; e.currentTarget.style.borderColor = MINT; e.currentTarget.style.color = "#fff"; }}
                             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.04)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "rgba(255,255,255,0.75)"; }}
                           >
@@ -573,9 +573,9 @@ function SingerFinderButton() {
                         <button
                           onClick={() => { setCurrentQ(currentQ - 1); setAnswers(answers.slice(0, -1)); }}
                           className="t8 mt-4 transition-colors"
-                          style={{ color: "rgba(255,255,255,0.25)" }}
-                          onMouseEnter={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.6)"; }}
-                          onMouseLeave={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.25)"; }}
+                          style={{ color: "rgba(255,255,255,0.68)" }}
+                          onMouseEnter={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.95)"; }}
+                          onMouseLeave={(e) => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.68)"; }}
                         >
                           ← 이전으로
                         </button>
@@ -609,7 +609,7 @@ function SingerFinderButton() {
                       {resultReason && (
                         <div
                           className="t8 rounded-xl px-4 py-3 mb-5 text-center"
-                          style={{ backgroundColor: `${MINT}12`, border: `1px solid ${MINT}33`, color: "rgba(255,255,255,0.7)" }}
+                          style={{ backgroundColor: `${MINT}12`, border: `1px solid ${MINT}33`, color: "rgba(255,255,255, 0.8)" }}
                         >
                           <span style={{ color: MINT, fontWeight: 600 }}>✦ 추천 이유  </span>
                           {resultReason}
@@ -620,7 +620,7 @@ function SingerFinderButton() {
                         {result.map((singer, i) => {
                           const gs = gradeStyle(singer.grade);
                           const rankLabels = ["1순위", "2순위", "3순위"];
-                          const rankColors = [MINT, "#5BBCB4", "rgba(255,255,255,0.35)"];
+                          const rankColors = [MINT, "#5BBCB4", "rgba(255,255,255,0.72)"];
                           const rankBorders = [`1.5px solid ${MINT}`, `1.5px solid rgba(91,188,180,0.4)`, "1.5px solid rgba(255,255,255,0.08)"];
                           return (
                             <motion.div
@@ -647,7 +647,7 @@ function SingerFinderButton() {
                                 </span>
                                 <div className="absolute bottom-0 left-0 right-0 p-2">
                                   <p className="t7 text-[#F0EFE9]">{singer.name}</p>
-                                  <p className="t7 text-[rgba(240,239,233,0.70)]">{singer.career}</p>
+                                  <p className="t7 text-[rgba(240,239,233,0.80)]">{singer.career}</p>
                                 </div>
                               </div>
                               <div className="p-2 flex flex-col flex-1">
@@ -673,7 +673,7 @@ function SingerFinderButton() {
                         <button
                           onClick={reset}
                           className="b1 px-5 py-2.5 rounded-xl border transition-all"
-                          style={{ borderColor: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)" }}
+                          style={{ borderColor: "rgba(255,255,255,0.15)", color: "rgba(255,255,255, 0.8)" }}
                         >
                           다시 테스트하기
                         </button>
@@ -784,7 +784,7 @@ function SingerFinderButton() {
               <button
                 onClick={() => setProfileModal(null)}
                 className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all"
-                style={{ backgroundColor: 'rgba(0,0,0,0.5)', color: 'rgba(255,255,255,0.7)' }}
+                style={{ backgroundColor: 'rgba(0,0,0,0.5)', color: 'rgba(255,255,255, 0.8)' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.8)'; e.currentTarget.style.color = '#fff'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.5)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
               >
@@ -878,14 +878,14 @@ function SingerStyleFilter() {
     <div>
       {/* 필터 배지 — 오른쪽 정렬 */}
       <div className="flex justify-end items-center gap-1.5 mb-8">
-        <span className="t7 text-[rgba(240,239,233,0.70)] mr-1">FILTER</span>
+        <span className="t7 text-[rgba(240,239,233,0.80)] mr-1">FILTER</span>
         {SINGER_STYLE_FILTERS.map((f) => (
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
             className="t8 transition-all duration-200"
             style={{
-              padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#0D0E12' : 'rgba(255,255,255,0.45)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', 
+              padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#0D0E12' : 'rgba(255,255,255,0.72)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', 
             }}
           >
             {FILTER_ABBR[f.key] ?? f.key}
@@ -900,16 +900,16 @@ function SingerStyleFilter() {
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
             className="t8 flex items-center gap-1.5 transition-all duration-200"
-            style={{ color: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.3)' }}
+            style={{ color: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.72)' }}
           >
             <span
               className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0"
-              style={{ backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.2)' }}
+              style={{ backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.62)' }}
             />
             <span style={{ fontWeight: activeStyle === f.key ? 600 : 400 }}>
               {FILTER_ABBR[f.key] ?? f.key}
             </span>
-            <span style={{ color: activeStyle === f.key ? 'rgba(91,188,180,0.8)' : 'rgba(255,255,255,0.2)' }}>
+            <span style={{ color: activeStyle === f.key ? 'rgba(91,188,180,0.8)' : 'rgba(255,255,255,0.62)' }}>
               {f.desc}
             </span>
           </button>
@@ -966,7 +966,7 @@ function SingerStyleFilter() {
                     <p className="t7 text-[#F0EFE9]">
                       {singer.name}
                     </p>
-                    <p className="t7 text-[rgba(240,239,233,0.70)] mt-0.5">{singer.career}</p>
+                    <p className="t7 text-[rgba(240,239,233,0.80)] mt-0.5">{singer.career}</p>
                   </div>
                 </div>
                 {/* 스타일 태그 */}
@@ -1027,7 +1027,7 @@ function SingerStyleFilter() {
                           className="flex flex-col items-center gap-0.5 w-full rounded-md px-2 py-2 cursor-pointer select-none transition-all"
                           style={{ background: `${MINT}1f`, border: `1px solid ${MINT}66` }}
                         >
-                          <span className="t7 text-[rgba(240,239,233,0.70)]">이 목소리 마음에 드세요?</span>
+                          <span className="t7 text-[rgba(240,239,233,0.80)]">이 목소리 마음에 드세요?</span>
                           <span className="t8 flex items-center gap-1" style={{ color: MINT }}>
                             축가 영상 보기 <ChevronRight size={11} />
                           </span>
@@ -1118,7 +1118,7 @@ function SingerStyleFilter() {
               <button
                 onClick={() => setSelectedSinger(null)}
                 className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all"
-                style={{ backgroundColor: 'rgba(0,0,0,0.5)', color: 'rgba(255,255,255,0.7)' }}
+                style={{ backgroundColor: 'rgba(0,0,0,0.5)', color: 'rgba(255,255,255, 0.8)' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.8)'; e.currentTarget.style.color = '#fff'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.5)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
               >
@@ -1162,7 +1162,7 @@ function SingerSlider({ singers }: { singers: typeof SINGER_PROFILES }) {
                 <motion.img key={singer.image} src={singer.image} alt={singer.name} className="absolute inset-0 w-full h-full object-cover" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} />
               ) : (
                 <motion.div key="placeholder" className="absolute inset-0 w-full h-full flex items-center justify-center" style={{ backgroundColor: DARK_BG }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
-                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="t7 text-[rgba(240,239,233,0.70)]">{singer.name}</p></div>
+                  <div className="text-center"><Mic className="w-12 h-12 mx-auto mb-3" style={{ color: MINT }} /><p className="t7 text-[rgba(240,239,233,0.80)]">{singer.name}</p></div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1411,7 +1411,7 @@ export default function Home() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="lbl lbl-mb text-[rgba(240,239,233,0.70)] mb-6 uppercase"
+            className="lbl lbl-mb text-[rgba(240,239,233,0.80)] mb-6 uppercase"
             style={{ textShadow: '0 1px 8px rgba(0,0,0,0.4)' }}
           >
             PREMIUM WEDDING VOCAL
@@ -1474,7 +1474,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.2 }}
-            className="absolute bottom-10 hidden flex-col items-center gap-2 text-[rgba(240,239,233,0.70)] hover:text-[rgba(240,239,233,0.70)] transition-colors"
+            className="absolute bottom-10 hidden flex-col items-center gap-2 text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
           >
             <span className="lbl uppercase">SCROLL</span>
             <ChevronDown className="w-5 h-5 animate-bounce" />
@@ -1492,7 +1492,7 @@ export default function Home() {
                 검증된 웨딩 전문 브랜드,<br />
                 <span style={{ color: MINT }}>이너스뮤직</span>입니다.
               </h2>
-              <p className="t7 text-[rgba(240,239,233,0.70)] mt-3">
+              <p className="t7 text-[rgba(240,239,233,0.80)] mt-3">
                 실용음악 전공 &amp; 현역 보컬리스트로 구성된<br className="md:hidden" /> 검증된 싱어와 함께합니다.
               </p>
             </div>
@@ -1515,7 +1515,7 @@ export default function Home() {
                       item.displayText
                     )}
                   </p>
-                  <p className="stat-lbl text-[rgba(240,239,233,0.70)]">{item.desc}</p>
+                  <p className="stat-lbl text-[rgba(240,239,233,0.80)]">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1578,7 +1578,7 @@ export default function Home() {
             <h2 className="t2 text-[#F0EFE9] text-center mb-3">
               전문 싱어를 직접 선택하세요
             </h2>
-            <p className="t7 text-[rgba(240,239,233,0.70)] text-center mb-8 md:mb-10">
+            <p className="t7 text-[rgba(240,239,233,0.80)] text-center mb-8 md:mb-10">
               이너스뮤직의 싱어를 소개합니다.
             </p>
             {/* 싱어 찾기 버튼 */}
@@ -2012,7 +2012,7 @@ export default function Home() {
               ].map((item, i) => (
                 <div key={i} className="px-2 py-5 md:p-6 rounded-xl border border-[rgba(240,239,233,0.10)]" style={{ backgroundColor: DARK_CARD }}>
                   <item.icon className="w-5 h-5 md:w-7 md:h-7 mx-auto mb-2.5 md:mb-3" style={{ color: MINT }} />
-                  <p className="t7 text-[rgba(240,239,233,0.70)]">{item.title}</p>
+                  <p className="t7 text-[rgba(240,239,233,0.80)]">{item.title}</p>
                   <p className="t4 text-[#F0EFE9] mt-1">{item.sub}</p>
                 </div>
               ))}
@@ -2144,7 +2144,7 @@ export default function Home() {
                       </li>
                     </ul>
                     <div className="border-t border-[rgba(240,239,233,0.10)] pt-4 mt-4">
-                      <p className="t7 text-[rgba(240,239,233,0.70)] mb-2">또한 모든 싱어는</p>
+                      <p className="t7 text-[rgba(240,239,233,0.80)] mb-2">또한 모든 싱어는</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2184,7 +2184,7 @@ export default function Home() {
                       </li>
                     </ul>
                     <div className="border-t border-[rgba(240,239,233,0.10)] pt-4 mt-4">
-                      <p className="t7 text-[rgba(240,239,233,0.70)] mb-2">예를 들어</p>
+                      <p className="t7 text-[rgba(240,239,233,0.80)] mb-2">예를 들어</p>
                       <ul className="space-y-1.5">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" style={{ color: MINT }} />
@@ -2215,22 +2215,22 @@ export default function Home() {
           <p className="text-base md:text-lg font-semibold mb-2 tracking-[0.2em]" style={{ color: MINT, fontFamily: "var(--font-display-en)" }}>
             INUS MUSIC
           </p>
-          <p className="t7 text-[rgba(240,239,233,0.70)] mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
+          <p className="t7 text-[rgba(240,239,233,0.80)] mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
           <div className="t7 flex items-center justify-center gap-4 md:gap-6 mb-6">
-            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-[#8A8B93] hover:text-[rgba(240,239,233,0.70)] transition-colors">
+            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
               카카오톡: @inusmusics
             </a>
-            <span className="text-[#8A8B93]">|</span>
-            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="text-[#8A8B93] hover:text-[rgba(240,239,233,0.70)] transition-colors">
+            <span className="text-[#A9AAB2]">|</span>
+            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
               블로그
             </a>
           </div>
           <div className="border-t border-[rgba(240,239,233,0.10)] pt-5 mt-5 space-y-1">
-            <p className="t7 text-[rgba(240,239,233,0.70)]">대표자: 신유진 | 사업자번호: 299-90-00178</p>
-            <p className="t7 text-[rgba(240,239,233,0.70)]">사무실 주소: 서울 광진구 자양로 165 4층</p>
-            <p className="t7 text-[rgba(240,239,233,0.70)]">TEL: 02-423-2772</p>
+            <p className="t7 text-[rgba(240,239,233,0.80)]">대표자: 신유진 | 사업자번호: 299-90-00178</p>
+            <p className="t7 text-[rgba(240,239,233,0.80)]">사무실 주소: 서울 광진구 자양로 165 4층</p>
+            <p className="t7 text-[rgba(240,239,233,0.80)]">TEL: 02-423-2772</p>
           </div>
-          <p className="t7 text-[rgba(240,239,233,0.70)] mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
+          <p className="t7 text-[rgba(240,239,233,0.80)] mt-4">&copy; 2015-{new Date().getFullYear()} INUS MUSIC. All rights reserved.</p>
         </div>
       </footer>
 
@@ -2258,7 +2258,7 @@ export default function Home() {
             >
               <button
                 onClick={() => setGradeModal(null)}
-                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.70)] hover:text-[#F0EFE9] transition-colors"
+                className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full text-[rgba(240,239,233,0.80)] hover:text-[#F0EFE9] transition-colors"
                 style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
               >
                 <X className="w-4 h-4" />
@@ -2272,7 +2272,7 @@ export default function Home() {
                   >
                     {GRADE_INFO[gradeModal].label}
                   </span>
-                  <p className="t7 text-[rgba(240,239,233,0.70)]">{GRADE_INFO[gradeModal].criteria}</p>
+                  <p className="t7 text-[rgba(240,239,233,0.80)]">{GRADE_INFO[gradeModal].criteria}</p>
                 </div>
                 <h3 className="t3 text-[#F0EFE9] mt-3 mb-5">
                   {GRADE_INFO[gradeModal].label} 싱어 명단
@@ -2280,7 +2280,7 @@ export default function Home() {
 
                 {/* 선정 기준 안내 */}
                 <div className="rounded-xl p-4 mb-6 space-y-2.5" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <p className="t7 text-[rgba(240,239,233,0.70)] mb-1">이너스뮤직 싱어 등급 선정 기준</p>
+                  <p className="t7 text-[rgba(240,239,233,0.80)] mb-1">이너스뮤직 싱어 등급 선정 기준</p>
                   {(["premium", "best", "standard"] as const).map((g) => (
                     <div key={g} className="flex items-center gap-2.5">
                       <span
@@ -2293,7 +2293,7 @@ export default function Home() {
                       >
                         {GRADE_INFO[g].label}
                       </span>
-                      <span className={`t7 ${g === gradeModal ? "text-[#F0EFE9]" : "text-[rgba(240,239,233,0.70)]"}`}>
+                      <span className={`t7 ${g === gradeModal ? "text-[#F0EFE9]" : "text-[rgba(240,239,233,0.80)]"}`}>
                         {GRADE_INFO[g].criteria}
                       </span>
                     </div>
@@ -2307,7 +2307,7 @@ export default function Home() {
                       <img loading="lazy" decoding="async" src={s.image} alt={s.name} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
                       <div>
                         <p className="t7 text-[#F0EFE9]">{s.name}</p>
-                        <p className="t7 text-[rgba(240,239,233,0.70)]">{s.career}</p>
+                        <p className="t7 text-[rgba(240,239,233,0.80)]">{s.career}</p>
                       </div>
                     </div>
                   ))}

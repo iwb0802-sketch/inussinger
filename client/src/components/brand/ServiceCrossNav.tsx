@@ -40,7 +40,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
           >
             이너스뮤직의 다른 웨딩 서비스
           </h2>
-          <p className="t7 mt-4 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>
+          <p className="t7 mt-4 break-keep" style={{ color: "#A9AAB2", wordBreak: "keep-all" }}>
             예식의 다른 순간에도<br className="sm:hidden" /> 이너스뮤직의 전문성을 더해 보세요.
           </p>
           <div className="w-10 h-px mx-auto mt-6" style={{ background: "rgba(240,239,233,0.10)" }} />
@@ -61,7 +61,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                 <p className="lbl lbl-mb uppercase mb-1.5" style={{ color: "#5BBCB4" }}>{s.en}</p>
                 <h3 className="t3 en" style={{ color: "#F0EFE9" }}>{s.ko}</h3>
-                <p className="t7 mt-1.5 break-keep hidden sm:block" style={{ color: "rgba(240,239,233,0.7)", wordBreak: "keep-all" }}>{s.desc}</p>
+                <p className="t7 mt-1.5 break-keep hidden sm:block" style={{ color: "rgba(240,239,233, 0.8)", wordBreak: "keep-all" }}>{s.desc}</p>
                 <span className="t8 mt-3 inline-flex items-center gap-1" style={{ color: "#5BBCB4" }}>
                   자세히 보기 <ChevronRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </span>
@@ -80,7 +80,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
           <div>
             <p className="lbl uppercase mb-2" style={{ color: "#C9A96E" }}>Premium Package</p>
             <p className="t3 break-keep" style={{ color: "#F0EFE9", wordBreak: "keep-all" }}>완성형 패키지</p>
-            <p className="t7 mt-1.5 break-keep" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>사회 · 연주 · 축가를 하나로 묶은 구성을 확인해 보세요</p>
+            <p className="t7 mt-1.5 break-keep" style={{ color: "#A9AAB2", wordBreak: "keep-all" }}>사회 · 연주 · 축가를 하나로 묶은 구성을 확인해 보세요</p>
           </div>
           <span className="t7 inline-flex items-center gap-1.5 whitespace-nowrap" style={{ color: "#5BBCB4" }}>
             패키지 자세히 보기 <ChevronRight size={15} className="transition-transform group-hover:translate-x-1" />
@@ -88,7 +88,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
         </a>
 
         <div className="mt-10 md:mt-14">
-          <p className="t8 caps text-center uppercase mb-4 md:mb-5" style={{ color: "#8A8B93" }}>함께 준비하면 좋은 서비스</p>
+          <p className="t8 caps text-center uppercase mb-4 md:mb-5" style={{ color: "#A9AAB2" }}>함께 준비하면 좋은 서비스</p>
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4 max-md:overflow-hidden max-md:rounded-xl max-md:border max-md:border-[rgba(240,239,233,0.10)] max-md:divide-y max-md:divide-[rgba(240,239,233,0.10)]">
             {EXTRAS.map((x) => (
               <a
@@ -104,7 +104,7 @@ export default function ServiceCrossNav({ current, background = "#0D0E12" }: { c
                     {x.isNew && <span className="t8 rounded-full px-1.5 py-0.5" style={{ backgroundColor: "rgba(91,188,180,0.16)", color: "#5BBCB4" }}>NEW</span>}
                     {x.badge && <span className="t8 rounded-full px-2 py-0.5 whitespace-nowrap" style={{ backgroundColor: "rgba(91,188,180,0.16)", color: "#5BBCB4" }}>{x.badge}</span>}
                   </p>
-                  <p className="t7 mt-1 md:mt-2 break-keep text-pretty" style={{ color: "#8A8B93", wordBreak: "keep-all" }}>{x.desc}</p>
+                  <p className="t7 mt-1 md:mt-2 break-keep text-pretty" style={{ color: "#A9AAB2", wordBreak: "keep-all" }}>{x.desc}</p>
                 </div>
                 <ChevronRight size={15} className="mt-1 shrink-0 transition-transform group-hover:translate-x-1" style={{ color: "#5BBCB4" }} />
               </a>

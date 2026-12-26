@@ -150,7 +150,7 @@ export default function SingerModalBody({
             </span>
           </div>
         </div>
-        <p className="t7 text-[rgba(240,239,233,0.70)]">{singer.desc}</p>
+        <p className="t7 text-[rgba(240,239,233,0.80)]">{singer.desc}</p>
         <div className="flex flex-wrap gap-1.5">
           {singer.styles.map((st) => (
             <span key={st} className="t8 px-2 py-0.5 rounded-full" style={{ backgroundColor: "rgba(91,188,180,0.15)", color: MINT, border: `1px solid ${MINT}44` }}>
@@ -177,7 +177,7 @@ export default function SingerModalBody({
       <div className="px-5 pt-5 pb-5 flex flex-col gap-4">
         {items && (
           <div>
-            <p className="t8 text-[rgba(240,239,233,0.70)] mb-3">주요 프로필</p>
+            <p className="t8 text-[rgba(240,239,233,0.80)] mb-3">주요 프로필</p>
             <ul className="flex flex-col gap-2" data-singer-highlights>
               {items.map((it, i) => (
                 <li key={i} className="t7 flex items-start gap-2.5 text-[rgba(240,239,233,0.85)]" style={i === 0 ? { color: "#F0EFE9", fontWeight: 600 } : undefined}>
