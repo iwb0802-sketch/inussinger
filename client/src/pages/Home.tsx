@@ -1522,6 +1522,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="stat-basis text-center mt-3 md:mt-4">2015년부터 이너스뮤직이 진행한 예식 기준</p>
           </AnimatedSection>
 
           <AnimatedSection delay={0.3}>
