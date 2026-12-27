@@ -25,7 +25,7 @@ export default function HeroProof({
       <a
         href={pricingHref}
         onClick={go}
-        className="b2 text-[#5BBCB4] underline underline-offset-[6px] decoration-[#5BBCB4]/50 hover:decoration-[#5BBCB4] transition-colors"
+        className="tx-y b2 text-[#5BBCB4] underline underline-offset-[6px] decoration-[#5BBCB4]/50 hover:decoration-[#5BBCB4] transition-colors"
       >
         견적 바로 보기
       </a>

@@ -232,14 +232,19 @@ function ReviewSlider({ images }: { images: string[] }) {
         </AnimatePresence>
       </div>
       {/* Dots */}
-      <div className="flex justify-center gap-2 py-4">
+      <div className="flex justify-center items-center py-2">
         {images.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === current ? "w-6" : "bg-[#DED9CE]"}`}
-            style={i === current ? { backgroundColor: MINT } : {}}
-          />
+            aria-label={`후기 ${i + 1}번`}
+            className="h-11 px-2 flex items-center justify-center"
+          >
+            <span
+              className={`block w-2 h-2 rounded-full transition-all duration-300 ${i === current ? "w-6" : "bg-[#DED9CE]"}`}
+              style={i === current ? { backgroundColor: MINT } : {}}
+            />
+          </button>
         ))}
       </div>
       {/* Counter */}
@@ -884,7 +889,7 @@ function SingerStyleFilter() {
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
-            className="t8 transition-all duration-200"
+            className="tx-y t8 transition-all duration-200"
             style={{
               padding: '4px 10px', borderRadius: '20px', backgroundColor: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.07)', color: activeStyle === f.key ? '#0D0E12' : 'rgba(255,255,255,0.72)', border: activeStyle === f.key ? `1.5px solid ${MINT}` : '1.5px solid rgba(255,255,255,0.1)', 
             }}
@@ -895,12 +900,12 @@ function SingerStyleFilter() {
       </div>
 
       {/* 필터 설명 리스트 */}
-      <div className="flex flex-wrap justify-end gap-x-4 gap-y-1 mb-6 -mt-4">
+      <div className="flex flex-wrap justify-end gap-x-4 gap-y-0 lg:gap-y-1 mb-6 -mt-4">
         {SINGER_STYLE_FILTERS.filter((f) => f.desc).map((f) => (
           <button
             key={f.key}
             onClick={() => setActiveStyle(f.key)}
-            className="t8 flex items-center gap-1.5 transition-all duration-200"
+            className="t8 flex min-h-[44px] lg:min-h-0 items-center gap-1.5 transition-all duration-200"
             style={{ color: activeStyle === f.key ? MINT : 'rgba(255,255,255,0.72)' }}
           >
             <span
@@ -987,7 +992,7 @@ function SingerStyleFilter() {
                         tabIndex={0}
                         onClick={(e) => { e.stopPropagation(); togglePlay(singer.name, singer.audioFile!); }}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); togglePlay(singer.name, singer.audioFile!); } }}
-                        className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
+                        className="tx-y t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
                         style={playing === singer.name
                           ? { background: MINT, color: '#0D0E12', border: `1px solid ${MINT}` }
                           : { background: 'rgba(91,188,180,0.10)', color: MINT, border: '1px solid rgba(91,188,180,0.4)' }}
@@ -1002,7 +1007,7 @@ function SingerStyleFilter() {
                       tabIndex={0}
                       onClick={(e) => { e.stopPropagation(); openModal(singer); }}
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); openModal(singer); } }}
-                      className="t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
+                      className="tx-y t8 flex items-center justify-center gap-1 flex-1 basis-0 min-w-0 rounded-md py-[9px] transition-all duration-300 cursor-pointer select-none"
                       style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.8)', border: '1px solid rgba(255,255,255,0.18)' }}
                     >
                       <Play size={11} className="flex-shrink-0 max-[359px]:hidden" />
@@ -1248,7 +1253,7 @@ function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : "bg-transparent"}`}>
       <div className="container max-w-6xl mx-auto flex items-center justify-between h-16">
-        <a href="#hero" aria-label="INUSMUSIC">
+        <a href="#hero" aria-label="INUSMUSIC" className="tx-y">
           <BrandLogo service="Wedding Singer" hideServiceOnMobile onPhoto={!scrolled} />
         </a>
         <div className="hidden lg:flex items-center gap-4 xl:gap-6">
@@ -1313,7 +1318,7 @@ function Navbar() {
         </div>
         {/* Mobile menu button */}
         <button
-          className="lg:hidden flex flex-col gap-1.5 items-center justify-center w-10 h-10 rounded-full"
+          className="lg:hidden flex flex-col gap-1.5 items-center justify-center w-11 h-11 rounded-full"
           style={{ backgroundColor: MINT }}
           onClick={() => setMobileOpen(!mobileOpen)}
         >
@@ -1324,7 +1329,7 @@ function Navbar() {
       </div>
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white  border-t">
+        <div className="lg:hidden bg-white  border-t max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain">
           <div className="flex flex-col py-4">
             <div className="px-6"><MyWeddingCard variant="light" /></div>
             {navItems.map((item) => (
@@ -1332,7 +1337,7 @@ function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="b3 px-6 py-3 text-[#5E5D59] hover:bg-[#F7F5F0]"
+                className="b3 flex items-center min-h-[44px] px-6 py-3 text-[#5E5D59] hover:bg-[#F7F5F0]"
               >
                 {item.label}
               </a>
@@ -1341,7 +1346,7 @@ function Navbar() {
             <div>
               <button
                 onClick={() => setMobileServiceOpen((v) => !v)}
-                className="b3 w-full flex items-center justify-between px-6 py-3 text-[#5E5D59] hover:bg-[#F7F5F0]"
+                className="b3 w-full flex items-center justify-between px-6 py-3 min-h-[44px] text-[#5E5D59] hover:bg-[#F7F5F0]"
               >
                 서비스
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${mobileServiceOpen ? "rotate-180" : ""}`} />
@@ -1355,7 +1360,7 @@ function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => { setMobileOpen(false); setMobileServiceOpen(false); }}
-                      className="b3 flex items-center gap-1.5 px-10 py-2.5 text-[#5E5D59] hover:text-[#1C1B19]"
+                      className="b3 flex items-center gap-1.5 px-10 py-2.5 min-h-[44px] text-[#5E5D59] hover:text-[#1C1B19]"
                     >
                       {item.label}
                       {item.isNew && (
@@ -1372,7 +1377,7 @@ function Navbar() {
               href={LINKS.kakao}
               target="_blank"
               rel="noopener noreferrer"
-              className="b1 mx-6 mt-3 px-5 py-2.5 text-[#0d0e12] rounded-lg text-center"
+              className="b1 mx-6 mt-3 px-5 py-2.5 flex items-center justify-center min-h-[44px] text-[#0d0e12] rounded-lg text-center"
               style={{ backgroundColor: MINT }}
             >
               상담하기
@@ -1459,7 +1464,7 @@ export default function Home() {
             </a>
             <a
               href="#trust"
-              className="b1 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] rounded-lg hover:bg-white/10 transition-all duration-300"
+              className="b1 inline-flex min-h-[44px] items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 border border-[rgba(240,239,233,0.10)] text-[#F0EFE9] rounded-lg hover:bg-white/10 transition-all duration-300"
             >
               자세히 알아보기
             </a>
@@ -1605,7 +1610,7 @@ export default function Home() {
                 <button
                   key={i}
                   onClick={() => setGradeModal(item.grade)}
-                  className="b2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[rgba(240,239,233,0.10)] hover:border-white/30 transition-all duration-300 text-[#F0EFE9]"
+                  className="tx-y b2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[rgba(240,239,233,0.10)] hover:border-white/30 transition-all duration-300 text-[#F0EFE9]"
                   style={{ backgroundColor: DARK_CARD }}
                 >
                   <item.icon className="w-3.5 h-3.5" style={{ color: MINT }} />
@@ -2100,7 +2105,7 @@ export default function Home() {
                   href="https://blog.naver.com/inusmusics/220652958346"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="b2 inline-block mt-4 transition-colors hover:underline"
+                  className="tx-y b2 inline-block mt-4 transition-colors hover:underline"
                   style={{ color: MINT_INK }}
                 >
                   자세히 알아보기 →
@@ -2221,11 +2226,11 @@ export default function Home() {
           </p>
           <p className="t7 text-[rgba(240,239,233,0.80)] mb-4">INUS MUSIC · PREMIUM WEDDING VOCAL</p>
           <div className="t7 flex items-center justify-center gap-4 md:gap-6 mb-6">
-            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
+            <a href={LINKS.kakao} target="_blank" rel="noopener noreferrer" className="tx-y text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
               카카오톡: @inusmusics
             </a>
             <span className="text-[#A9AAB2]">|</span>
-            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
+            <a href="https://blog.naver.com/inusmusics" target="_blank" rel="noopener noreferrer" className="tx text-[#A9AAB2] hover:text-[#F0EFE9] transition-colors">
               블로그
             </a>
           </div>
