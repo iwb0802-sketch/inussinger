@@ -8,6 +8,7 @@
  * - 네비게이션 바 (sticky, 민트 CTA)
  * - 플로팅 버튼 (카카오톡 + 싱어 프로필) - 3초 라벨 표시
  */
+import { MyWeddingButton, MyWeddingCard } from "@/components/brand/MyWeddingNav";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
@@ -1250,7 +1251,7 @@ function Navbar() {
         <a href="#hero" aria-label="INUSMUSIC">
           <BrandLogo service="Wedding Singer" hideServiceOnMobile onPhoto={!scrolled} />
         </a>
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -1299,6 +1300,7 @@ function Navbar() {
               )}
             </AnimatePresence>
           </div>
+          <MyWeddingButton variant={scrolled ? "light" : "dark"} />
           <a
             href={LINKS.kakao}
             target="_blank"
@@ -1311,7 +1313,7 @@ function Navbar() {
         </div>
         {/* Mobile menu button */}
         <button
-          className="md:hidden flex flex-col gap-1.5 items-center justify-center w-10 h-10 rounded-full"
+          className="lg:hidden flex flex-col gap-1.5 items-center justify-center w-10 h-10 rounded-full"
           style={{ backgroundColor: MINT }}
           onClick={() => setMobileOpen(!mobileOpen)}
         >
@@ -1322,8 +1324,9 @@ function Navbar() {
       </div>
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white  border-t">
+        <div className="lg:hidden bg-white  border-t">
           <div className="flex flex-col py-4">
+            <div className="px-6"><MyWeddingCard variant="light" /></div>
             {navItems.map((item) => (
               <a
                 key={item.label}
