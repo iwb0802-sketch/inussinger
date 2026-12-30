@@ -9,6 +9,8 @@
  * - 플로팅 버튼 (카카오톡 + 싱어 프로필) - 3초 라벨 표시
  */
 import { MyWeddingButton, MyWeddingCard } from "@/components/brand/MyWeddingNav";
+import { VatNotice } from "@/components/brand/VatNotice";
+import { VAT_ALL_PRICE_LINE } from "@/data/vat";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
@@ -1857,15 +1859,16 @@ export default function Home() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <p className="t7 text-center text-[#5E5D59] mt-6">
-              ※ 모든 가격은 부가세 포함 금액입니다.
+            <p className="t7 text-center text-[#5E5D59] mt-6 break-keep">
+              {VAT_ALL_PRICE_LINE}
             </p>
+            <VatNotice className="mt-3" />
             <div className="mt-10 sm:mt-12 mx-auto max-w-md">
               <div className="t4 flex items-center justify-center gap-2 text-[#1C1B19]">
                 <MapPin size={15} className="text-[#8A6F3E] flex-shrink-0" />
                 출장비 안내
               </div>
-              <p className="t7 mt-1.5 text-center text-[#5E5D59]">싱어 1인 기준 · 부가세 포함</p>
+              <p className="t7 mt-1.5 text-center text-[#5E5D59]">싱어 1인 기준 · 부가세 별도</p>
               <ul className="mt-4 rounded-lg bg-white border border-[#DED9CE] divide-y divide-[#DED9CE]">
                 {[
                   { id: "seoul", label: "서울", fee: 0 },
